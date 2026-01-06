@@ -13,7 +13,7 @@ import { Phone, Star, Quote, Shield, Hammer, HardHat, Fence } from "lucide-react
 import logo from "@assets/WhatsApp_Image_2025-12-21_at_11.29.35_PM_1767690745176.jpeg";
 import project1 from "@assets/Gemini_Generated_Image_ac8cevac8cevac8c_1767690732801.png";
 import project2 from "@assets/Gemini_Generated_Image_l606ogl606ogl606_1767690739369.png";
-import heroImage from "@assets/generated_images/professional_masonry_worker_laying_bricks_at_sunset.png"; // Placeholder for hero if needed, or use project images
+import heroNew from "@assets/Gemini_Generated_Image_hnqhgohnqhgohnqh_1767695998124.png";
 
 export default function Home() {
   const scrollToSection = (id: string) => {
@@ -31,7 +31,7 @@ export default function Home() {
         {/* Background Image with Overlay */}
         <div 
           className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat transform scale-105"
-          style={{ backgroundImage: `url(${project2})` }}
+          style={{ backgroundImage: `url(${heroNew})` }}
         >
           <div className="absolute inset-0 bg-slate-950/70" /> {/* Dark Navy Overlay */}
         </div>
