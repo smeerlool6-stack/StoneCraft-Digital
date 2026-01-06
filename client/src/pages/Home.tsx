@@ -38,10 +38,6 @@ export default function Home() {
 
         {/* Content */}
         <div className="relative z-10 container mx-auto px-4 text-center">
-          <div className="flex justify-center mb-8">
-            <img src={logo} alt="Vanguard Fencing Logo" className="h-32 md:h-40 object-contain" />
-          </div>
-          
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-heading font-bold text-white mb-6 tracking-tight leading-tight">
             SECURE YOUR <br />
             <span className="text-white">BOUNDARY</span>
@@ -206,9 +202,6 @@ export default function Home() {
       {/* 5. FOOTER */}
       <footer className="bg-slate-950 text-white py-16">
         <div className="container mx-auto px-4 text-center">
-          <div className="flex justify-center mb-8">
-            <img src={logo} alt="Vanguard Fencing Logo" className="h-24 object-contain" />
-          </div>
           
           <div className="max-w-md mx-auto mb-12">
             <Button size="lg" className="w-full bg-white hover:bg-slate-100 text-slate-950 font-bold h-16 px-10 text-xl uppercase tracking-wider shadow-xl">
