@@ -216,7 +216,7 @@ export default function Home() {
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center border-t border-white/10 pt-12 text-slate-400">
             <p className="flex items-center justify-center gap-2">
-              <Phone className="w-5 h-5" /> (555) 000-0000
+              <Phone className="w-5 h-5" /> 0413 543 551
             </p>
             <p>VanguardFencing.com.au</p>
             <p>Serving the Local Area</p>
