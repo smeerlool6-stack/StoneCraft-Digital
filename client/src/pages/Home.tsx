@@ -10,7 +10,7 @@ import {
 import { Phone, Star, Quote, Shield, Hammer, HardHat, Fence } from "lucide-react";
 
 // Asset Imports
-import logo from "@assets/WhatsApp_Image_2025-12-21_at_11.29.35_PM_1767690745176.jpeg";
+import logo from "@assets/WhatsApp_Image_2026-01-06_at_9.42.29_PM_1767696165394.jpeg";
 import project1 from "@assets/Gemini_Generated_Image_ac8cevac8cevac8c_1767690732801.png";
 import project2 from "@assets/Gemini_Generated_Image_l606ogl606ogl606_1767690739369.png";
 import heroNew from "@assets/Gemini_Generated_Image_hnqhgohnqhgohnqh_1767695998124.png";
