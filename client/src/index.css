@@ -34,65 +34,65 @@
 
 /* LIGHT MODE */
 :root {
-  --background: 0 0% 100%; /* White */
-  --foreground: 210 11% 15%; /* Dark Charcoal */
+  --background: 0 0% 100%;
+  --foreground: 222 47% 11%; /* Deep Navy */
   
   --card: 0 0% 98%;
-  --card-foreground: 210 11% 15%;
+  --card-foreground: 222 47% 11%;
  
   --popover: 0 0% 100%;
-  --popover-foreground: 210 11% 15%;
+  --popover-foreground: 222 47% 11%;
  
-  --primary: 15 75% 50%; /* Brick Red/Orange - Bold, Industrial */
+  --primary: 215 50% 23%; /* Vanguard Navy Blue */
   --primary-foreground: 0 0% 100%;
  
-  --secondary: 210 20% 90%; /* Concrete Light Grey */
-  --secondary-foreground: 210 11% 15%;
+  --secondary: 210 20% 90%;
+  --secondary-foreground: 222 47% 11%;
  
   --muted: 210 20% 96%;
   --muted-foreground: 215 16% 47%;
  
-  --accent: 35 90% 60%; /* Warning/Safety Yellow for accents if needed, or stick to brick */
-  --accent-foreground: 210 11% 15%;
+  --accent: 215 50% 23%;
+  --accent-foreground: 0 0% 100%;
  
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 210 40% 98%;
 
   --border: 214.3 31.8% 91.4%;
   --input: 214.3 31.8% 91.4%;
-  --ring: 15 75% 50%;
+  --ring: 215 50% 23%;
  
   --radius: 0.25rem;
 }
 
 .dark {
-  --background: 210 11% 10%;
+  --background: 222 47% 4%;
   --foreground: 0 0% 98%;
  
-  --card: 210 11% 12%;
+  --card: 222 47% 6%;
   --card-foreground: 0 0% 98%;
  
-  --popover: 210 11% 10%;
+  --popover: 222 47% 4%;
   --popover-foreground: 0 0% 98%;
  
-  --primary: 15 75% 55%;
+  --primary: 215 50% 33%;
   --primary-foreground: 0 0% 100%;
  
-  --secondary: 210 11% 20%;
+  --secondary: 222 47% 12%;
   --secondary-foreground: 0 0% 98%;
  
-  --muted: 210 11% 20%;
+  --muted: 222 47% 12%;
   --muted-foreground: 215 20.2% 65.1%;
  
-  --accent: 15 75% 55%;
+  --accent: 215 50% 33%;
   --accent-foreground: 0 0% 98%;
  
   --destructive: 0 62.8% 30.6%;
   --destructive-foreground: 0 0% 98%;
  
-  --border: 210 11% 20%;
-  --input: 210 11% 20%;
-  --ring: 15 75% 55%;
+  --border: 222 47% 12%;
+  --input: 222 47% 12%;
+  --ring: 215 50% 33%;
 }
 
 @layer base {

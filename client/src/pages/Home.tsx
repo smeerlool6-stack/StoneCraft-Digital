@@ -7,13 +7,13 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { Phone, ArrowRight, Star, Quote, CheckCircle2, Hammer, HardHat, BrickWall } from "lucide-react";
+import { Phone, Star, Quote, Shield, Hammer, HardHat, Fence } from "lucide-react";
 
 // Asset Imports
-import heroImage from "@assets/generated_images/professional_masonry_worker_laying_bricks_at_sunset.png";
-import project1 from "@assets/generated_images/elegant_stone_patio_with_fire_pit.png";
-import project2 from "@assets/generated_images/stone_retaining_wall_in_garden.png";
-import project3 from "@assets/generated_images/brick_house_facade_detail.png";
+import logo from "@assets/WhatsApp_Image_2025-12-21_at_11.29.35_PM_1767690745176.jpeg";
+import project1 from "@assets/Gemini_Generated_Image_ac8cevac8cevac8c_1767690732801.png";
+import project2 from "@assets/Gemini_Generated_Image_l606ogl606ogl606_1767690739369.png";
+import heroImage from "@assets/generated_images/professional_masonry_worker_laying_bricks_at_sunset.png"; // Placeholder for hero if needed, or use project images
 
 export default function Home() {
   const scrollToSection = (id: string) => {
@@ -31,31 +31,31 @@ export default function Home() {
         {/* Background Image with Overlay */}
         <div 
           className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat transform scale-105"
-          style={{ backgroundImage: `url(${heroImage})` }}
+          style={{ backgroundImage: `url(${project2})` }}
         >
-          <div className="absolute inset-0 bg-black/60" /> {/* Dark Overlay */}
+          <div className="absolute inset-0 bg-slate-950/70" /> {/* Dark Navy Overlay */}
         </div>
 
         {/* Content */}
         <div className="relative z-10 container mx-auto px-4 text-center">
-          <div className="inline-block px-3 py-1 mb-4 border border-white/30 rounded-full bg-white/10 backdrop-blur-sm">
-            <span className="text-white/90 text-sm font-medium tracking-widest uppercase">Premium Masonry Services</span>
+          <div className="flex justify-center mb-8">
+            <img src={logo} alt="Vanguard Fencing Logo" className="h-32 md:h-40 object-contain invert" />
           </div>
           
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-heading font-bold text-white mb-6 tracking-tight leading-tight">
-            BUILT TO LAST <br />
-            <span className="text-primary">SET IN STONE</span>
+            SECURE YOUR <br />
+            <span className="text-white">BOUNDARY</span>
           </h1>
           
-          <p className="text-xl md:text-2xl text-gray-200 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
-            Expert craftsmanship for patios, retaining walls, and custom brickwork. 
-            We build the foundation of your dreams.
+          <p className="text-xl md:text-2xl text-slate-200 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+            Professional Fencing Solutions. Expert installation for privacy, security, and curb appeal.
+            Vanguard Fencing: Your Property's Shield.
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Button 
               size="lg" 
-              className="h-14 px-8 text-lg font-bold uppercase tracking-wider bg-primary hover:bg-primary/90 text-white border-2 border-transparent shadow-[0_0_20px_rgba(220,38,38,0.3)] w-full sm:w-auto"
+              className="h-14 px-8 text-lg font-bold uppercase tracking-wider bg-white hover:bg-slate-100 text-slate-950 border-2 border-transparent w-full sm:w-auto"
             >
               <Phone className="mr-2 h-5 w-5" /> Call Us Now
             </Button>
@@ -70,66 +70,58 @@ export default function Home() {
             </Button>
           </div>
         </div>
-        
-        {/* Scroll Indicator */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce hidden md:block">
-          <div className="w-8 h-12 rounded-full border-2 border-white/30 flex items-start justify-center p-2">
-            <div className="w-1 h-3 bg-white/50 rounded-full" />
-          </div>
-        </div>
       </section>
 
-      {/* 2. OVERVIEW SECTION (Anchor destination) */}
+      {/* 2. OVERVIEW SECTION */}
       <section id="overview" className="py-20 md:py-32 bg-white">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
             <div className="space-y-4">
-              <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto md:mx-0">
-                <BrickWall className="h-8 w-8 text-primary" />
+              <div className="w-16 h-16 bg-slate-900/10 rounded-2xl flex items-center justify-center mx-auto md:mx-0">
+                <Fence className="h-8 w-8 text-slate-900" />
               </div>
-              <h3 className="text-2xl font-heading font-bold">Custom Brickwork</h3>
+              <h3 className="text-2xl font-heading font-bold">Colorbond Fencing</h3>
               <p className="text-muted-foreground text-lg leading-relaxed">
-                From structural repairs to ornamental facades, our master masons deliver precision in every brick laid.
+                Durable, low-maintenance, and modern security solutions for Australian homes.
               </p>
             </div>
             
             <div className="space-y-4">
-              <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto md:mx-0">
-                <Hammer className="h-8 w-8 text-primary" />
+              <div className="w-16 h-16 bg-slate-900/10 rounded-2xl flex items-center justify-center mx-auto md:mx-0">
+                <Shield className="h-8 w-8 text-slate-900" />
               </div>
-              <h3 className="text-2xl font-heading font-bold">Stone Patios</h3>
+              <h3 className="text-2xl font-heading font-bold">Privacy Screens</h3>
               <p className="text-muted-foreground text-lg leading-relaxed">
-                Transform your outdoor living space with durable, elegant natural stone installations designed for longevity.
+                Create your private oasis with stylish screening options designed for longevity.
               </p>
             </div>
             
             <div className="space-y-4">
-              <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto md:mx-0">
-                <HardHat className="h-8 w-8 text-primary" />
+              <div className="w-16 h-16 bg-slate-900/10 rounded-2xl flex items-center justify-center mx-auto md:mx-0">
+                <HardHat className="h-8 w-8 text-slate-900" />
               </div>
-              <h3 className="text-2xl font-heading font-bold">Retaining Walls</h3>
+              <h3 className="text-2xl font-heading font-bold">Expert Install</h3>
               <p className="text-muted-foreground text-lg leading-relaxed">
-                Functional and aesthetic solutions to manage your landscape with structural integrity and style.
+                Quality craftsmanship ensuring your fence stands straight and stays strong for years.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. MIDDLE SECTION (Our Work / Gallery) */}
-      <section className="py-20 bg-secondary/30 border-y border-border">
+      {/* 3. RECENT PROJECTS (Gallery) */}
+      <section className="py-20 bg-slate-50 border-y border-border">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-heading font-bold mb-4">RECENT PROJECTS</h2>
-            <div className="h-1 w-24 bg-primary mx-auto" />
+            <h2 className="text-4xl md:text-5xl font-heading font-bold mb-4 text-slate-900">RECENT PROJECTS</h2>
+            <div className="h-1 w-24 bg-slate-900 mx-auto" />
           </div>
           
           <Carousel className="w-full max-w-5xl mx-auto" opts={{ loop: true }}>
             <CarouselContent>
               {[
-                { img: project1, title: "Outdoor Living Space", desc: "Flagstone patio with custom fire pit" },
-                { img: project2, title: "Garden Retaining Wall", desc: "Natural stone landscape integration" },
-                { img: project3, title: "Heritage Restoration", desc: "Detailed brick facade renovation" },
+                { img: project1, title: "Modern Boundary", desc: "Full perimeter Colorbond installation" },
+                { img: project2, title: "Corner Lot Shield", desc: "Privacy fencing for high-visibility property" },
               ].map((item, index) => (
                 <CarouselItem key={index}>
                   <div className="p-1">
@@ -140,7 +132,7 @@ export default function Home() {
                           alt={item.title}
                           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-8 text-white">
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex flex-col justify-end p-8 text-white">
                           <h3 className="text-2xl md:text-3xl font-heading font-bold mb-2">{item.title}</h3>
                           <p className="text-white/80 text-lg">{item.desc}</p>
                         </div>
@@ -150,49 +142,49 @@ export default function Home() {
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <CarouselPrevious className="left-4 bg-white/10 hover:bg-white text-white hover:text-black border-0 backdrop-blur-md h-12 w-12" />
-            <CarouselNext className="right-4 bg-white/10 hover:bg-white text-white hover:text-black border-0 backdrop-blur-md h-12 w-12" />
+            <CarouselPrevious className="left-4 bg-slate-900/20 hover:bg-slate-900 text-white border-0 backdrop-blur-md h-12 w-12" />
+            <CarouselNext className="right-4 bg-slate-900/20 hover:bg-slate-900 text-white border-0 backdrop-blur-md h-12 w-12" />
           </Carousel>
         </div>
       </section>
 
-      {/* 4. SOCIAL PROOF (Reviews) */}
+      {/* 4. REVIEWS */}
       <section className="py-20 md:py-32 bg-white">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-heading font-bold mb-4">CLIENT REVIEWS</h2>
-            <div className="flex justify-center gap-1 text-primary mb-2">
+            <h2 className="text-4xl md:text-5xl font-heading font-bold mb-4 text-slate-900">CLIENT REVIEWS</h2>
+            <div className="flex justify-center gap-1 text-slate-900 mb-2">
               {[1, 2, 3, 4, 5].map((_, i) => (
                 <Star key={i} className="fill-current w-6 h-6" />
               ))}
             </div>
-            <p className="text-muted-foreground">Trusted by homeowners across the region</p>
+            <p className="text-muted-foreground">Trusted fencing specialists</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {[
               { 
-                name: "Robert Fox", 
+                name: "Damian W.", 
                 role: "Homeowner",
-                text: "The team was incredibly professional. They transformed our crumbling backyard wall into a beautiful stone feature. The craftsmanship is obvious." 
+                text: "Vanguard did an amazing job. The fence is perfect and it changed the whole look of our home. Fast and tidy." 
               },
               { 
-                name: "Sarah Jenkins", 
-                role: "Property Manager", 
-                text: "Fast, clean, and reliable. I've hired many contractors over the years, but SolidStone is on another level. Highly recommended." 
+                name: "Lisa K.", 
+                role: "Property Owner", 
+                text: "Professional from start to finish. The quality of the Colorbond work is top tier. Couldn't be happier." 
               },
               { 
-                name: "Michael Chen", 
-                role: "Homeowner", 
-                text: "Absolute perfectionists. They matched the new brickwork to our 1920s home exactly. You can't even tell where the old work ends and new begins." 
+                name: "Chris T.", 
+                role: "Developer", 
+                text: "Reliable team. They handle high-volume work without sacrificing quality. Best fencers in the area." 
               }
             ].map((review, index) => (
-              <Card key={index} className="bg-secondary/10 border-0 shadow-sm relative overflow-visible mt-6">
-                <div className="absolute -top-6 left-6 w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white shadow-lg">
+              <Card key={index} className="bg-slate-50 border-0 shadow-sm relative overflow-visible mt-6">
+                <div className="absolute -top-6 left-6 w-12 h-12 bg-slate-900 rounded-full flex items-center justify-center text-white shadow-lg">
                   <Quote className="w-6 h-6 fill-current" />
                 </div>
                 <CardContent className="pt-12 pb-8 px-8">
-                  <div className="flex gap-1 text-primary mb-4">
+                  <div className="flex gap-1 text-slate-900 mb-4">
                     {[1, 2, 3, 4, 5].map((_, i) => (
                       <Star key={i} className="fill-current w-4 h-4" />
                     ))}
@@ -210,31 +202,28 @@ export default function Home() {
       </section>
 
       {/* 5. FOOTER */}
-      <footer className="bg-stone-900 text-white py-16">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 items-center">
-            <div className="text-center md:text-left">
-              <h2 className="text-3xl font-heading font-bold mb-2">SOLID<span className="text-primary">STONE</span></h2>
-              <p className="text-stone-400">Building foundations for the future.</p>
-            </div>
-            
-            <div className="text-center">
-              <Button size="lg" className="w-full md:w-auto bg-primary hover:bg-primary/90 text-white font-bold h-16 px-10 text-xl uppercase tracking-wider">
-                Get a Free Quote
-              </Button>
-            </div>
-            
-            <div className="text-center md:text-right space-y-2 text-stone-300">
-              <p className="flex items-center justify-center md:justify-end gap-2">
-                <Phone className="w-5 h-5 text-primary" /> (555) 123-4567
-              </p>
-              <p>contact@solidstone.com</p>
-              <p>123 Masonry Lane, Stone City, ST</p>
-            </div>
+      <footer className="bg-slate-950 text-white py-16">
+        <div className="container mx-auto px-4 text-center">
+          <div className="flex justify-center mb-8">
+            <img src={logo} alt="Vanguard Fencing Logo" className="h-24 object-contain invert" />
           </div>
           
-          <div className="border-t border-white/10 mt-12 pt-8 text-center text-stone-500 text-sm">
-            &copy; 2024 SolidStone Masonry. All rights reserved.
+          <div className="max-w-md mx-auto mb-12">
+            <Button size="lg" className="w-full bg-white hover:bg-slate-100 text-slate-950 font-bold h-16 px-10 text-xl uppercase tracking-wider shadow-xl">
+              Get a Free Quote
+            </Button>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center border-t border-white/10 pt-12 text-slate-400">
+            <p className="flex items-center justify-center gap-2">
+              <Phone className="w-5 h-5" /> (555) 000-0000
+            </p>
+            <p>VanguardFencing.com.au</p>
+            <p>Serving the Local Area</p>
+          </div>
+          
+          <div className="mt-8 text-slate-600 text-sm">
+            &copy; 2024 Vanguard Fencing. All rights reserved.
           </div>
         </div>
       </footer>
