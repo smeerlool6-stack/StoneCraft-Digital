@@ -126,7 +126,7 @@ export default function Home() {
                 <CarouselItem key={index}>
                   <div className="p-1">
                     <Card className="overflow-hidden border-0 shadow-lg group">
-                      <CardContent className="p-0 relative aspect-[4/3] md:aspect-[16/9]">
+                      <CardContent className="p-0 relative aspect-square md:aspect-video">
                         <img 
                           src={item.img} 
                           alt={item.title}
