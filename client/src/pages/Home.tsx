@@ -53,12 +53,14 @@ export default function Home() {
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Button 
-              size="lg" 
-              className="h-14 px-8 text-lg font-bold uppercase tracking-wider bg-white hover:bg-slate-100 text-slate-950 border-2 border-transparent w-full sm:w-auto"
-            >
-              <Phone className="mr-2 h-5 w-5" /> Call Us Now
-            </Button>
+            <a href="tel:0413543551" className="w-full sm:w-auto">
+              <Button 
+                size="lg" 
+                className="h-14 px-8 text-lg font-bold uppercase tracking-wider bg-white hover:bg-slate-100 text-slate-950 border-2 border-transparent w-full"
+              >
+                <Phone className="mr-2 h-5 w-5" /> Call Us Now
+              </Button>
+            </a>
             
             <Button 
               variant="outline" 
