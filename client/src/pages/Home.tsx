@@ -25,9 +25,30 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background font-body">
+      {/* Navigation Bar */}
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-slate-200 h-20">
+        <div className="container mx-auto px-4 h-full flex items-center justify-between">
+          <div className="flex items-center gap-2 cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
+            <img src={logo} alt="Vanguard Fencing" className="h-12 w-auto" />
+          </div>
+
+          <div className="hidden md:flex items-center gap-8">
+            <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="font-heading font-bold uppercase tracking-wider text-slate-900 hover:text-primary transition-colors border-b-2 border-primary">Home</button>
+            <button onClick={() => scrollToSection("overview")} className="font-heading font-bold uppercase tracking-wider text-slate-600 hover:text-primary transition-colors">Services</button>
+            <button onClick={() => scrollToSection("gallery")} className="font-heading font-bold uppercase tracking-wider text-slate-600 hover:text-primary transition-colors">Gallery</button>
+            <button onClick={() => scrollToSection("reviews")} className="font-heading font-bold uppercase tracking-wider text-slate-600 hover:text-primary transition-colors">Reviews</button>
+          </div>
+
+          <a href="tel:0413543551">
+            <Button size="sm" className="bg-primary hover:bg-primary/90 text-white font-bold rounded-full px-6">
+              <Phone className="mr-2 h-4 w-4" /> 0413 543 551
+            </Button>
+          </a>
+        </div>
+      </nav>
       
       {/* 1. HERO SECTION */}
-      <section className="relative h-screen w-full overflow-hidden flex items-center justify-center">
+      <section className="relative h-screen w-full overflow-hidden flex items-center justify-center pt-20">
         {/* Background Image with Overlay */}
         <div 
           className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat transform scale-105"
@@ -117,7 +138,7 @@ export default function Home() {
       </section>
 
       {/* 3. RECENT PROJECTS (Gallery) */}
-      <section className="py-20 bg-slate-50 border-y border-border">
+      <section id="gallery" className="py-20 bg-slate-50 border-y border-border">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-heading font-bold mb-4 text-slate-900">RECENT PROJECTS</h2>
@@ -156,7 +177,7 @@ export default function Home() {
       </section>
 
       {/* 4. REVIEWS */}
-      <section className="py-20 md:py-32 bg-white">
+      <section id="reviews" className="py-20 md:py-32 bg-white">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-heading font-bold mb-4 text-slate-900">CLIENT REVIEWS</h2>
