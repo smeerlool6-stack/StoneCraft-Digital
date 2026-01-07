@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -7,7 +8,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { Phone, Star, Quote, Shield, Hammer, HardHat, Fence, CheckCircle2 } from "lucide-react";
+import { Phone, Star, Quote, Shield, Hammer, HardHat, Fence, CheckCircle2, ChevronDown } from "lucide-react";
 
 // Asset Imports
 import logo from "@assets/WhatsApp_Image_2026-01-06_at_9.42.29_PM_1767696165394.jpeg";
@@ -16,12 +17,73 @@ import project2 from "@assets/Gemini_Generated_Image_l606ogl606ogl606_1767690739
 import heroNew from "@assets/Gemini_Generated_Image_hnqhgohnqhgohnqh_1767695998124.png";
 
 export default function Home() {
+  const [showAllReviews, setShowAllReviews] = useState(false);
+
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
     }
   };
+
+  const reviews = [
+    { 
+      name: "Guy R.", 
+      location: "Sunbury, VIC",
+      date: "20 Oct 2025",
+      text: "IN 34 YEARS IN THIS INDUSTRY SELLING HOUSE/LAND PACKAGES IVE NEVER HAD BETTER SERVICE FROM A TRADESMAN !! IVE YOU NEED ANYTHING DONE GET BOB HE WAS SO BRILLIANT !!!" 
+    },
+    { 
+      name: "Mick T.", 
+      location: "Point Cook, VIC",
+      date: "12 Dec 2025",
+      text: "Spot on service from Bob and the boys. Needed an old wooden fence replaced with Colorbond and they smashed it out in no time. No dramas, no mess, and the fence looks top notch. Cheers guys!" 
+    },
+    { 
+      name: "Sarah W.", 
+      location: "Melton, VIC",
+      date: "5 Jan 2026",
+      text: "Hard to find reliable tradies these days but Bob is a legend. Professional, fair price, and actually shows up when he says he will. The quality of the fencing is brilliant. Highly recommend Vanguard for anyone in the West!" 
+    },
+    { 
+      name: "Dave L.", 
+      location: "Hoppers Crossing, VIC",
+      date: "18 Dec 2025",
+      text: "Absolute legends. Bob gave me a fair quote and the team got the job done faster than expected. Quality is 10/10. If you want a fence that actually stays up and looks the part, these are the blokes to call. Cheers!" 
+    },
+    { 
+      name: "Chris P.", 
+      location: "Tarneit, VIC",
+      date: "2 Jan 2026",
+      text: "Bob and his crew did a cracking job on our side fence. Even the neighbor was impressed with how tidy they kept the site. Professional service from start to finish. Hard to find good ones like this. Highly recommended." 
+    },
+    { 
+      name: "Baz", 
+      location: "Deer Park, VIC",
+      date: "6 Jan 2026",
+      text: "Top shelf workmanship. No mucking around, just straight to work and a brilliant finish. Best fencing mob in the west for sure. Stoked with the result, thanks again Bob!" 
+    },
+    { 
+      name: "John S.", 
+      location: "Taylors Hill, VIC",
+      date: "20 Nov 2025",
+      text: "Very happy with our new Colorbond fence. Bob and the team were reliable, turned up when they said they would, and completed the job quickly. Workmanship is clean, tidy and exactly what we wanted. Highly recommend." 
+    },
+    { 
+      name: "Archie", 
+      location: "Werribee, VIC",
+      date: "1 Sep 2025",
+      text: "I recently hired Ibrahim (Vanguard Fencing) to build a timber fence at my property in Werribee, and I couldn’t be happier with the result. He delivered outstanding workmanship, was prompt with communication, and showed up exactly when promised—no delays, no fuss. His quote was very reasonable, and he maintained a friendly, professional attitude throughout the entire job." 
+    },
+    { 
+      name: "Robert D.", 
+      location: "Albanvale, VIC",
+      date: "4 Oct 2025",
+      text: "Connected with VANGUARD FENCING and would recommend them. Great service and reliable workmanship."
+    }
+  ];
+
+  const displayedReviews = showAllReviews ? reviews : reviews.slice(0, 3);
 
   return (
     <div className="min-h-screen bg-background font-body">
@@ -189,46 +251,9 @@ export default function Home() {
             <p className="text-muted-foreground">Trusted fencing specialists</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {[
-              { 
-                name: "Guy R.", 
-                location: "Sunbury, VIC",
-                date: "20 Oct 2025",
-                text: "IN 34 YEARS IN THIS INDUSTRY SELLING HOUSE/LAND PACKAGES IVE NEVER HAD BETTER SERVICE FROM A TRADESMAN !! IVE YOU NEED ANYTHING DONE GET BOB HE WAS SO BRILLIANT !!!" 
-              },
-              { 
-                name: "Mick T.", 
-                location: "Point Cook, VIC",
-                date: "12 Dec 2025",
-                text: "Spot on service from Bob and the boys. Needed an old wooden fence replaced with Colorbond and they smashed it out in no time. No dramas, no mess, and the fence looks top notch. Cheers guys!" 
-              },
-              { 
-                name: "Sarah W.", 
-                location: "Melton, VIC",
-                date: "5 Jan 2026",
-                text: "Hard to find reliable tradies these days but Bob is a legend. Professional, fair price, and actually shows up when he says he will. The quality of the fencing is brilliant. Highly recommend Vanguard for anyone in the West!" 
-              },
-              { 
-                name: "John S.", 
-                location: "Taylors Hill, VIC",
-                date: "20 Nov 2025",
-                text: "Very happy with our new Colorbond fence. Bob and the team were reliable, turned up when they said they would, and completed the job quickly. Workmanship is clean, tidy and exactly what we wanted. Highly recommend." 
-              },
-              { 
-                name: "Archie", 
-                location: "Werribee, VIC",
-                date: "1 Sep 2025",
-                text: "I recently hired Ibrahim (Vanguard Fencing) to build a timber fence at my property in Werribee, and I couldn’t be happier with the result. He delivered outstanding workmanship, was prompt with communication, and showed up exactly when promised—no delays, no fuss. His quote was very reasonable, and he maintained a friendly, professional attitude throughout the entire job." 
-              },
-              { 
-                name: "Robert D.", 
-                location: "Albanvale, VIC",
-                date: "4 Oct 2025",
-                text: "Connected with VANGUARD FENCING and would recommend them. Great service and reliable workmanship."
-              }
-            ].map((review, index) => (
-              <Card key={index} className="bg-white border border-slate-100 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden mt-6 min-h-[320px]">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto transition-all duration-500">
+            {displayedReviews.map((review, index) => (
+              <Card key={index} className="bg-white border border-slate-100 shadow-sm hover:shadow-md transition-all animate-in fade-in slide-in-from-bottom-4 duration-500 relative overflow-hidden mt-6 min-h-[320px]">
                 <CardContent className="pt-8 pb-8 px-8">
                   <div className="flex items-center gap-4 mb-6">
                     <div className="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center text-slate-400 font-bold text-lg">
@@ -251,6 +276,18 @@ export default function Home() {
                 </CardContent>
               </Card>
             ))}
+          </div>
+
+          <div className="mt-16 text-center">
+            <Button 
+              variant="outline" 
+              size="lg" 
+              onClick={() => setShowAllReviews(!showAllReviews)}
+              className="group font-bold uppercase tracking-wider h-14 px-10 border-slate-200 hover:bg-slate-50 transition-all"
+            >
+              {showAllReviews ? "Show Less" : "See More Reviews"}
+              <ChevronDown className={`ml-2 h-5 w-5 transition-transform duration-300 ${showAllReviews ? "rotate-180" : ""}`} />
+            </Button>
           </div>
         </div>
       </section>
