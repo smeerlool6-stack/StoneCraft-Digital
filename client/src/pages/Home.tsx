@@ -198,16 +198,16 @@ export default function Home() {
                 text: "I recently hired Ibrahim (Vanguard Fencing) to build a timber fence at my property in Werribee, and I couldn’t be happier with the result. He delivered outstanding workmanship, was prompt with communication, and showed up exactly when promised—no delays, no fuss. His quote was very reasonable, and he maintained a friendly, professional attitude throughout the entire job. Beyond the fencing, he also carried out some maintenance work on my pergola, which was a great bonus. If you're looking for a reliable, skilled, and approachable tradie for fencing or general handyman work, I highly recommend his services." 
               },
               { 
-                name: "Lisa K.", 
-                location: "Point Cook",
-                date: "1 month ago",
-                text: "Professional from start to finish. The quality of the Colorbond work is top tier. They were on time and the price was exactly as quoted. Couldn't be happier with the privacy screens." 
+                name: "Robert", 
+                location: "Werribee, VIC",
+                date: "Aug 2025",
+                text: "Highly recommend Ibrahim for any fencing needs. He was professional, reliable, and did a fantastic job on our side fence. Great communication throughout the process and very competitive pricing."
               },
               { 
-                name: "Chris T.", 
-                location: "Hoppers Crossing",
-                date: "3 days ago",
-                text: "Reliable team. They handle high-volume work without sacrificing quality. Best fencers in the area by far. The alignment is perfect and the site was left spotless." 
+                name: "Sarah", 
+                location: "Point Cook, VIC",
+                date: "Jul 2025",
+                text: "Excellent service from Vanguard Fencing. Ibrahim was very helpful and provided great advice on the best fencing options for our property. The installation was seamless and the final result looks amazing. Will definitely use them again."
               }
             ].map((review, index) => (
               <Card key={index} className="bg-white border border-slate-100 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden mt-6">
