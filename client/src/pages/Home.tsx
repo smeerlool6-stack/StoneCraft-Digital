@@ -162,10 +162,10 @@ export default function Home() {
             <Button 
               variant="outline" 
               size="lg"
-              onClick={() => scrollToSection("overview")}
+              onClick={() => scrollToSection("reviews")}
               className="h-14 px-8 text-lg font-bold uppercase tracking-wider text-white border-2 border-white/50 hover:bg-white/10 hover:text-white hover:border-white bg-transparent w-full sm:w-auto"
             >
-              Quick Overview
+              WHAT THE MATES SAY
             </Button>
           </div>
         </div>
