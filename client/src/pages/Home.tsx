@@ -265,7 +265,7 @@ export default function Home() {
                   Service Type
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {["Colorbond Fencing", "Privacy Screens", "Gates & Automation"].map((service) => (
+                  {["Colorbond Fencing", "Privacy Screens", "Pool Fencing", "Gates & Automation"].map((service) => (
                     <button
                       key={service}
                       onClick={() => setQuoteData({ ...quoteData, service })}
