@@ -192,10 +192,10 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {[
               { 
-                name: "Damian W.", 
-                location: "Werribee",
-                date: "2 weeks ago",
-                text: "Vanguard did an amazing job. The fence is perfect and it changed the whole look of our home. Fast and tidy. Highly recommend them for anyone in the Western Suburbs." 
+                name: "Archie", 
+                location: "Werribee, VIC",
+                date: "1 Sep 2025",
+                text: "I recently hired Ibrahim (Vanguard Fencing) to build a timber fence at my property in Werribee, and I couldn’t be happier with the result. He delivered outstanding workmanship, was prompt with communication, and showed up exactly when promised—no delays, no fuss. His quote was very reasonable, and he maintained a friendly, professional attitude throughout the entire job. Beyond the fencing, he also carried out some maintenance work on my pergola, which was a great bonus. If you're looking for a reliable, skilled, and approachable tradie for fencing or general handyman work, I highly recommend his services." 
               },
               { 
                 name: "Lisa K.", 
