@@ -192,25 +192,43 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {[
               { 
+                name: "Guy R.", 
+                location: "Sunbury, VIC",
+                date: "20 Oct 2025",
+                text: "IN 34 YEARS IN THIS INDUSTRY SELLING HOUSE/LAND PACKAGES IVE NEVER HAD BETTER SERVICE FROM A TRADESMAN !! IVE YOU NEED ANYTHING DONE GET BOB HE WAS SO BRILLIANT !!!" 
+              },
+              { 
+                name: "Mick T.", 
+                location: "Point Cook, VIC",
+                date: "12 Dec 2025",
+                text: "Spot on service from Bob and the boys. Needed an old wooden fence replaced with Colorbond and they smashed it out in no time. No dramas, no mess, and the fence looks top notch. Cheers guys!" 
+              },
+              { 
+                name: "Sarah W.", 
+                location: "Melton, VIC",
+                date: "5 Jan 2026",
+                text: "Hard to find reliable tradies these days but Bob is a legend. Professional, fair price, and actually shows up when he says he will. The quality of the fencing is brilliant. Highly recommend Vanguard for anyone in the West!" 
+              },
+              { 
+                name: "John S.", 
+                location: "Taylors Hill, VIC",
+                date: "20 Nov 2025",
+                text: "Very happy with our new Colorbond fence. Bob and the team were reliable, turned up when they said they would, and completed the job quickly. Workmanship is clean, tidy and exactly what we wanted. Highly recommend." 
+              },
+              { 
                 name: "Archie", 
                 location: "Werribee, VIC",
                 date: "1 Sep 2025",
-                text: "I recently hired Ibrahim (Vanguard Fencing) to build a timber fence at my property in Werribee, and I couldn’t be happier with the result. He delivered outstanding workmanship, was prompt with communication, and showed up exactly when promised—no delays, no fuss. His quote was very reasonable, and he maintained a friendly, professional attitude throughout the entire job. Beyond the fencing, he also carried out some maintenance work on my pergola, which was a great bonus. If you're looking for a reliable, skilled, and approachable tradie for fencing or general handyman work, I highly recommend his services." 
+                text: "I recently hired Ibrahim (Vanguard Fencing) to build a timber fence at my property in Werribee, and I couldn’t be happier with the result. He delivered outstanding workmanship, was prompt with communication, and showed up exactly when promised—no delays, no fuss. His quote was very reasonable, and he maintained a friendly, professional attitude throughout the entire job." 
               },
               { 
-                name: "Robert", 
-                location: "Werribee, VIC",
-                date: "Aug 2025",
-                text: "Highly recommend Ibrahim for any fencing needs. He was professional, reliable, and did a fantastic job on our side fence. Great communication throughout the process and very competitive pricing."
-              },
-              { 
-                name: "Sarah", 
-                location: "Point Cook, VIC",
-                date: "Jul 2025",
-                text: "Excellent service from Vanguard Fencing. Ibrahim was very helpful and provided great advice on the best fencing options for our property. The installation was seamless and the final result looks amazing. Will definitely use them again."
+                name: "Robert D.", 
+                location: "Albanvale, VIC",
+                date: "4 Oct 2025",
+                text: "Connected with VANGUARD FENCING and would recommend them. Great service and reliable workmanship."
               }
             ].map((review, index) => (
-              <Card key={index} className="bg-white border border-slate-100 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden mt-6">
+              <Card key={index} className="bg-white border border-slate-100 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden mt-6 min-h-[320px]">
                 <CardContent className="pt-8 pb-8 px-8">
                   <div className="flex items-center gap-4 mb-6">
                     <div className="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center text-slate-400 font-bold text-lg">
@@ -226,7 +244,7 @@ export default function Home() {
                       <Star key={i} className="fill-current w-4 h-4" />
                     ))}
                   </div>
-                  <p className="text-base text-slate-600 mb-4 leading-relaxed line-clamp-4 italic">"{review.text}"</p>
+                  <p className="text-base text-slate-600 mb-4 leading-relaxed line-clamp-6 italic">"{review.text}"</p>
                   <div className="flex items-center gap-2 text-xs font-bold text-green-600 uppercase tracking-tighter">
                     <CheckCircle2 className="w-4 h-4" /> Verified Customer
                   </div>
