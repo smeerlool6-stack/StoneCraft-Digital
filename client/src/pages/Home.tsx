@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -18,6 +18,37 @@ import heroNew from "@assets/Gemini_Generated_Image_hnqhgohnqhgohnqh_17676959981
 
 export default function Home() {
   const [showAllReviews, setShowAllReviews] = useState(false);
+  const [isNavVisible, setIsNavVisible] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
+  const [isNavTransparent, setIsNavTransparent] = useState(true);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      
+      // Control transparency based on scroll position (at the top)
+      if (currentScrollY < 50) {
+        setIsNavTransparent(true);
+      } else {
+        setIsNavTransparent(false);
+      }
+
+      // Control visibility based on scroll direction
+      if (currentScrollY > lastScrollY && currentScrollY > 100) {
+        // Scrolling down
+        setIsNavVisible(false);
+      } else {
+        // Scrolling up
+        setIsNavVisible(true);
+      }
+      
+      setLastScrollY(currentScrollY);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [lastScrollY]);
+
   const [quoteData, setQuoteData] = useState({
     service: "Colorbond Fencing",
     length: "10-20m",
@@ -98,21 +129,57 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background font-body">
       {/* Navigation Bar */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-slate-200 h-20">
+      <nav 
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 h-20 ${
+          isNavVisible ? "translate-y-0" : "-translate-y-full"
+        } ${
+          isNavTransparent 
+            ? "bg-transparent border-transparent" 
+            : "bg-white/95 backdrop-blur-sm border-b border-slate-200"
+        }`}
+      >
         <div className="container mx-auto px-4 h-full flex items-center justify-between">
-          <div className="flex items-center gap-2 cursor-pointer bg-white p-1 rounded" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
+          <div className="flex items-center gap-2 cursor-pointer bg-white p-1 rounded shadow-sm" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
             <img src={logo} alt="Vanguard Fencing" className="h-12 w-auto" />
           </div>
 
           <div className="hidden md:flex items-center gap-8">
-            <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="font-heading font-bold uppercase tracking-wider text-slate-900 hover:text-primary transition-colors border-b-2 border-primary">Home</button>
-            <button onClick={() => scrollToSection("overview")} className="font-heading font-bold uppercase tracking-wider text-slate-600 hover:text-primary transition-colors">Services</button>
-            <button onClick={() => scrollToSection("gallery")} className="font-heading font-bold uppercase tracking-wider text-slate-600 hover:text-primary transition-colors">Gallery</button>
-            <button onClick={() => scrollToSection("reviews")} className="font-heading font-bold uppercase tracking-wider text-slate-600 hover:text-primary transition-colors">Reviews</button>
+            <button 
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} 
+              className={`font-heading font-bold uppercase tracking-wider transition-colors border-b-2 ${
+                isNavTransparent ? "text-white border-white" : "text-slate-900 border-primary"
+              }`}
+            >
+              Home
+            </button>
+            <button 
+              onClick={() => scrollToSection("overview")} 
+              className={`font-heading font-bold uppercase tracking-wider transition-colors ${
+                isNavTransparent ? "text-white/80 hover:text-white" : "text-slate-600 hover:text-primary"
+              }`}
+            >
+              Services
+            </button>
+            <button 
+              onClick={() => scrollToSection("gallery")} 
+              className={`font-heading font-bold uppercase tracking-wider transition-colors ${
+                isNavTransparent ? "text-white/80 hover:text-white" : "text-slate-600 hover:text-primary"
+              }`}
+            >
+              Gallery
+            </button>
+            <button 
+              onClick={() => scrollToSection("reviews")} 
+              className={`font-heading font-bold uppercase tracking-wider transition-colors ${
+                isNavTransparent ? "text-white/80 hover:text-white" : "text-slate-600 hover:text-primary"
+              }`}
+            >
+              Reviews
+            </button>
           </div>
 
           <a href="tel:0413543551">
-            <Button size="sm" className="bg-primary hover:bg-primary/90 text-white font-bold rounded-full px-6">
+            <Button size="sm" className="bg-primary hover:bg-primary/90 text-white font-bold rounded-full px-6 shadow-lg">
               <Phone className="mr-2 h-4 w-4" /> 0413 543 551
             </Button>
           </a>
