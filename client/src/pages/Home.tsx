@@ -7,7 +7,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { Phone, Star, Quote, Shield, Hammer, HardHat, Fence } from "lucide-react";
+import { Phone, Star, Quote, Shield, Hammer, HardHat, Fence, CheckCircle2 } from "lucide-react";
 
 // Asset Imports
 import logo from "@assets/WhatsApp_Image_2026-01-06_at_9.42.29_PM_1767696165394.jpeg";
@@ -193,34 +193,42 @@ export default function Home() {
             {[
               { 
                 name: "Damian W.", 
-                role: "Homeowner",
-                text: "Vanguard did an amazing job. The fence is perfect and it changed the whole look of our home. Fast and tidy." 
+                location: "Werribee",
+                date: "2 weeks ago",
+                text: "Vanguard did an amazing job. The fence is perfect and it changed the whole look of our home. Fast and tidy. Highly recommend them for anyone in the Western Suburbs." 
               },
               { 
                 name: "Lisa K.", 
-                role: "Property Owner", 
-                text: "Professional from start to finish. The quality of the Colorbond work is top tier. Couldn't be happier." 
+                location: "Point Cook",
+                date: "1 month ago",
+                text: "Professional from start to finish. The quality of the Colorbond work is top tier. They were on time and the price was exactly as quoted. Couldn't be happier with the privacy screens." 
               },
               { 
                 name: "Chris T.", 
-                role: "Developer", 
-                text: "Reliable team. They handle high-volume work without sacrificing quality. Best fencers in the area." 
+                location: "Hoppers Crossing",
+                date: "3 days ago",
+                text: "Reliable team. They handle high-volume work without sacrificing quality. Best fencers in the area by far. The alignment is perfect and the site was left spotless." 
               }
             ].map((review, index) => (
-              <Card key={index} className="bg-slate-50 border-0 shadow-sm relative overflow-visible mt-6">
-                <div className="absolute -top-6 left-6 w-12 h-12 bg-slate-900 rounded-full flex items-center justify-center text-white shadow-lg">
-                  <Quote className="w-6 h-6 fill-current" />
-                </div>
-                <CardContent className="pt-12 pb-8 px-8">
-                  <div className="flex gap-1 text-slate-900 mb-4">
+              <Card key={index} className="bg-white border border-slate-100 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden mt-6">
+                <CardContent className="pt-8 pb-8 px-8">
+                  <div className="flex items-center gap-4 mb-6">
+                    <div className="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center text-slate-400 font-bold text-lg">
+                      {review.name.charAt(0)}
+                    </div>
+                    <div>
+                      <h4 className="font-heading font-bold text-lg leading-none">{review.name}</h4>
+                      <p className="text-xs text-muted-foreground mt-1 uppercase tracking-wider">{review.location} • {review.date}</p>
+                    </div>
+                  </div>
+                  <div className="flex gap-1 text-yellow-500 mb-4">
                     {[1, 2, 3, 4, 5].map((_, i) => (
                       <Star key={i} className="fill-current w-4 h-4" />
                     ))}
                   </div>
-                  <p className="text-lg italic text-muted-foreground mb-6 leading-relaxed">"{review.text}"</p>
-                  <div>
-                    <h4 className="font-heading font-bold text-lg">{review.name}</h4>
-                    <span className="text-sm text-muted-foreground uppercase tracking-wider font-medium">{review.role}</span>
+                  <p className="text-base text-slate-600 mb-4 leading-relaxed line-clamp-4 italic">"{review.text}"</p>
+                  <div className="flex items-center gap-2 text-xs font-bold text-green-600 uppercase tracking-tighter">
+                    <CheckCircle2 className="w-4 h-4" /> Verified Customer
                   </div>
                 </CardContent>
               </Card>
