@@ -57,6 +57,15 @@ export default function Home() {
                 <Phone className="mr-2 h-5 w-5" /> Call Us Now
               </Button>
             </a>
+
+            <a href="sms:0413543551?body=Hi Vanguard Fencing, I would like to request a quote." className="w-full sm:w-auto">
+              <Button 
+                size="lg" 
+                className="h-14 px-8 text-lg font-bold uppercase tracking-wider bg-primary hover:bg-primary/90 text-white border-2 border-transparent w-full shadow-lg"
+              >
+                Send Request
+              </Button>
+            </a>
             
             <Button 
               variant="outline" 
