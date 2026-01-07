@@ -18,12 +18,23 @@ import heroNew from "@assets/Gemini_Generated_Image_hnqhgohnqhgohnqh_17676959981
 
 export default function Home() {
   const [showAllReviews, setShowAllReviews] = useState(false);
+  const [quoteData, setQuoteData] = useState({
+    service: "Colorbond Fencing",
+    length: "10-20m",
+    gate: "No",
+    height: "180cm"
+  });
 
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
     }
+  };
+
+  const handleSmsQuote = () => {
+    const message = `Hello Vanguard Fencing, I need a quote for: ${quoteData.service}, Length: ${quoteData.length}, Gate: ${quoteData.gate}, Height: ${quoteData.height}`;
+    window.location.href = `sms:0413543551?body=${encodeURIComponent(message)}`;
   };
 
   const reviews = [
@@ -141,14 +152,13 @@ export default function Home() {
               </Button>
             </a>
 
-            <a href="sms:0413543551?body=Hi Vanguard Fencing, I would like to request a quote." className="w-full sm:w-auto">
-              <Button 
-                size="lg" 
-                className="h-14 px-8 text-lg font-bold uppercase tracking-wider bg-primary hover:bg-primary/90 text-white border-2 border-transparent w-full shadow-lg"
-              >
-                Send Request
-              </Button>
-            </a>
+            <Button 
+              size="lg" 
+              onClick={() => scrollToSection("quote-generator")}
+              className="h-14 px-8 text-lg font-bold uppercase tracking-wider bg-primary hover:bg-primary/90 text-white border-2 border-transparent w-full shadow-lg"
+            >
+              Send Request
+            </Button>
             
             <Button 
               variant="outline" 
@@ -203,7 +213,7 @@ export default function Home() {
       <section id="gallery" className="py-20 bg-slate-50 border-y border-border">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-heading font-bold mb-4 text-slate-900">RECENT PROJECTS</h2>
+            <h2 className="text-4xl md:text-5xl font-heading font-bold mb-4 text-slate-900 uppercase tracking-tighter">RECENT PROJECTS</h2>
             <div className="h-1 w-24 bg-slate-900 mx-auto" />
           </div>
           
@@ -223,7 +233,7 @@ export default function Home() {
                           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex flex-col justify-end p-8 text-white">
-                          <h3 className="text-2xl md:text-3xl font-heading font-bold mb-2">{item.title}</h3>
+                          <h3 className="text-2xl md:text-3xl font-heading font-bold mb-2 uppercase">{item.title}</h3>
                           <p className="text-white/80 text-lg">{item.desc}</p>
                         </div>
                       </CardContent>
@@ -236,6 +246,132 @@ export default function Home() {
             <CarouselNext className="right-4 bg-slate-900/20 hover:bg-slate-900 text-white border-0 backdrop-blur-md h-12 w-12" />
           </Carousel>
         </div>
+      </section>
+
+      {/* NEW: SMART QUOTE GENERATOR */}
+      <section id="quote-generator" className="py-20 md:py-32 bg-slate-950 text-white overflow-hidden relative">
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-6xl font-heading font-bold mb-4 tracking-tighter uppercase">GET YOUR INSTANT QUOTE</h2>
+            <p className="text-slate-400 text-lg max-w-2xl mx-auto">Select your requirements below and send them directly to our team via SMS for a fast estimate.</p>
+          </div>
+
+          <div className="max-w-4xl mx-auto bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 md:p-12 shadow-2xl">
+            <div className="grid grid-cols-1 gap-12">
+              
+              {/* Step 1: Service Type */}
+              <div className="space-y-6">
+                <label className="text-sm font-bold uppercase tracking-widest text-primary flex items-center gap-2">
+                  <span className="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center text-xs">01</span>
+                  Service Type
+                </label>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {["Colorbond Fencing", "Privacy Screens", "Timber Fencing", "Gates & Automation"].map((service) => (
+                    <button
+                      key={service}
+                      onClick={() => setQuoteData({ ...quoteData, service })}
+                      className={`h-16 px-6 rounded-xl font-bold text-left transition-all border-2 ${
+                        quoteData.service === service 
+                        ? "bg-primary border-primary text-white shadow-[0_0_20px_rgba(var(--primary),0.3)]" 
+                        : "bg-white/5 border-white/10 text-white hover:bg-white/10"
+                      }`}
+                    >
+                      {service}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Step 2: Distance */}
+              <div className="space-y-6">
+                <label className="text-sm font-bold uppercase tracking-widest text-primary flex items-center gap-2">
+                  <span className="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center text-xs">02</span>
+                  Total Length (Approx)
+                </label>
+                <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                  {["0-5m", "5-10m", "10-20m", "20-30m", "30m+"].map((len) => (
+                    <button
+                      key={len}
+                      onClick={() => setQuoteData({ ...quoteData, length: len })}
+                      className={`h-14 rounded-xl font-bold transition-all border-2 ${
+                        quoteData.length === len 
+                        ? "bg-primary border-primary text-white" 
+                        : "bg-white/5 border-white/10 text-white hover:bg-white/10"
+                      }`}
+                    >
+                      {len}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+                {/* Step 3: Gate */}
+                <div className="space-y-6">
+                  <label className="text-sm font-bold uppercase tracking-widest text-primary flex items-center gap-2">
+                    <span className="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center text-xs">03</span>
+                    Include Gate?
+                  </label>
+                  <div className="flex gap-4">
+                    {["Yes", "No"].map((choice) => (
+                      <button
+                        key={choice}
+                        onClick={() => setQuoteData({ ...quoteData, gate: choice })}
+                        className={`flex-1 h-14 rounded-xl font-bold transition-all border-2 ${
+                          quoteData.gate === choice 
+                          ? "bg-primary border-primary text-white" 
+                          : "bg-white/5 border-white/10 text-white hover:bg-white/10"
+                        }`}
+                      >
+                        {choice}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Step 4: Height */}
+                <div className="space-y-6">
+                  <label className="text-sm font-bold uppercase tracking-widest text-primary flex items-center gap-2">
+                    <span className="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center text-xs">04</span>
+                    Height
+                  </label>
+                  <div className="flex gap-4">
+                    {["180cm", "200cm", "230cm"].map((h) => (
+                      <button
+                        key={h}
+                        onClick={() => setQuoteData({ ...quoteData, height: h })}
+                        className={`flex-1 h-14 rounded-xl font-bold transition-all border-2 ${
+                          quoteData.height === h 
+                          ? "bg-primary border-primary text-white" 
+                          : "bg-white/5 border-white/10 text-white hover:bg-white/10"
+                        }`}
+                      >
+                        {h}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* SMS Action */}
+              <div className="pt-8 border-t border-white/10">
+                <Button 
+                  onClick={handleSmsQuote}
+                  size="lg" 
+                  className="w-full h-20 text-xl font-black uppercase tracking-widest bg-white hover:bg-primary hover:text-white text-slate-950 transition-all shadow-[0_20px_40px_rgba(0,0,0,0.3)] group"
+                >
+                  <Phone className="mr-3 h-6 w-6 group-hover:scale-110 transition-transform" /> 
+                  Send via SMS
+                </Button>
+                <p className="text-center text-slate-500 mt-6 text-sm font-medium">Clicking will open your native SMS app with your selections pre-filled.</p>
+              </div>
+
+            </div>
+          </div>
+        </div>
+        
+        {/* Background Decorative Element */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/20 rounded-full blur-[120px] pointer-events-none opacity-20" />
       </section>
 
       {/* 4. REVIEWS */}
@@ -297,7 +433,11 @@ export default function Home() {
         <div className="container mx-auto px-4 text-center">
           
           <div className="max-w-md mx-auto mb-12">
-            <Button size="lg" className="w-full bg-white hover:bg-slate-100 text-slate-950 font-bold h-16 px-10 text-xl uppercase tracking-wider shadow-xl">
+            <Button 
+              size="lg" 
+              onClick={() => scrollToSection("quote-generator")}
+              className="w-full bg-white hover:bg-slate-100 text-slate-950 font-bold h-16 px-10 text-xl uppercase tracking-wider shadow-xl"
+            >
               Get a Free Quote
             </Button>
           </div>
