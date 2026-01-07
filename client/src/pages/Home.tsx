@@ -28,7 +28,7 @@ export default function Home() {
       {/* Navigation Bar */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm border-b border-slate-200 h-20">
         <div className="container mx-auto px-4 h-full flex items-center justify-between">
-          <div className="flex items-center gap-2 cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
+          <div className="flex items-center gap-2 cursor-pointer bg-white p-1 rounded" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
             <img src={logo} alt="Vanguard Fencing" className="h-12 w-auto" />
           </div>
 
