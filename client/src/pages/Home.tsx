@@ -21,8 +21,7 @@ export default function Home() {
   const [quoteData, setQuoteData] = useState({
     service: "Colorbond Fencing",
     length: "10-20m",
-    gate: "No",
-    height: "180cm"
+    gate: "No"
   });
 
   const scrollToSection = (id: string) => {
@@ -33,7 +32,7 @@ export default function Home() {
   };
 
   const handleSmsQuote = () => {
-    const message = `Hello Vanguard Fencing, I need a quote for: ${quoteData.service}, Length: ${quoteData.length}, Gate: ${quoteData.gate}, Height: ${quoteData.height}`;
+    const message = `Hello Vanguard Fencing, I need a quote for: ${quoteData.service}, Length: ${quoteData.length}, Gate: ${quoteData.gate}`;
     window.location.href = `sms:0413543551?body=${encodeURIComponent(message)}`;
   };
 
@@ -157,7 +156,7 @@ export default function Home() {
               onClick={() => scrollToSection("quote-generator")}
               className="h-14 px-8 text-lg font-bold uppercase tracking-wider bg-primary hover:bg-primary/90 text-white border-2 border-transparent w-full shadow-lg"
             >
-              Send Request
+              FREE QUOTE
             </Button>
             
             <Button 
@@ -266,7 +265,7 @@ export default function Home() {
                   Service Type
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {["Colorbond Fencing", "Privacy Screens", "Timber Fencing", "Gates & Automation"].map((service) => (
+                  {["Colorbond Fencing", "Privacy Screens", "Gates & Automation"].map((service) => (
                     <button
                       key={service}
                       onClick={() => setQuoteData({ ...quoteData, service })}
@@ -305,7 +304,7 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+              <div className="grid grid-cols-1 gap-12">
                 {/* Step 3: Gate */}
                 <div className="space-y-6">
                   <label className="text-sm font-bold uppercase tracking-widest text-primary flex items-center gap-2">
@@ -324,29 +323,6 @@ export default function Home() {
                         }`}
                       >
                         {choice}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Step 4: Height */}
-                <div className="space-y-6">
-                  <label className="text-sm font-bold uppercase tracking-widest text-primary flex items-center gap-2">
-                    <span className="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center text-xs">04</span>
-                    Height
-                  </label>
-                  <div className="flex gap-4">
-                    {["180cm", "200cm", "230cm"].map((h) => (
-                      <button
-                        key={h}
-                        onClick={() => setQuoteData({ ...quoteData, height: h })}
-                        className={`flex-1 h-14 rounded-xl font-bold transition-all border-2 ${
-                          quoteData.height === h 
-                          ? "bg-primary border-primary text-white" 
-                          : "bg-white/5 border-white/10 text-white hover:bg-white/10"
-                        }`}
-                      >
-                        {h}
                       </button>
                     ))}
                   </div>
