@@ -64,7 +64,7 @@ export default function Home() {
 
   const handleSmsQuote = () => {
     const message = `Hello Vanguard Fencing, I need a quote for: ${quoteData.service}, Length: ${quoteData.length}, Gate: ${quoteData.gate}`;
-    window.location.href = `sms:0413543551?body=${encodeURIComponent(message)}`;
+    window.location.href = `sms:0477194480?body=${encodeURIComponent(message)}`;
   };
 
   const reviews = [
@@ -178,9 +178,9 @@ export default function Home() {
             </button>
           </div>
 
-          <a href="tel:0413543551">
+          <a href="tel:0477194480">
             <Button size="sm" className="bg-primary hover:bg-primary/90 text-white font-bold rounded-full px-6 shadow-lg">
-              <Phone className="mr-2 h-4 w-4" /> 0413 543 551
+              <Phone className="mr-2 h-4 w-4" /> 0477 194 480
             </Button>
           </a>
         </div>
@@ -209,7 +209,7 @@ export default function Home() {
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <a href="tel:0413543551" className="w-full sm:w-auto">
+            <a href="tel:0477194480" className="w-full sm:w-auto">
               <Button 
                 size="lg" 
                 className="h-14 px-8 text-lg font-bold uppercase tracking-wider bg-white hover:bg-slate-100 text-slate-950 border-2 border-transparent w-full"
@@ -487,7 +487,7 @@ export default function Home() {
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center border-t border-white/10 pt-12 text-slate-400">
             <p className="flex items-center justify-center gap-2">
-              <Phone className="w-5 h-5" /> 0413 543 551
+              <Phone className="w-5 h-5" /> 0477 194 480
             </p>
             <p>VanguardFencing.com.au</p>
             <p>Serving the Local Area</p>
