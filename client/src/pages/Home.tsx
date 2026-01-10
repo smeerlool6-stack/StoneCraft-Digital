@@ -50,6 +50,8 @@ export default function Home() {
   }, [lastScrollY]);
 
   const [quoteData, setQuoteData] = useState({
+    name: "",
+    email: "",
     service: "Colorbond Fencing",
     length: "10-20m",
     gate: "No"
@@ -63,7 +65,7 @@ export default function Home() {
   };
 
   const handleSmsQuote = () => {
-    const message = `Hello Vanguard Fencing, I need a quote for: ${quoteData.service}, Length: ${quoteData.length}, Gate: ${quoteData.gate}`;
+    const message = `Hello Vanguard Fencing, I need a quote for: ${quoteData.service}, Length: ${quoteData.length}, Gate: ${quoteData.gate}. Name: ${quoteData.name}, Email: ${quoteData.email}`;
     window.location.href = `sms:0477194480?body=${encodeURIComponent(message)}`;
   };
 
@@ -324,6 +326,34 @@ export default function Home() {
 
           <div className="max-w-4xl mx-auto bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 md:p-12 shadow-2xl">
             <div className="grid grid-cols-1 gap-12">
+
+              {/* Name & Email */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <label className="text-sm font-bold uppercase tracking-widest text-primary">
+                    Your Name
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Enter your name"
+                    value={quoteData.name}
+                    onChange={(e) => setQuoteData({ ...quoteData, name: e.target.value })}
+                    className="w-full h-14 px-6 rounded-xl font-medium bg-white/5 border-2 border-white/10 text-white placeholder:text-white/40 focus:border-primary focus:outline-none transition-all"
+                  />
+                </div>
+                <div className="space-y-4">
+                  <label className="text-sm font-bold uppercase tracking-widest text-primary">
+                    Your Email
+                  </label>
+                  <input
+                    type="email"
+                    placeholder="Enter your email"
+                    value={quoteData.email}
+                    onChange={(e) => setQuoteData({ ...quoteData, email: e.target.value })}
+                    className="w-full h-14 px-6 rounded-xl font-medium bg-white/5 border-2 border-white/10 text-white placeholder:text-white/40 focus:border-primary focus:outline-none transition-all"
+                  />
+                </div>
+              </div>
               
               {/* Step 1: Service Type */}
               <div className="space-y-6">
