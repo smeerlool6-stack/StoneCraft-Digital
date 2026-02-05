@@ -12,8 +12,8 @@ import { Phone, Star, Quote, Shield, Hammer, HardHat, Fence, CheckCircle2, Chevr
 
 // Asset Imports
 import logo from "@assets/WhatsApp_Image_2026-01-06_at_9.42.29_PM_1767696165394.jpeg";
-import project1 from "@assets/Gemini_Generated_Image_ac8cevac8cevac8c_1767690732801.png";
-import project2 from "@assets/Gemini_Generated_Image_l606ogl606ogl606_1767690739369.png";
+import project1 from "@assets/project_before.png";
+import project2 from "@assets/project_after.png";
 import heroNew from "@assets/Gemini_Generated_Image_hnqhgohnqhgohnqh_1767695998124.png";
 import heroV2 from "@assets/Gemini_Generated_Image_87teez87teez87te_1770288051014.png";
 
@@ -289,8 +289,8 @@ export default function Home() {
           <Carousel className="w-full max-w-5xl mx-auto" opts={{ loop: true }}>
             <CarouselContent>
               {[
-                { img: project1, title: "Modern Boundary", desc: "Full perimeter Colorbond installation" },
-                { img: project2, title: "Corner Lot Shield", desc: "Privacy fencing for high-visibility property" },
+                { img: project1, title: "Before: Initial Site", desc: "Preparation for Colorbond installation" },
+                { img: project2, title: "After: Vanguard Finish", desc: "Premium Colorbond boundary solution" },
               ].map((item, index) => (
                 <CarouselItem key={index}>
                   <div className="p-1">
