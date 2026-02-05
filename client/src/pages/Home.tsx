@@ -15,6 +15,7 @@ import logo from "@assets/WhatsApp_Image_2026-01-06_at_9.42.29_PM_1767696165394.
 import project1 from "@assets/Gemini_Generated_Image_ac8cevac8cevac8c_1767690732801.png";
 import project2 from "@assets/Gemini_Generated_Image_l606ogl606ogl606_1767690739369.png";
 import heroNew from "@assets/Gemini_Generated_Image_hnqhgohnqhgohnqh_1767695998124.png";
+import heroV2 from "@assets/Gemini_Generated_Image_87teez87teez87te_1770288051014.png";
 
 export default function Home() {
   const [showAllReviews, setShowAllReviews] = useState(false);
@@ -193,7 +194,7 @@ export default function Home() {
         {/* Background Image with Overlay */}
         <div 
           className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat transform scale-105"
-          style={{ backgroundImage: `url(${heroNew})` }}
+          style={{ backgroundImage: `url(${heroV2})` }}
         >
           <div className="absolute inset-0 bg-slate-950/70" /> {/* Dark Navy Overlay */}
         </div>
@@ -294,7 +295,7 @@ export default function Home() {
                 <CarouselItem key={index}>
                   <div className="p-1">
                     <Card className="overflow-hidden border-0 shadow-lg group">
-                      <CardContent className="p-0 relative aspect-square md:aspect-video">
+                      <CardContent className="p-0 relative aspect-[4/3] md:aspect-[16/10]">
                         <img 
                           src={item.img} 
                           alt={item.title}
