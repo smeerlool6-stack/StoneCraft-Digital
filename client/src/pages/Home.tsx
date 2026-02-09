@@ -66,6 +66,10 @@ export default function Home() {
   };
 
   const handleSmsQuote = () => {
+    // Report Google Ads conversion
+    if (typeof (window as any).gtag_report_conversion === 'function') {
+      (window as any).gtag_report_conversion();
+    }
     const message = `Hello Vanguard Fencing, I need a quote for: ${quoteData.service}, Length: ${quoteData.length}, Gate: ${quoteData.gate}. Name: ${quoteData.name}, Email: ${quoteData.email}`;
     window.location.href = `sms:0477194480?body=${encodeURIComponent(message)}`;
   };

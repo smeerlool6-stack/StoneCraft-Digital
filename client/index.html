@@ -12,13 +12,22 @@
       gtag('js', new Date());
       gtag('config', 'AW-17859693235');
     </script>
-    <!-- Event snippet for مشاهدة صفحة conversion page -->
+    <!-- Event snippet for انقر للاتصال conversion page -->
     <script>
-      gtag('event', 'conversion', {
-          'send_to': 'AW-17859693235/xJZYCMe36d4bELOVlcRC',
-          'value': 1.0,
-          'currency': 'AUD'
-      });
+      function gtag_report_conversion(url) {
+        var callback = function () {
+          if (typeof(url) != 'undefined') {
+            window.location = url;
+          }
+        };
+        gtag('event', 'conversion', {
+            'send_to': 'AW-17859693235/yZ_sCNS9s_UbELOVlcRC',
+            'value': 1.0,
+            'currency': 'AUD',
+            'event_callback': callback
+        });
+        return false;
+      }
     </script>
 
     <meta property="og:title" content="Vanguard Fencing" />
