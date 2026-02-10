@@ -51,11 +51,30 @@ export default function TimberFencing() {
             </div>
             
             <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-8 shadow-2xl">
-              <h2 className="text-3xl font-heading font-bold mb-2 uppercase tracking-tighter text-white">Get An Instant Quote</h2>
+              <h2 className="text-3xl font-heading font-bold mb-2 uppercase tracking-tighter text-white">Get An Instant Quote Today</h2>
               <p className="text-slate-300 mb-6">Call us on (03) 4059 9006 or fill out the form.</p>
               <div className="space-y-4">
                 <input type="text" placeholder="Suburb (eg. Werribee)" className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white focus:outline-none" />
-                <input type="text" placeholder="First Name" className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white focus:outline-none" />
+                
+                <select className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white/60 focus:outline-none appearance-none">
+                  <option value="" disabled selected>When do you want the job done?</option>
+                  <option value="flexible">I'm flexible</option>
+                  <option value="4weeks">Within 4 weeks</option>
+                  <option value="asap">ASAP</option>
+                </select>
+
+                <textarea 
+                  placeholder="Details of what you need done. Eg. Hi, Require quote for timber / colorbond / aluminium / glass pool fence for home / business" 
+                  className="w-full h-24 px-4 py-2 rounded-lg bg-white/5 border border-white/20 text-white placeholder:text-white/40 focus:outline-none resize-none"
+                />
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <input type="text" placeholder="First Name" value={quoteData.name} onChange={(e) => setQuoteData({...quoteData, name: e.target.value})} className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white placeholder:text-white/40 focus:outline-none" />
+                  <input type="text" placeholder="Your Phone Number" className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white placeholder:text-white/40 focus:outline-none" />
+                </div>
+                
+                <input type="email" placeholder="Email (name@gmail.com)" className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white placeholder:text-white/40 focus:outline-none" />
+                
                 <Button onClick={handleSmsQuote} className="w-full h-14 bg-primary hover:bg-primary/90 text-white font-bold uppercase tracking-widest text-lg">Get Quote</Button>
               </div>
             </div>
