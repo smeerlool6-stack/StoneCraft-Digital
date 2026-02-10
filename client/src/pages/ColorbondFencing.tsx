@@ -143,6 +143,61 @@ export default function ColorbondFencing() {
             </div>
           </div>
         </section>
+        {/* Colors Section */}
+        <section className="py-24 bg-slate-50 border-y border-slate-200">
+          <div className="container mx-auto px-4">
+            <h2 className="text-4xl font-heading font-bold text-center mb-16 uppercase tracking-tighter">Choose Your Colorbond Fencing Colours</h2>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-6xl mx-auto">
+              {[
+                { name: "Manor Red", hex: "#7b2c2b", img: "https://profencingwerribee.com.au/wp-content/uploads/2025/10/manor-red.jpg" },
+                { name: "Woodland Grey", hex: "#4b4d4a", img: "https://profencingwerribee.com.au/wp-content/uploads/2025/10/woodland-grey.jpg" },
+                { name: "Monument", hex: "#2d3436", img: "https://profencingwerribee.com.au/wp-content/uploads/2025/10/monument.jpg" },
+                { name: "Paperbark", hex: "#c9b496", img: "https://profencingwerribee.com.au/wp-content/uploads/2025/10/paperbark.jpg" },
+                { name: "Surfmist", hex: "#dcdde1", img: "https://profencingwerribee.com.au/wp-content/uploads/2025/10/surfmist.jpg" },
+                { name: "Domain", hex: "#e5dcc5", img: "https://profencingwerribee.com.au/wp-content/uploads/2025/10/domain.jpg" },
+                { name: "Ironstone", hex: "#454d59", img: "https://profencingwerribee.com.au/wp-content/uploads/2025/10/ironstone.jpg" },
+                { name: "Basalt", hex: "#717477", img: "https://profencingwerribee.com.au/wp-content/uploads/2025/10/basalt.jpg" }
+              ].map((color, i) => (
+                <div key={i} className="bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100 hover:shadow-xl transition-all group">
+                  <div className="w-full aspect-video relative overflow-hidden">
+                    <img src={color.img} className="w-full h-full object-cover transition-transform group-hover:scale-110" alt={color.name} />
+                  </div>
+                  <div className="p-6 text-center">
+                    <div className="w-12 h-12 rounded-full mx-auto mb-3 shadow-inner border border-slate-200" style={{ backgroundColor: color.hex }} />
+                    <span className="font-bold text-slate-800 uppercase tracking-wider text-sm">{color.name}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+            
+            <div className="mt-16 text-center">
+              <p className="text-xl text-slate-600 mb-8">Looking for more fencing colours? Contact us today!</p>
+              <a href="tel:0340599006">
+                <Button size="lg" variant="outline" className="h-14 px-10 border-2 border-primary text-primary font-bold uppercase hover:bg-primary hover:text-white">
+                  Get in Touch
+                </Button>
+              </a>
+            </div>
+
+            {/* Visual Grid of Colorbond Projects */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16 max-w-6xl mx-auto">
+              {[
+                "https://profencingwerribee.com.au/wp-content/uploads/2025/10/colorbond-fence-7-1024x682-1.jpg",
+                "https://profencingwerribee.com.au/wp-content/uploads/2025/10/woodland-grey-1-1024x682-1.jpg",
+                "https://profencingwerribee.com.au/wp-content/uploads/2025/10/monument-grey-1024x682-1.jpg",
+                "https://profencingwerribee.com.au/wp-content/uploads/2025/10/paperbark-1024x682-1.jpg",
+                "https://profencingwerribee.com.au/wp-content/uploads/2025/10/surfmist-1024x682-1.jpg",
+                "https://profencingwerribee.com.au/wp-content/uploads/2025/10/domain-1024x682-1.jpg",
+                "https://profencingwerribee.com.au/wp-content/uploads/2025/10/ironstone-blue-1024x682-1.jpg",
+                "https://profencingwerribee.com.au/wp-content/uploads/2025/10/colorbond-fence-4-1024x682-1.jpg"
+              ].map((img, i) => (
+                <div key={i} className="aspect-video rounded-2xl overflow-hidden shadow-md">
+                  <img src={img} className="w-full h-full object-cover hover:scale-105 transition-transform" alt={`Colorbond Style ${i}`} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   );
