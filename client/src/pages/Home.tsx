@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -317,34 +318,40 @@ export default function Home() {
               { 
                 title: "Colorbond Fencing", 
                 img: "https://profencingwerribee.com.au/wp-content/uploads/2025/11/werribee-colorbond-fence-1a.jpg",
-                desc: "One of the most trusted options for Australian homes. Strong, stylish, and fire-resistant."
+                desc: "One of the most trusted options for Australian homes. Strong, stylish, and fire-resistant.",
+                link: "/colorbond-fencing"
               },
               { 
                 title: "Pool Fencing", 
                 img: "https://profencingwerribee.com.au/wp-content/uploads/2025/11/werribee-Glass-frameless-Pool-Fence-1a.jpg",
-                desc: "Standard and frameless glass pool fencing meeting strict Victorian safety regulations."
+                desc: "Standard and frameless glass pool fencing meeting strict Victorian safety regulations.",
+                link: "/glass-pool-fencing"
               },
               { 
                 title: "Aluminium Slat Fencing", 
                 img: "https://profencingwerribee.com.au/wp-content/uploads/2025/11/werribee-aluminium-pool-fencing-1a.jpg",
-                desc: "Modern look with minimal maintenance. Resistant to rust and corrosion."
+                desc: "Modern look with minimal maintenance. Resistant to rust and corrosion.",
+                link: "/aluminium-fencing"
               },
               { 
                 title: "Timber Fencing", 
                 img: "https://profencingwerribee.com.au/wp-content/uploads/2025/11/werribee-timber-fencing-1b.jpg",
-                desc: "Classic charm and privacy using premium hardwood materials built to last."
+                desc: "Classic charm and privacy using premium hardwood materials built to last.",
+                link: "/timber-fencing"
               }
             ].map((service, index) => (
-              <div key={index} className="relative group overflow-hidden rounded-3xl h-[300px] md:h-[400px] cursor-pointer shadow-xl">
-                <img src={service.img} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt={service.title} />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent flex flex-col justify-end p-8">
-                  <div className="flex items-center gap-3 mb-2">
-                    <Star className="w-6 h-6 text-primary fill-primary" />
-                    <h3 className="text-2xl md:text-3xl font-heading font-bold text-white uppercase tracking-wider">{service.title}</h3>
+              <Link key={index} href={service.link}>
+                <div className="relative group overflow-hidden rounded-3xl h-[300px] md:h-[400px] cursor-pointer shadow-xl">
+                  <img src={service.img} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt={service.title} />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent flex flex-col justify-end p-8">
+                    <div className="flex items-center gap-3 mb-2">
+                      <Star className="w-6 h-6 text-primary fill-primary" />
+                      <h3 className="text-2xl md:text-3xl font-heading font-bold text-white uppercase tracking-wider">{service.title}</h3>
+                    </div>
+                    <p className="text-white/80 line-clamp-2">{service.desc}</p>
                   </div>
-                  <p className="text-white/80 line-clamp-2">{service.desc}</p>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
