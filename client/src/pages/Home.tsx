@@ -206,13 +206,13 @@ export default function Home() {
         {/* Content */}
         <div className="relative z-10 container mx-auto px-4 text-center">
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-heading font-bold text-white mb-6 tracking-tight leading-tight">
-            SECURE YOUR <br />
-            <span className="text-white">BOUNDARY</span>
+            Fencing Werribee <br />
+            <span className="text-white">& Western Suburbs</span>
           </h1>
           
           <p className="text-xl md:text-2xl text-slate-200 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
-            Professional Fencing Solutions. Expert installation for privacy, security, and curb appeal.
-            Vanguard Fencing: Your Property's Shield.
+            Specialising in Colorbond Fences, Aluminium Slat Fences, Timber Fences & Glass Pool Fencing. 
+            Over 10 years of local expertise.
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
@@ -253,9 +253,9 @@ export default function Home() {
               <div className="w-16 h-16 bg-slate-900/10 rounded-2xl flex items-center justify-center mx-auto md:mx-0">
                 <Fence className="h-8 w-8 text-slate-900" />
               </div>
-              <h3 className="text-2xl font-heading font-bold">Colorbond Fencing</h3>
+              <h3 className="text-2xl font-heading font-bold">Quick & Reliable</h3>
               <p className="text-muted-foreground text-lg leading-relaxed">
-                Durable, low-maintenance, and modern security solutions for Australian homes.
+                We’re committed to delivering every fencing project on time, with clear and honest communication throughout the process.
               </p>
             </div>
             
@@ -263,9 +263,9 @@ export default function Home() {
               <div className="w-16 h-16 bg-slate-900/10 rounded-2xl flex items-center justify-center mx-auto md:mx-0">
                 <Shield className="h-8 w-8 text-slate-900" />
               </div>
-              <h3 className="text-2xl font-heading font-bold">Privacy Screens</h3>
+              <h3 className="text-2xl font-heading font-bold">Competitive Pricing</h3>
               <p className="text-muted-foreground text-lg leading-relaxed">
-                Create your private oasis with stylish screening options designed for longevity.
+                We offer competitive and affordable fencing solutions with various options to suit any budget in Werribee.
               </p>
             </div>
             
@@ -273,9 +273,9 @@ export default function Home() {
               <div className="w-16 h-16 bg-slate-900/10 rounded-2xl flex items-center justify-center mx-auto md:mx-0">
                 <HardHat className="h-8 w-8 text-slate-900" />
               </div>
-              <h3 className="text-2xl font-heading font-bold">Expert Install</h3>
+              <h3 className="text-2xl font-heading font-bold">Local Expertise</h3>
               <p className="text-muted-foreground text-lg leading-relaxed">
-                Quality craftsmanship ensuring your fence stands straight and stays strong for years.
+                We understand the unique needs of Werribee homes and businesses, using materials built for Melbourne's conditions.
               </p>
             </div>
           </div>
@@ -293,8 +293,10 @@ export default function Home() {
           <Carousel className="w-full max-w-5xl mx-auto" opts={{ loop: true }}>
             <CarouselContent>
               {[
-                { img: project1, title: "Before: Initial Site", desc: "Preparation for Colorbond installation" },
-                { img: project2, title: "After: Vanguard Finish", desc: "Premium Colorbond boundary solution" },
+                { img: "https://profencingwerribee.com.au/wp-content/uploads/2025/11/werribee-Glass-frameless-Pool-Fence-1a.jpg", title: "Glass Pool Fencing", desc: "Standard & Frameless solutions meeting safety regulations" },
+                { img: "https://profencingwerribee.com.au/wp-content/uploads/2025/11/werribee-colorbond-fence-1a.jpg", title: "Premium Colorbond", desc: "Durable boundary fencing in various colors" },
+                { img: "https://profencingwerribee.com.au/wp-content/uploads/2025/11/werribee-aluminium-pool-fencing-1a.jpg", title: "Aluminium Slat", desc: "Modern look with minimal maintenance" },
+                { img: "https://profencingwerribee.com.au/wp-content/uploads/2025/11/werribee-timber-fencing-1b.jpg", title: "Classic Timber", desc: "Natural charm and privacy for your backyard" },
               ].map((item, index) => (
                 <CarouselItem key={index}>
                   <div className="p-1">
