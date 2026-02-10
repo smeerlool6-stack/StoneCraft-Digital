@@ -206,13 +206,13 @@ export default function Home() {
         {/* Content */}
         <div className="relative z-10 container mx-auto px-4 text-center">
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-heading font-bold text-white mb-6 tracking-tight leading-tight">
-            Fencing Werribee <br />
-            <span className="text-white">& Western Suburbs</span>
+            Colorbond Fencing. <br />
+            <span className="text-white">Expert fence installers Werribee.</span>
           </h1>
           
           <p className="text-xl md:text-2xl text-slate-200 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
-            Specialising in Colorbond Fences, Aluminium Slat Fences, Timber Fences & Glass Pool Fencing. 
-            Over 10 years of local expertise.
+            BEAUTIFUL COLORBOND FENCES INSTALLED BY THE EXPERTS. <br />
+            We’ll install your premium quality Colorbond fence in Werribee to secure your property.
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
@@ -290,36 +290,67 @@ export default function Home() {
             <div className="h-1 w-24 bg-slate-900 mx-auto" />
           </div>
           
-          <Carousel className="w-full max-w-5xl mx-auto" opts={{ loop: true }}>
-            <CarouselContent>
-              {[
-                { img: "https://profencingwerribee.com.au/wp-content/uploads/2025/11/werribee-Glass-frameless-Pool-Fence-1a.jpg", title: "Glass Pool Fencing", desc: "Standard & Frameless solutions meeting safety regulations" },
-                { img: "https://profencingwerribee.com.au/wp-content/uploads/2025/11/werribee-colorbond-fence-1a.jpg", title: "Premium Colorbond", desc: "Durable boundary fencing in various colors" },
-                { img: "https://profencingwerribee.com.au/wp-content/uploads/2025/11/werribee-aluminium-pool-fencing-1a.jpg", title: "Aluminium Slat", desc: "Modern look with minimal maintenance" },
-                { img: "https://profencingwerribee.com.au/wp-content/uploads/2025/11/werribee-timber-fencing-1b.jpg", title: "Classic Timber", desc: "Natural charm and privacy for your backyard" },
-              ].map((item, index) => (
-                <CarouselItem key={index}>
-                  <div className="p-1">
-                    <Card className="overflow-hidden border-0 shadow-lg group">
-                      <CardContent className="p-0 relative aspect-[4/3] md:aspect-[16/10]">
-                        <img 
-                          src={item.img} 
-                          alt={item.title}
-                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex flex-col justify-end p-8 text-white">
-                          <h3 className="text-2xl md:text-3xl font-heading font-bold mb-2 uppercase">{item.title}</h3>
-                          <p className="text-white/80 text-lg">{item.desc}</p>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </div>
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-            <CarouselPrevious className="left-4 bg-slate-900/20 hover:bg-slate-900 text-white border-0 backdrop-blur-md h-12 w-12" />
-            <CarouselNext className="right-4 bg-slate-900/20 hover:bg-slate-900 text-white border-0 backdrop-blur-md h-12 w-12" />
-          </Carousel>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-0 max-w-6xl mx-auto rounded-3xl overflow-hidden shadow-2xl border border-white/10">
+            {/* Colorbond Fencing */}
+            <div className="relative group overflow-hidden h-[300px] md:h-[400px]">
+              <img 
+                src="https://profencingwerribee.com.au/wp-content/uploads/2025/11/werribee-colorbond-fence-1a.jpg" 
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
+                alt="Colorbond Fencing"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent flex flex-col justify-end p-8">
+                <div className="flex items-center gap-3 mb-2">
+                  <Star className="w-6 h-6 text-white fill-white" />
+                  <h3 className="text-2xl font-heading font-bold text-white uppercase tracking-wider">Colorbond Fencing</h3>
+                </div>
+              </div>
+            </div>
+
+            {/* Pool Fencing */}
+            <div className="relative group overflow-hidden h-[300px] md:h-[400px]">
+              <img 
+                src="https://profencingwerribee.com.au/wp-content/uploads/2025/11/werribee-Glass-frameless-Pool-Fence-1a.jpg" 
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
+                alt="Pool Fencing"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent flex flex-col justify-end p-8">
+                <div className="flex items-center gap-3 mb-2">
+                  <Star className="w-6 h-6 text-white fill-white" />
+                  <h3 className="text-2xl font-heading font-bold text-white uppercase tracking-wider">Pool Fencing</h3>
+                </div>
+              </div>
+            </div>
+
+            {/* Aluminium Slat Fencing */}
+            <div className="relative group overflow-hidden h-[300px] md:h-[400px]">
+              <img 
+                src="https://profencingwerribee.com.au/wp-content/uploads/2025/11/werribee-aluminium-pool-fencing-1a.jpg" 
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
+                alt="Aluminium Slat Fencing"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent flex flex-col justify-end p-8">
+                <div className="flex items-center gap-3 mb-2">
+                  <Star className="w-6 h-6 text-white fill-white" />
+                  <h3 className="text-2xl font-heading font-bold text-white uppercase tracking-wider">Aluminium Slat Fencing</h3>
+                </div>
+              </div>
+            </div>
+
+            {/* Timber Fencing */}
+            <div className="relative group overflow-hidden h-[300px] md:h-[400px]">
+              <img 
+                src="https://profencingwerribee.com.au/wp-content/uploads/2025/11/werribee-timber-fencing-1b.jpg" 
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
+                alt="Timber Fencing"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent flex flex-col justify-end p-8">
+                <div className="flex items-center gap-3 mb-2">
+                  <Star className="w-6 h-6 text-white fill-white" />
+                  <h3 className="text-2xl font-heading font-bold text-white uppercase tracking-wider">Timber Fencing</h3>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
