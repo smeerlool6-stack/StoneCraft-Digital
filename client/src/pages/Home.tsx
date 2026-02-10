@@ -248,57 +248,49 @@ export default function Home() {
                 className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white placeholder:text-white/40 focus:border-primary focus:outline-none"
               />
               
+              <select 
+                onChange={(e) => setQuoteData({ ...quoteData, service: e.target.value })}
+                className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white focus:border-primary focus:outline-none appearance-none cursor-pointer"
+              >
+                <option value="" disabled selected className="bg-slate-900">When do you want the job done?</option>
+                <option value="flexible" className="bg-slate-900">I'm flexible</option>
+                <option value="4weeks" className="bg-slate-900">Within 4 weeks</option>
+                <option value="asap" className="bg-slate-900">ASAP</option>
+              </select>
+
+              <textarea 
+                placeholder="Details of what you need done. Eg. Hi, Require quote for timber / colorbond / aluminium / glass pool fence for home / business" 
+                className="w-full h-24 px-4 py-2 rounded-lg bg-white/5 border border-white/20 text-white placeholder:text-white/40 focus:border-primary focus:outline-none resize-none"
+              />
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <input
                   type="text"
-                  placeholder="Your Name"
+                  placeholder="First Name"
                   value={quoteData.name}
                   onChange={(e) => setQuoteData({ ...quoteData, name: e.target.value })}
                   className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white placeholder:text-white/40 focus:border-primary focus:outline-none"
                 />
                 <input
-                  type="email"
-                  placeholder="Your Email"
-                  value={quoteData.email}
-                  onChange={(e) => setQuoteData({ ...quoteData, email: e.target.value })}
+                  type="text"
+                  placeholder="Your Phone Number"
                   className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white placeholder:text-white/40 focus:border-primary focus:outline-none"
                 />
               </div>
 
-              <select 
-                onChange={(e) => setQuoteData({ ...quoteData, service: e.target.value })}
-                className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white focus:border-primary focus:outline-none appearance-none cursor-pointer"
-              >
-                <option value="Colorbond Fencing" className="bg-slate-900">Colorbond Fencing</option>
-                <option value="Glass Pool Fencing" className="bg-slate-900">Glass Pool Fencing</option>
-                <option value="Aluminium Slat Fencing" className="bg-slate-900">Aluminium Slat Fencing</option>
-                <option value="Timber Fencing" className="bg-slate-900">Timber Fencing</option>
-              </select>
-
-              <div className="grid grid-cols-2 gap-4">
-                <select 
-                  onChange={(e) => setQuoteData({ ...quoteData, length: e.target.value })}
-                  className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white focus:border-primary focus:outline-none appearance-none cursor-pointer"
-                >
-                  <option value="0-10m" className="bg-slate-900">0-10m</option>
-                  <option value="10-20m" className="bg-slate-900">10-20m</option>
-                  <option value="20-30m" className="bg-slate-900">20-30m</option>
-                  <option value="30m+" className="bg-slate-900">30m+</option>
-                </select>
-                <select 
-                  onChange={(e) => setQuoteData({ ...quoteData, gate: e.target.value })}
-                  className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white focus:border-primary focus:outline-none appearance-none cursor-pointer"
-                >
-                  <option value="No Gate" className="bg-slate-900">No Gate</option>
-                  <option value="With Gate" className="bg-slate-900">With Gate</option>
-                </select>
-              </div>
+              <input
+                type="email"
+                placeholder="Email (name@gmail.com)"
+                value={quoteData.email}
+                onChange={(e) => setQuoteData({ ...quoteData, email: e.target.value })}
+                className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white placeholder:text-white/40 focus:border-primary focus:outline-none"
+              />
 
               <Button 
                 onClick={handleSmsQuote}
                 className="w-full h-14 bg-primary hover:bg-primary/90 text-white font-bold uppercase tracking-widest text-lg"
               >
-                Get Quote via SMS
+                Get Quote
               </Button>
             </div>
           </div>
