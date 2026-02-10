@@ -194,296 +194,218 @@ export default function Home() {
       </nav>
       
       {/* 1. HERO SECTION */}
-      <section className="relative h-screen w-full overflow-hidden flex items-center justify-center pt-20">
+      <section className="relative min-h-[90vh] w-full overflow-hidden flex items-center pt-20">
         {/* Background Image with Overlay */}
         <div 
-          className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat transform scale-105"
+          className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat transition-all duration-1000"
           style={{ backgroundImage: `url(${heroV2})` }}
         >
-          <div className="absolute inset-0 bg-slate-950/70" /> {/* Dark Navy Overlay */}
+          <div className="absolute inset-0 bg-slate-950/60" />
         </div>
 
-        {/* Content */}
-        <div className="relative z-10 container mx-auto px-4 text-center">
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-heading font-bold text-white mb-6 tracking-tight leading-tight">
-            Colorbond Fencing. <br />
-            <span className="text-white">Expert fence installers Werribee.</span>
-          </h1>
-          
-          <p className="text-xl md:text-2xl text-slate-200 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
-            BEAUTIFUL COLORBOND FENCES INSTALLED BY THE EXPERTS. <br />
-            We’ll install your premium quality Colorbond fence in Werribee to secure your property.
-          </p>
-          
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <a href="tel:0477194480" className="w-full sm:w-auto">
-              <Button 
-                size="lg" 
-                className="h-14 px-8 text-lg font-bold uppercase tracking-wider bg-white hover:bg-slate-100 text-slate-950 border-2 border-transparent w-full"
-              >
-                <Phone className="mr-2 h-5 w-5" /> Call Us Now
-              </Button>
-            </a>
-
-            <Button 
-              size="lg" 
-              onClick={() => scrollToSection("quote-generator")}
-              className="h-14 px-8 text-lg font-bold uppercase tracking-wider bg-primary hover:bg-primary/90 text-white border-2 border-transparent w-full shadow-lg"
-            >
-              FREE QUOTE
-            </Button>
-            
-            <Button 
-              variant="outline" 
-              size="lg"
-              onClick={() => scrollToSection("reviews")}
-              className="h-14 px-8 text-lg font-bold uppercase tracking-wider text-white border-2 border-white/50 hover:bg-white/10 hover:text-white hover:border-white bg-transparent w-full sm:w-auto"
-            >
-              WHAT THE MATES SAY
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. OVERVIEW SECTION */}
-      <section id="overview" className="py-20 md:py-32 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
-            <div className="space-y-4">
-              <div className="w-16 h-16 bg-slate-900/10 rounded-2xl flex items-center justify-center mx-auto md:mx-0">
-                <Fence className="h-8 w-8 text-slate-900" />
-              </div>
-              <h3 className="text-2xl font-heading font-bold">Quick & Reliable</h3>
-              <p className="text-muted-foreground text-lg leading-relaxed">
-                We’re committed to delivering every fencing project on time, with clear and honest communication throughout the process.
-              </p>
+        {/* Content Container */}
+        <div className="relative z-10 container mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center py-12">
+          {/* Left: Text Content */}
+          <div className="text-left text-white space-y-6">
+            <div className="inline-block px-4 py-1 bg-primary/20 backdrop-blur-md border border-primary/30 rounded-full text-primary-foreground text-sm font-bold tracking-widest uppercase mb-4">
+              Expert Fencing Solutions
             </div>
-            
-            <div className="space-y-4">
-              <div className="w-16 h-16 bg-slate-900/10 rounded-2xl flex items-center justify-center mx-auto md:mx-0">
-                <Shield className="h-8 w-8 text-slate-900" />
-              </div>
-              <h3 className="text-2xl font-heading font-bold">Competitive Pricing</h3>
-              <p className="text-muted-foreground text-lg leading-relaxed">
-                We offer competitive and affordable fencing solutions with various options to suit any budget in Werribee.
-              </p>
-            </div>
-            
-            <div className="space-y-4">
-              <div className="w-16 h-16 bg-slate-900/10 rounded-2xl flex items-center justify-center mx-auto md:mx-0">
-                <HardHat className="h-8 w-8 text-slate-900" />
-              </div>
-              <h3 className="text-2xl font-heading font-bold">Local Expertise</h3>
-              <p className="text-muted-foreground text-lg leading-relaxed">
-                We understand the unique needs of Werribee homes and businesses, using materials built for Melbourne's conditions.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. RECENT PROJECTS (Gallery) */}
-      <section id="gallery" className="py-20 bg-slate-50 border-y border-border">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-heading font-bold mb-4 text-slate-900 uppercase tracking-tighter">RECENT PROJECTS</h2>
-            <div className="h-1 w-24 bg-slate-900 mx-auto" />
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-0 max-w-6xl mx-auto rounded-3xl overflow-hidden shadow-2xl border border-white/10">
-            {/* Colorbond Fencing */}
-            <div className="relative group overflow-hidden h-[300px] md:h-[400px]">
-              <img 
-                src="https://profencingwerribee.com.au/wp-content/uploads/2025/11/werribee-colorbond-fence-1a.jpg" 
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
-                alt="Colorbond Fencing"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent flex flex-col justify-end p-8">
-                <div className="flex items-center gap-3 mb-2">
-                  <Star className="w-6 h-6 text-white fill-white" />
-                  <h3 className="text-2xl font-heading font-bold text-white uppercase tracking-wider">Colorbond Fencing</h3>
-                </div>
-              </div>
-            </div>
-
-            {/* Pool Fencing */}
-            <div className="relative group overflow-hidden h-[300px] md:h-[400px]">
-              <img 
-                src="https://profencingwerribee.com.au/wp-content/uploads/2025/11/werribee-Glass-frameless-Pool-Fence-1a.jpg" 
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
-                alt="Pool Fencing"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent flex flex-col justify-end p-8">
-                <div className="flex items-center gap-3 mb-2">
-                  <Star className="w-6 h-6 text-white fill-white" />
-                  <h3 className="text-2xl font-heading font-bold text-white uppercase tracking-wider">Pool Fencing</h3>
-                </div>
-              </div>
-            </div>
-
-            {/* Aluminium Slat Fencing */}
-            <div className="relative group overflow-hidden h-[300px] md:h-[400px]">
-              <img 
-                src="https://profencingwerribee.com.au/wp-content/uploads/2025/11/werribee-aluminium-pool-fencing-1a.jpg" 
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
-                alt="Aluminium Slat Fencing"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent flex flex-col justify-end p-8">
-                <div className="flex items-center gap-3 mb-2">
-                  <Star className="w-6 h-6 text-white fill-white" />
-                  <h3 className="text-2xl font-heading font-bold text-white uppercase tracking-wider">Aluminium Slat Fencing</h3>
-                </div>
-              </div>
-            </div>
-
-            {/* Timber Fencing */}
-            <div className="relative group overflow-hidden h-[300px] md:h-[400px]">
-              <img 
-                src="https://profencingwerribee.com.au/wp-content/uploads/2025/11/werribee-timber-fencing-1b.jpg" 
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
-                alt="Timber Fencing"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent flex flex-col justify-end p-8">
-                <div className="flex items-center gap-3 mb-2">
-                  <Star className="w-6 h-6 text-white fill-white" />
-                  <h3 className="text-2xl font-heading font-bold text-white uppercase tracking-wider">Timber Fencing</h3>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* NEW: SMART QUOTE GENERATOR */}
-      <section id="quote-generator" className="py-20 md:py-32 bg-slate-950 text-white overflow-hidden relative">
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-6xl font-heading font-bold mb-4 tracking-tighter uppercase">GET YOUR INSTANT QUOTE</h2>
-            <p className="text-slate-400 text-lg max-w-2xl mx-auto">Select your requirements below and send them directly to our team via SMS for a fast estimate.</p>
-          </div>
-
-          <div className="max-w-4xl mx-auto bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 md:p-12 shadow-2xl">
-            <div className="grid grid-cols-1 gap-12">
-
-              {/* Name & Email */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="space-y-4">
-                  <label className="text-sm font-bold uppercase tracking-widest text-primary">
-                    Your Name
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="Enter your name"
-                    value={quoteData.name}
-                    onChange={(e) => setQuoteData({ ...quoteData, name: e.target.value })}
-                    className="w-full h-14 px-6 rounded-xl font-medium bg-white/5 border-2 border-white/10 text-white placeholder:text-white/40 focus:border-primary focus:outline-none transition-all"
-                  />
-                </div>
-                <div className="space-y-4">
-                  <label className="text-sm font-bold uppercase tracking-widest text-primary">
-                    Your Email
-                  </label>
-                  <input
-                    type="email"
-                    placeholder="Enter your email"
-                    value={quoteData.email}
-                    onChange={(e) => setQuoteData({ ...quoteData, email: e.target.value })}
-                    className="w-full h-14 px-6 rounded-xl font-medium bg-white/5 border-2 border-white/10 text-white placeholder:text-white/40 focus:border-primary focus:outline-none transition-all"
-                  />
-                </div>
-              </div>
-              
-              {/* Step 1: Service Type */}
-              <div className="space-y-6">
-                <label className="text-sm font-bold uppercase tracking-widest text-primary flex items-center gap-2">
-                  <span className="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center text-xs">01</span>
-                  Service Type
-                </label>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {["Colorbond Fencing", "Privacy Screens", "Pool Fencing", "Gates & Automation"].map((service) => (
-                    <button
-                      key={service}
-                      onClick={() => setQuoteData({ ...quoteData, service })}
-                      className={`h-16 px-6 rounded-xl font-bold text-left transition-all border-2 ${
-                        quoteData.service === service 
-                        ? "bg-primary border-primary text-white shadow-[0_0_20px_rgba(var(--primary),0.3)]" 
-                        : "bg-white/5 border-white/10 text-white hover:bg-white/10"
-                      }`}
-                    >
-                      {service}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Step 2: Distance */}
-              <div className="space-y-6">
-                <label className="text-sm font-bold uppercase tracking-widest text-primary flex items-center gap-2">
-                  <span className="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center text-xs">02</span>
-                  Total Length (Approx)
-                </label>
-                <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-                  {["0-5m", "5-10m", "10-20m", "20-30m", "30m+"].map((len) => (
-                    <button
-                      key={len}
-                      onClick={() => setQuoteData({ ...quoteData, length: len })}
-                      className={`h-14 rounded-xl font-bold transition-all border-2 ${
-                        quoteData.length === len 
-                        ? "bg-primary border-primary text-white" 
-                        : "bg-white/5 border-white/10 text-white hover:bg-white/10"
-                      }`}
-                    >
-                      {len}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 gap-12">
-                {/* Step 3: Gate */}
-                <div className="space-y-6">
-                  <label className="text-sm font-bold uppercase tracking-widest text-primary flex items-center gap-2">
-                    <span className="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center text-xs">03</span>
-                    Include Gate?
-                  </label>
-                  <div className="flex gap-4">
-                    {["Yes", "No"].map((choice) => (
-                      <button
-                        key={choice}
-                        onClick={() => setQuoteData({ ...quoteData, gate: choice })}
-                        className={`flex-1 h-14 rounded-xl font-bold transition-all border-2 ${
-                          quoteData.gate === choice 
-                          ? "bg-primary border-primary text-white" 
-                          : "bg-white/5 border-white/10 text-white hover:bg-white/10"
-                        }`}
-                      >
-                        {choice}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* SMS Action */}
-              <div className="pt-8 border-t border-white/10">
-                <Button 
-                  onClick={handleSmsQuote}
-                  size="lg" 
-                  className="w-full h-20 text-xl font-black uppercase tracking-widest bg-white hover:bg-primary hover:text-white text-slate-950 transition-all shadow-[0_20px_40px_rgba(0,0,0,0.3)] group"
-                >
-                  <Phone className="mr-3 h-6 w-6 group-hover:scale-110 transition-transform" /> 
-                  Send via SMS
+            <h1 className="text-5xl md:text-7xl font-heading font-bold tracking-tight leading-tight uppercase">
+              Fencing Werribee <br />
+              <span className="text-white">& Western Suburbs</span>
+            </h1>
+            <p className="text-xl md:text-2xl text-slate-200 max-w-xl font-light leading-relaxed">
+              Specialising in Colorbond Fences, Aluminium Slat Fences, Timber Fences & Glass Pool Fencing. 
+              Over 10 years of local expertise in Melbourne's West.
+            </p>
+            <div className="flex flex-wrap gap-4 pt-4">
+              <a href="tel:0477194480">
+                <Button size="lg" className="h-14 px-8 text-lg font-bold uppercase tracking-wider bg-white hover:bg-slate-100 text-slate-950">
+                  <Phone className="mr-2 h-5 w-5" /> (03) 4059 9006
                 </Button>
-                <p className="text-center text-slate-500 mt-6 text-sm font-medium">Clicking will open your native SMS app with your selections pre-filled.</p>
+              </a>
+              <Button 
+                variant="outline" 
+                size="lg"
+                onClick={() => scrollToSection("reviews")}
+                className="h-14 px-8 text-lg font-bold uppercase tracking-wider text-white border-2 border-white/50 hover:bg-white/10"
+              >
+                WHAT THE MATES SAY
+              </Button>
+            </div>
+          </div>
+
+          {/* Right: Floating Quote Form (Based on Screenshot) */}
+          <div id="quote-generator" className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-8 shadow-2xl animate-in fade-in zoom-in duration-700">
+            <h2 className="text-3xl font-heading font-bold text-white mb-2 uppercase tracking-tighter">Get An Instant Quote Today</h2>
+            <p className="text-slate-300 mb-8">Call us on (03) 4059 9006 or fill out the form.</p>
+            
+            <div className="space-y-4">
+              <input
+                type="text"
+                placeholder="Suburb (eg. Werribee)"
+                className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white placeholder:text-white/40 focus:border-primary focus:outline-none"
+              />
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <input
+                  type="text"
+                  placeholder="Your Name"
+                  value={quoteData.name}
+                  onChange={(e) => setQuoteData({ ...quoteData, name: e.target.value })}
+                  className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white placeholder:text-white/40 focus:border-primary focus:outline-none"
+                />
+                <input
+                  type="email"
+                  placeholder="Your Email"
+                  value={quoteData.email}
+                  onChange={(e) => setQuoteData({ ...quoteData, email: e.target.value })}
+                  className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white placeholder:text-white/40 focus:border-primary focus:outline-none"
+                />
               </div>
 
+              <select 
+                onChange={(e) => setQuoteData({ ...quoteData, service: e.target.value })}
+                className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white focus:border-primary focus:outline-none appearance-none cursor-pointer"
+              >
+                <option value="Colorbond Fencing" className="bg-slate-900">Colorbond Fencing</option>
+                <option value="Glass Pool Fencing" className="bg-slate-900">Glass Pool Fencing</option>
+                <option value="Aluminium Slat Fencing" className="bg-slate-900">Aluminium Slat Fencing</option>
+                <option value="Timber Fencing" className="bg-slate-900">Timber Fencing</option>
+              </select>
+
+              <div className="grid grid-cols-2 gap-4">
+                <select 
+                  onChange={(e) => setQuoteData({ ...quoteData, length: e.target.value })}
+                  className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white focus:border-primary focus:outline-none appearance-none cursor-pointer"
+                >
+                  <option value="0-10m" className="bg-slate-900">0-10m</option>
+                  <option value="10-20m" className="bg-slate-900">10-20m</option>
+                  <option value="20-30m" className="bg-slate-900">20-30m</option>
+                  <option value="30m+" className="bg-slate-900">30m+</option>
+                </select>
+                <select 
+                  onChange={(e) => setQuoteData({ ...quoteData, gate: e.target.value })}
+                  className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white focus:border-primary focus:outline-none appearance-none cursor-pointer"
+                >
+                  <option value="No Gate" className="bg-slate-900">No Gate</option>
+                  <option value="With Gate" className="bg-slate-900">With Gate</option>
+                </select>
+              </div>
+
+              <Button 
+                onClick={handleSmsQuote}
+                className="w-full h-14 bg-primary hover:bg-primary/90 text-white font-bold uppercase tracking-widest text-lg"
+              >
+                Get Quote via SMS
+              </Button>
             </div>
           </div>
         </div>
-        
-        {/* Background Decorative Element */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/20 rounded-full blur-[120px] pointer-events-none opacity-20" />
       </section>
+
+      {/* 2. SERVICES GRID (Based on Image provided) */}
+      <section id="services" className="py-24 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16 space-y-4">
+            <h2 className="text-4xl md:text-5xl font-heading font-bold text-slate-900 uppercase tracking-tighter">Types of Fencing We Offer</h2>
+            <p className="text-muted-foreground text-xl max-w-3xl mx-auto">Residential and Commercial solutions built to withstand the Melbourne climate.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+            {[
+              { 
+                title: "Colorbond Fencing", 
+                img: "https://profencingwerribee.com.au/wp-content/uploads/2025/11/werribee-colorbond-fence-1a.jpg",
+                desc: "One of the most trusted options for Australian homes. Strong, stylish, and fire-resistant."
+              },
+              { 
+                title: "Pool Fencing", 
+                img: "https://profencingwerribee.com.au/wp-content/uploads/2025/11/werribee-Glass-frameless-Pool-Fence-1a.jpg",
+                desc: "Standard and frameless glass pool fencing meeting strict Victorian safety regulations."
+              },
+              { 
+                title: "Aluminium Slat Fencing", 
+                img: "https://profencingwerribee.com.au/wp-content/uploads/2025/11/werribee-aluminium-pool-fencing-1a.jpg",
+                desc: "Modern look with minimal maintenance. Resistant to rust and corrosion."
+              },
+              { 
+                title: "Timber Fencing", 
+                img: "https://profencingwerribee.com.au/wp-content/uploads/2025/11/werribee-timber-fencing-1b.jpg",
+                desc: "Classic charm and privacy using premium hardwood materials built to last."
+              }
+            ].map((service, index) => (
+              <div key={index} className="relative group overflow-hidden rounded-3xl h-[300px] md:h-[400px] cursor-pointer shadow-xl">
+                <img src={service.img} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt={service.title} />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent flex flex-col justify-end p-8">
+                  <div className="flex items-center gap-3 mb-2">
+                    <Star className="w-6 h-6 text-primary fill-primary" />
+                    <h3 className="text-2xl md:text-3xl font-heading font-bold text-white uppercase tracking-wider">{service.title}</h3>
+                  </div>
+                  <p className="text-white/80 line-clamp-2">{service.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. WHY CHOOSE US (Content from link) */}
+      <section className="py-24 bg-slate-50 border-y border-slate-200">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div className="space-y-8">
+              <h2 className="text-4xl md:text-5xl font-heading font-bold text-slate-900 tracking-tighter uppercase leading-tight">
+                Your Trusted Fencing <br />
+                <span className="text-primary">Contractors in Werribee</span>
+              </h2>
+              <p className="text-lg text-slate-600 leading-relaxed">
+                At Vanguard Fencing, we deliver custom fencing solutions built to withstand time, weather, and everyday life. With over 10 years of expertise, we've mastered the art of blending security, privacy, and contemporary design.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                {[
+                  { title: "10+ Years Experience", icon: <HardHat className="w-6 h-6" /> },
+                  { title: "Fast Installation", icon: <Hammer className="w-6 h-6" /> },
+                  { title: "Affordable Pricing", icon: <CheckCircle2 className="w-6 h-6" /> },
+                  { title: "Locally Owned", icon: <Shield className="w-6 h-6" /> }
+                ].map((item, i) => (
+                  <div key={i} className="flex items-center gap-4 p-4 bg-white rounded-xl shadow-sm border border-slate-100">
+                    <div className="text-primary">{item.icon}</div>
+                    <span className="font-bold text-slate-800">{item.title}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="relative">
+              <img src={project2} className="rounded-3xl shadow-2xl border-8 border-white" alt="Project" />
+              <div className="absolute -bottom-8 -left-8 bg-primary p-8 rounded-2xl shadow-xl text-white">
+                <p className="text-4xl font-black mb-1">100%</p>
+                <p className="uppercase tracking-widest font-bold text-xs opacity-80">Local Quality</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. FAQ SECTION (Content from link) */}
+      <section className="py-24 bg-white">
+        <div className="container mx-auto px-4 max-w-4xl">
+          <h2 className="text-4xl font-heading font-bold text-center mb-16 uppercase tracking-tighter">Frequently Asked Questions</h2>
+          <div className="space-y-6">
+            {[
+              { q: "How long does it take to install a fence?", a: "Most fence installations take 2–5 days, but this depends on fence type, ground conditions, and weather. We’ll provide a customised timeline when we quote you." },
+              { q: "Do I need council approval for a new fence?", a: "In many cases, no. But you may need approval if your fence is over 2m high, is on a corner block, or falls within a heritage area." },
+              { q: "What is the average cost of a new fence?", a: "Typical fencing costs range from $100 to $180/m, depending on the material, height and design. Vanguard Fencing offers fixed-price quotes so there are no hidden fees." }
+            ].map((faq, i) => (
+              <div key={i} className="p-8 rounded-2xl border border-slate-100 hover:border-primary/20 transition-colors bg-slate-50/50">
+                <h4 className="text-xl font-bold mb-4 text-slate-900">{faq.q}</h4>
+                <p className="text-slate-600 leading-relaxed">{faq.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
 
       {/* 4. REVIEWS */}
       <section id="reviews" className="py-20 md:py-32 bg-white">
