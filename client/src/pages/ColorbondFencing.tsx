@@ -51,58 +51,93 @@ export default function ColorbondFencing() {
                 Colorbond Fencing. <br />
                 <span className="text-white/80">Expert installers Werribee.</span>
               </h1>
-              <p className="text-xl text-slate-300 max-w-xl leading-relaxed">
-                BEAUTIFUL COLORBOND FENCES INSTALLED BY THE EXPERTS. <br />
-                We’ll install your premium quality Colorbond fence in Werribee to secure your property.
+              <p className="text-xl text-slate-300 max-w-xl leading-relaxed font-bold uppercase">
+                Beautiful Colorbond Fences Installed By The Experts
+              </p>
+              <p className="text-lg text-slate-300 max-w-xl leading-relaxed">
+                We’ll install your premium quality Colorbond fence in Werribee to secure your property. Protect your home or business with a fence that combines durability and privacy. Contact us for a free quote today.
               </p>
             </div>
             
             {/* Quote Form */}
             <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-8 shadow-2xl">
-              <h2 className="text-3xl font-heading font-bold mb-2 uppercase tracking-tighter text-white">Get An Instant Quote</h2>
+              <h2 className="text-3xl font-heading font-bold mb-2 uppercase tracking-tighter text-white">Get An Instant Quote Today</h2>
               <p className="text-slate-300 mb-6">Call us on (03) 4059 9006 or fill out the form.</p>
               <div className="space-y-4">
                 <input type="text" placeholder="Suburb (eg. Werribee)" className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white placeholder:text-white/40 focus:outline-none" />
-                <input type="text" placeholder="First Name" value={quoteData.name} onChange={(e) => setQuoteData({...quoteData, name: e.target.value})} className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white placeholder:text-white/40 focus:outline-none" />
-                <input type="text" placeholder="Phone Number" className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white placeholder:text-white/40 focus:outline-none" />
+                
+                <select className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white/60 focus:outline-none appearance-none">
+                  <option value="" disabled selected>When do you want the job done?</option>
+                  <option value="flexible">I'm flexible</option>
+                  <option value="4weeks">Within 4 weeks</option>
+                  <option value="asap">ASAP</option>
+                </select>
+
+                <textarea 
+                  placeholder="Details of what you need done. Eg. Hi, Require quote for timber / colorbond / aluminium / glass pool fence for home / business" 
+                  className="w-full h-24 px-4 py-2 rounded-lg bg-white/5 border border-white/20 text-white placeholder:text-white/40 focus:outline-none resize-none"
+                />
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <input type="text" placeholder="First Name" value={quoteData.name} onChange={(e) => setQuoteData({...quoteData, name: e.target.value})} className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white placeholder:text-white/40 focus:outline-none" />
+                  <input type="text" placeholder="Your Phone Number" className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white placeholder:text-white/40 focus:outline-none" />
+                </div>
+                
+                <input type="email" placeholder="Email (name@gmail.com)" className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white placeholder:text-white/40 focus:outline-none" />
+                
                 <Button onClick={handleSmsQuote} className="w-full h-14 bg-primary hover:bg-primary/90 text-white font-bold uppercase tracking-widest text-lg">Get Quote</Button>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Features Grid */}
+        {/* Introduction Section */}
         <section className="py-24 bg-white">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-16 space-y-4">
-              <h2 className="text-4xl md:text-5xl font-heading font-bold text-slate-900 uppercase tracking-tighter">Why Choose Colorbond?</h2>
-              <p className="text-muted-foreground text-xl max-w-3xl mx-auto italic">"One of the most trusted options for Australian homes."</p>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-              {[
-                { title: "Strength & Durability", desc: "Designed to endure harsh weather, strong winds, and heavy rain.", icon: <Shield className="w-8 h-8" /> },
-                { title: "Low Maintenance", desc: "No repainting, no staining, and no warping. Simply hose it down.", icon: <Hammer className="w-8 h-8" /> },
-                { title: "Privacy & Security", desc: "No vertical gaps or footholds, providing maximum security for your home.", icon: <HardHat className="w-8 h-8" /> }
-              ].map((item, i) => (
-                <div key={i} className="p-8 bg-slate-50 rounded-3xl border border-slate-100 hover:shadow-xl transition-all">
-                  <div className="text-primary mb-6">{item.icon}</div>
-                  <h3 className="text-2xl font-heading font-bold text-slate-900 mb-4">{item.title}</h3>
-                  <p className="text-slate-600 leading-relaxed">{item.desc}</p>
+          <div className="container mx-auto px-4 max-w-6xl">
+            <div className="text-center mb-16">
+              <p className="text-primary font-bold uppercase tracking-widest mb-4">Servicing Werribee And Nearby Areas</p>
+              <h2 className="text-4xl md:text-5xl font-heading font-bold text-slate-900 uppercase tracking-tighter mb-8">Your Trusted Colorbond Fencing Contractors in Werribee</h2>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 text-left items-center">
+                <div className="space-y-6">
+                  <p className="text-lg text-slate-600 leading-relaxed">
+                    At Vanguard Fencing, we deliver custom Colorbond fencing solutions in Werribee built to withstand time, weather, and everyday life.
+                  </p>
+                  <p className="text-lg text-slate-600 leading-relaxed">
+                    With over 10 years of industry expertise, we’ve mastered the art of blending security, privacy, and contemporary design. Using only genuine Colorbond steel, our fences are built to handle the varied Werribee (and Melbourne) climate, ensuring unmatched strength and aesthetic appeal.
+                  </p>
+                  <p className="text-lg text-slate-600 leading-relaxed">
+                    Whether for residential or commercial properties, we bring precision, quality, and a commitment to excellence in every fence we install. Call us today at (03) 4059 9006 for a free quote or fill out our form.
+                  </p>
+                  <div className="pt-4">
+                    <a href="tel:0340599006">
+                      <Button size="lg" className="h-16 px-10 text-xl font-bold uppercase bg-primary text-white">
+                        <Phone className="mr-3 h-6 w-6" /> (03) 4059 9006
+                      </Button>
+                    </a>
+                  </div>
                 </div>
-              ))}
+                <img src="https://profencingwerribee.com.au/wp-content/uploads/2025/11/werribee-colorbond-fence-1d.jpg" className="rounded-3xl shadow-2xl" alt="Werribee Colorbond Fence" />
+              </div>
             </div>
           </div>
         </section>
 
-        {/* Colors Section */}
+        {/* Applications Section */}
         <section className="py-24 bg-slate-50 border-y border-slate-200">
-          <div className="container mx-auto px-4">
-            <h2 className="text-4xl font-heading font-bold text-center mb-16 uppercase tracking-tighter">Our Available Colours</h2>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto">
-              {["Monument", "Woodland Grey", "Manor Red", "Paperbark", "Surfmist", "Ironstone", "Basalt", "Shale Grey"].map((color, i) => (
-                <div key={i} className="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 text-center">
-                  <div className="w-full aspect-square rounded-xl mb-4 shadow-inner" style={{backgroundColor: i === 0 ? "#2d3436" : i === 1 ? "#636e72" : i === 2 ? "#d63031" : "#dfe6e9"}} />
-                  <span className="font-bold text-slate-800 uppercase tracking-wider text-sm">{color}</span>
+          <div className="container mx-auto px-4 max-w-6xl">
+            <h2 className="text-4xl font-heading font-bold text-center mb-16 uppercase tracking-tighter">Where Can Colorbond Fencing Be Used?</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {[
+                { title: "Residential Properties", desc: "Ideal for backyards, front yards, and side fences to enhance privacy and security." },
+                { title: "Commercial & Industrial", desc: "Provides a strong, secure boundary for warehouses, factories, and office buildings." },
+                { title: "Schools & Childcare", desc: "Ensures safety and privacy for students and staff." },
+                { title: "Retail & Shopping Centres", desc: "Adds security and a professional appearance to commercial premises." },
+                { title: "Pool Fencing", desc: "Meets safety regulations while maintaining aesthetic appeal and durability." },
+                { title: "Rural & Agricultural", desc: "A great alternative to traditional fencing for farm boundaries." }
+              ].map((app, i) => (
+                <div key={i} className="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+                  <h4 className="text-xl font-bold mb-4 text-slate-900">{app.title}</h4>
+                  <p className="text-slate-600">{app.desc}</p>
                 </div>
               ))}
             </div>
