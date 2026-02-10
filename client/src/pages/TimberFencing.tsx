@@ -1,8 +1,22 @@
 import { Button } from "@/components/ui/button";
-import { Phone, Star, Shield, Trees, Heart, Ruler } from "lucide-react";
+import { Phone, Shield, Trees, Heart, Ruler, Hammer } from "lucide-react";
+import { useState } from "react";
 import logo from "@assets/WhatsApp_Image_2026-01-06_at_9.42.29_PM_1767696165394.jpeg";
 
 export default function TimberFencing() {
+  const [quoteData, setQuoteData] = useState({
+    name: "",
+    email: "",
+    service: "Timber Fencing",
+    length: "10-20m",
+    gate: "No"
+  });
+
+  const handleSmsQuote = () => {
+    const message = `Hello Vanguard Fencing, I need a quote for: ${quoteData.service}, Length: ${quoteData.length}, Gate: ${quoteData.gate}. Name: ${quoteData.name}, Email: ${quoteData.email}`;
+    window.location.href = `sms:0477194480?body=${encodeURIComponent(message)}`;
+  };
+
   return (
     <div className="min-h-screen bg-white font-body">
       <nav className="fixed top-0 left-0 right-0 z-50 h-20 bg-white border-b border-slate-200">
@@ -11,46 +25,68 @@ export default function TimberFencing() {
             <img src={logo} alt="Vanguard Fencing" className="h-12 w-auto" />
           </a>
           <a href="tel:0477194480">
-            <Button size="sm" className="bg-primary text-white font-bold rounded-full px-6">
-              <Phone className="mr-2 h-4 w-4" /> 0477 194 480
+            <Button size="sm" className="bg-primary text-white font-bold rounded-full px-6 shadow-lg">
+              <Phone className="mr-2 h-4 w-4" /> (03) 4059 9006
             </Button>
           </a>
         </div>
       </nav>
 
       <div className="pt-20">
-        <section className="relative py-24 bg-slate-900 text-white">
-          <div className="container mx-auto px-4">
-            <h1 className="text-5xl md:text-7xl font-heading font-bold mb-6 uppercase tracking-tight">Timber Fencing</h1>
-            <p className="text-xl text-slate-300 max-w-2xl leading-relaxed">
-              Classic charm and privacy using premium hardwood materials built to last. Our range of expertly crafted fences enhances privacy and security.
-            </p>
+        <section className="relative py-24 bg-slate-900 text-white overflow-hidden">
+          <div className="absolute inset-0 z-0 opacity-40">
+            <img src="https://profencingwerribee.com.au/wp-content/uploads/2025/10/timber-fence-9-1024x682-1.jpg" className="w-full h-full object-cover" alt="Timber Background" />
+            <div className="absolute inset-0 bg-slate-950/60" />
+          </div>
+          <div className="container mx-auto px-4 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="space-y-6">
+              <h1 className="text-5xl md:text-7xl font-heading font-bold uppercase leading-tight tracking-tight">
+                Timber Fencing <br />
+                <span className="text-white/80">Werribee.</span>
+              </h1>
+              <p className="text-xl text-slate-300 max-w-xl leading-relaxed">
+                EXPERT FENCE INSTALLATIONS. <br />
+                Durable and stylish timber fencing tailored to your home’s boundary needs.
+              </p>
+            </div>
+            
+            <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-8 shadow-2xl">
+              <h2 className="text-3xl font-heading font-bold mb-2 uppercase tracking-tighter text-white">Get An Instant Quote</h2>
+              <p className="text-slate-300 mb-6">Call us on (03) 4059 9006 or fill out the form.</p>
+              <div className="space-y-4">
+                <input type="text" placeholder="Suburb (eg. Werribee)" className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white focus:outline-none" />
+                <input type="text" placeholder="First Name" className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white focus:outline-none" />
+                <Button onClick={handleSmsQuote} className="w-full h-14 bg-primary hover:bg-primary/90 text-white font-bold uppercase tracking-widest text-lg">Get Quote</Button>
+              </div>
+            </div>
           </div>
         </section>
 
-        <section className="py-20 container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div className="space-y-8">
-              <h2 className="text-4xl font-heading font-bold text-slate-900 uppercase">Local Timber Fencing Experts</h2>
-              <p className="text-lg text-slate-600 leading-relaxed">
-                We take pride in crafting fences that are built to last and made to impress. 
-                Using premium hardwood materials ensuring strength, durability, and timeless appeal.
-              </p>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {[
-                  { title: "Natural Look", icon: <Trees /> },
-                  { title: "Sustainable", icon: <Heart /> },
-                  { title: "Tailored Height", icon: <Ruler /> },
-                  { title: "Budget Friendly", icon: <Shield /> }
-                ].map((item, i) => (
-                  <div key={i} className="flex items-center gap-4 p-4 bg-slate-50 rounded-xl border border-slate-100">
-                    <div className="text-primary">{item.icon}</div>
-                    <span className="font-bold text-slate-800">{item.title}</span>
-                  </div>
-                ))}
+        <section className="py-24 bg-white">
+          <div className="container mx-auto px-4">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center max-w-6xl mx-auto">
+              <img src="https://profencingwerribee.com.au/wp-content/uploads/2025/10/timber-fence-9-1024x682-1.jpg" className="rounded-3xl shadow-2xl" alt="Timber Paling Fence" />
+              <div className="space-y-8">
+                <h2 className="text-4xl font-heading font-bold text-slate-900 uppercase">Local Timber Fencing Experts</h2>
+                <p className="text-lg text-slate-600 leading-relaxed">
+                  We take pride in crafting fences that are built to last and made to impress. 
+                  Our expert team designs and installs custom timber fences using premium hardwood materials.
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  {[
+                    { title: "Natural Look", icon: <Trees className="text-green-600" /> },
+                    { title: "Sustainable", icon: <Heart className="text-red-500" /> },
+                    { title: "Custom Height", icon: <Ruler className="text-blue-500" /> },
+                    { title: "Easy Repair", icon: <Hammer className="text-orange-500" /> }
+                  ].map((item, i) => (
+                    <div key={i} className="flex items-center gap-4 p-4 bg-slate-50 rounded-xl border border-slate-100">
+                      {item.icon}
+                      <span className="font-bold text-slate-800 uppercase tracking-wider text-xs">{item.title}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
-            <img src="https://profencingwerribee.com.au/wp-content/uploads/2025/10/timber-fence-9-1024x682-1.jpg" className="rounded-3xl shadow-2xl" alt="Timber" />
           </div>
         </section>
       </div>
