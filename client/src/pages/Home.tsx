@@ -222,7 +222,7 @@ export default function Home() {
             <div className="flex flex-wrap gap-4 pt-4">
               <a href="tel:0477194480">
                 <Button size="lg" className="h-14 px-8 text-lg font-bold uppercase tracking-wider bg-white hover:bg-slate-100 text-slate-950">
-                  <Phone className="mr-2 h-5 w-5" /> (03) 4059 9006
+                  <Phone className="mr-2 h-5 w-5" /> 0477 194 480
                 </Button>
               </a>
               <Button 
@@ -239,7 +239,7 @@ export default function Home() {
           {/* Right: Floating Quote Form (Based on Screenshot) */}
           <div id="quote-generator" className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-8 shadow-2xl animate-in fade-in zoom-in duration-700">
             <h2 className="text-3xl font-heading font-bold text-white mb-2 uppercase tracking-tighter">Get An Instant Quote Today</h2>
-            <p className="text-slate-300 mb-8">Call us on (03) 4059 9006 or fill out the form.</p>
+            <p className="text-slate-300 mb-8">Call us on 0477 194 480 or fill out the form.</p>
             
             <div className="space-y-4">
               <input
@@ -465,13 +465,16 @@ export default function Home() {
         <div className="container mx-auto px-4 text-center">
           
           <div className="max-w-md mx-auto mb-12">
-            <Button 
-              size="lg" 
-              onClick={() => scrollToSection("quote-generator")}
-              className="w-full bg-white hover:bg-slate-100 text-slate-950 font-bold h-16 px-10 text-xl uppercase tracking-wider shadow-xl"
-            >
-              Get a Free Quote
-            </Button>
+            <a href="tel:0477194480">
+              <Button 
+                size="lg" 
+                className="w-full h-20 text-2xl font-black uppercase tracking-widest bg-white hover:bg-primary hover:text-white text-slate-950 transition-all shadow-2xl group mb-4"
+              >
+                <Phone className="mr-3 h-8 w-8 group-hover:scale-110 transition-transform" /> 
+                0477 194 480
+              </Button>
+            </a>
+            <p className="text-slate-400 font-bold uppercase tracking-widest text-sm">Werribee's Leading Fencing Team</p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center border-t border-white/10 pt-12 text-slate-400">

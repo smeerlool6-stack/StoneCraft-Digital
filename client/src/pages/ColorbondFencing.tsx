@@ -32,7 +32,7 @@ export default function ColorbondFencing() {
           </div>
           <a href="tel:0477194480">
             <Button size="sm" className="bg-primary text-white font-bold rounded-full px-6 shadow-lg">
-              <Phone className="mr-2 h-4 w-4" /> (03) 4059 9006
+              <Phone className="mr-2 h-4 w-4" /> 0477 194 480
             </Button>
           </a>
         </div>
@@ -62,7 +62,7 @@ export default function ColorbondFencing() {
             {/* Quote Form */}
             <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-8 shadow-2xl">
               <h2 className="text-3xl font-heading font-bold mb-2 uppercase tracking-tighter text-white">Get An Instant Quote Today</h2>
-              <p className="text-slate-300 mb-6">Call us on (03) 4059 9006 or fill out the form.</p>
+              <p className="text-slate-300 mb-6">Call us on 0477 194 480 or fill out the form.</p>
               <div className="space-y-4">
                 <input type="text" placeholder="Suburb (eg. Werribee)" className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white placeholder:text-white/40 focus:outline-none" />
                 
@@ -106,12 +106,12 @@ export default function ColorbondFencing() {
                     With over 10 years of industry expertise, we’ve mastered the art of blending security, privacy, and contemporary design. Using only genuine Colorbond steel, our fences are built to handle the varied Werribee (and Melbourne) climate, ensuring unmatched strength and aesthetic appeal.
                   </p>
                   <p className="text-lg text-slate-600 leading-relaxed">
-                    Whether for residential or commercial properties, we bring precision, quality, and a commitment to excellence in every fence we install. Call us today at (03) 4059 9006 for a free quote or fill out our form.
+                    Whether for residential or commercial properties, we bring precision, quality, and a commitment to excellence in every fence we install. Call us today at 0477 194 480 for a free quote or fill out our form.
                   </p>
                   <div className="pt-4">
-                    <a href="tel:0340599006">
+                    <a href="tel:0477194480">
                       <Button size="lg" className="h-16 px-10 text-xl font-bold uppercase bg-primary text-white">
-                        <Phone className="mr-3 h-6 w-6" /> (03) 4059 9006
+                        <Phone className="mr-3 h-6 w-6" /> 0477 194 480
                       </Button>
                     </a>
                   </div>
@@ -172,7 +172,7 @@ export default function ColorbondFencing() {
             
             <div className="mt-16 text-center">
               <p className="text-xl text-slate-600 mb-8">Looking for more fencing colours? Contact us today!</p>
-              <a href="tel:0340599006">
+              <a href="tel:0477194480">
                 <Button size="lg" variant="outline" className="h-14 px-10 border-2 border-primary text-primary font-bold uppercase hover:bg-primary hover:text-white">
                   Get in Touch
                 </Button>

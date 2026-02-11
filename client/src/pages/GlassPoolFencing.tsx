@@ -26,7 +26,7 @@ export default function GlassPoolFencing() {
           </a>
           <a href="tel:0477194480">
             <Button size="sm" className="bg-primary text-white font-bold rounded-full px-6 shadow-lg">
-              <Phone className="mr-2 h-4 w-4" /> (03) 4059 9006
+              <Phone className="mr-2 h-4 w-4" /> 0477 194 480
             </Button>
           </a>
         </div>
@@ -52,7 +52,7 @@ export default function GlassPoolFencing() {
             
             <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-8 shadow-2xl">
               <h2 className="text-3xl font-heading font-bold mb-2 uppercase tracking-tighter text-white">Get An Instant Quote Today</h2>
-              <p className="text-slate-300 mb-6">Call us on (03) 4059 9006 or fill out the form.</p>
+              <p className="text-slate-300 mb-6">Call us on 0477 194 480 or fill out the form.</p>
               <div className="space-y-4">
                 <input type="text" placeholder="Suburb (eg. Werribee)" className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white focus:outline-none" />
                 
