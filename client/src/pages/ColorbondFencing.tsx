@@ -2,8 +2,6 @@ import { Button } from "@/components/ui/button";
 import { Phone, Shield, Hammer, HardHat, CheckCircle2, ChevronDown, Star } from "lucide-react";
 import { useState } from "react";
 import logo from "@assets/WhatsApp_Image_2026-01-06_at_9.42.29_PM_1767696165394.jpeg";
-import colorbondHero from "@assets/WhatsApp_Image_2026-02-05_at_9.29.37_PM_1772081584674.jpeg";
-import colorbondIntro from "@assets/Gemini_Generated_Image_l606ogl606ogl606_1772081610134.png";
 
 export default function ColorbondFencing() {
   const [quoteData, setQuoteData] = useState({
@@ -44,7 +42,7 @@ export default function ColorbondFencing() {
         {/* Hero Section */}
         <section className="relative py-24 bg-slate-900 text-white overflow-hidden">
           <div className="absolute inset-0 z-0 opacity-40">
-            <img src={colorbondHero} className="w-full h-full object-cover" alt="Colorbond Background" />
+            <img src="https://profencingwerribee.com.au/wp-content/uploads/2025/11/werribee-colorbond-fence-1d.jpg" className="w-full h-full object-cover" alt="Colorbond Background" />
             <div className="absolute inset-0 bg-slate-950/60" />
           </div>
           <div className="container mx-auto px-4 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -121,7 +119,7 @@ export default function ColorbondFencing() {
                     </a>
                   </div>
                 </div>
-                <img src={colorbondIntro} className="rounded-3xl shadow-2xl" alt="Werribee Colorbond Fence" />
+                <img src="https://profencingwerribee.com.au/wp-content/uploads/2025/11/werribee-colorbond-fence-1d.jpg" className="rounded-3xl shadow-2xl" alt="Werribee Colorbond Fence" />
               </div>
             </div>
           </div>

@@ -14,12 +14,9 @@ import { Phone, Star, Quote, Shield, Hammer, HardHat, Fence, CheckCircle2, Chevr
 // Asset Imports
 import logo from "@assets/WhatsApp_Image_2026-01-06_at_9.42.29_PM_1767696165394.jpeg";
 import project1 from "@assets/project_before.png";
-import project2 from "@assets/WhatsApp_Image_2026-02-05_at_9.29.37_PM_1772081584674.jpeg";
+import project2 from "@assets/project_after.png";
 import heroNew from "@assets/Gemini_Generated_Image_hnqhgohnqhgohnqh_1767695998124.png";
-import heroV2 from "@assets/Gemini_Generated_Image_87teez87teez87te_1772081567333.png";
-import gallery1 from "@assets/WhatsApp_Image_2025-12-21_at_11.56.43_PM_1772081567336.jpeg";
-import gallery2 from "@assets/WhatsApp_Image_2026-02-05_at_9.29.37_PM_(1)_1772081584674.jpeg";
-import gallery3 from "@assets/Gemini_Generated_Image_l606ogl606ogl606_1772081610134.png";
+import heroV2 from "@assets/Gemini_Generated_Image_87teez87teez87te_1770288051014.png";
 
 export default function Home() {
   const [showAllReviews, setShowAllReviews] = useState(false);
@@ -385,24 +382,6 @@ export default function Home() {
                 <p className="text-4xl font-black mb-1">100%</p>
                 <p className="uppercase tracking-widest font-bold text-xs opacity-80">Local Quality</p>
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. FAQ SECTION (Content from link) */}
-      <section id="gallery" className="py-24 bg-white border-b border-slate-100">
-        <div className="container mx-auto px-4">
-          <h2 className="text-4xl font-heading font-bold text-center mb-16 uppercase tracking-tighter">Our Recent Work</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            <div className="aspect-square rounded-3xl overflow-hidden shadow-xl group">
-              <img src={gallery1} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Recent Project 1" />
-            </div>
-            <div className="aspect-square rounded-3xl overflow-hidden shadow-xl group">
-              <img src={gallery2} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Recent Project 2" />
-            </div>
-            <div className="aspect-square rounded-3xl overflow-hidden shadow-xl group">
-              <img src={gallery3} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Recent Project 3" />
             </div>
           </div>
         </div>
