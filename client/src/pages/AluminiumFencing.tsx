@@ -56,8 +56,11 @@ export default function AluminiumFencing() {
               <div className="space-y-4">
                 <input type="text" placeholder="Suburb (eg. Werribee)" className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white focus:outline-none" />
                 
-                <select className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white/60 focus:outline-none appearance-none">
-                  <option value="" disabled selected>When do you want the job done?</option>
+                <select 
+                  defaultValue=""
+                  className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white/60 focus:outline-none appearance-none"
+                >
+                  <option value="" disabled>When do you want the job done?</option>
                   <option value="flexible">I'm flexible</option>
                   <option value="4weeks">Within 4 weeks</option>
                   <option value="asap">ASAP</option>
