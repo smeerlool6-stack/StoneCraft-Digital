@@ -252,10 +252,11 @@ export default function Home() {
               />
               
               <select 
+                value={quoteData.service}
                 onChange={(e) => setQuoteData({ ...quoteData, service: e.target.value })}
                 className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white focus:border-primary focus:outline-none appearance-none cursor-pointer"
               >
-                <option value="" disabled selected className="bg-slate-900">When do you want the job done?</option>
+                <option value="" disabled className="bg-slate-900">When do you want the job done?</option>
                 <option value="flexible" className="bg-slate-900">I'm flexible</option>
                 <option value="4weeks" className="bg-slate-900">Within 4 weeks</option>
                 <option value="asap" className="bg-slate-900">ASAP</option>
