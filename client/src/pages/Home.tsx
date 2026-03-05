@@ -83,7 +83,6 @@ export default function Home() {
 
     if (errors.length > 0) {
       setFormErrors(errors);
-      alert("Please fill in all required fields.");
       return;
     }
 
@@ -91,14 +90,12 @@ export default function Home() {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(quoteData.email)) {
       setFormErrors(["email"]);
-      alert("Please enter a valid email address.");
       return;
     }
 
     // Phone validation (simple)
     if (quoteData.phone.length < 8) {
       setFormErrors(["phone"]);
-      alert("Please enter a valid phone number.");
       return;
     }
 
@@ -107,7 +104,7 @@ export default function Home() {
     if (typeof (window as any).gtag_report_conversion === 'function') {
       (window as any).gtag_report_conversion();
     }
-    const message = `Hello Vanguard Fencing, I need a quote for: ${quoteData.service}
+    const message = `Hello Vanguard Fencing, I need a quote for:
 Suburb: ${quoteData.suburb}
 Timing: ${quoteData.timing}
 Details: ${quoteData.details}
@@ -321,6 +318,7 @@ Email: ${quoteData.email}`;
                     onChange={(e) => setQuoteData({ ...quoteData, suburb: e.target.value })}
                     className={`w-full h-12 px-4 rounded-lg bg-white/5 border ${formErrors.includes("suburb") ? "border-red-500" : "border-white/20"} text-white placeholder:text-white/40 focus:border-primary focus:outline-none`}
                   />
+                  {formErrors.includes("suburb") && <p className="text-red-500 text-xs mt-1">Please enter your suburb</p>}
                   
                   <select 
                     name="timing"
@@ -334,6 +332,7 @@ Email: ${quoteData.email}`;
                     <option value="4weeks" className="bg-slate-900">Within 4 weeks</option>
                     <option value="asap" className="bg-slate-900">ASAP</option>
                   </select>
+                  {formErrors.includes("timing") && <p className="text-red-500 text-xs mt-1">Please select your timing</p>}
 
                   <textarea 
                     name="details"
@@ -343,26 +342,33 @@ Email: ${quoteData.email}`;
                     onChange={(e) => setQuoteData({ ...quoteData, details: e.target.value })}
                     className={`w-full h-24 px-4 py-2 rounded-lg bg-white/5 border ${formErrors.includes("details") ? "border-red-500" : "border-white/20"} text-white placeholder:text-white/40 focus:border-primary focus:outline-none resize-none`}
                   />
+                  {formErrors.includes("details") && <p className="text-red-500 text-xs mt-1">Please enter job details</p>}
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <input
-                      type="text"
-                      name="firstName"
-                      required
-                      placeholder="First Name"
-                      value={quoteData.name}
-                      onChange={(e) => setQuoteData({ ...quoteData, name: e.target.value })}
-                      className={`w-full h-12 px-4 rounded-lg bg-white/5 border ${formErrors.includes("name") ? "border-red-500" : "border-white/20"} text-white placeholder:text-white/40 focus:border-primary focus:outline-none`}
-                    />
-                    <input
-                      type="tel"
-                      name="phone"
-                      required
-                      placeholder="Your Phone Number"
-                      value={quoteData.phone}
-                      onChange={(e) => setQuoteData({ ...quoteData, phone: e.target.value })}
-                      className={`w-full h-12 px-4 rounded-lg bg-white/5 border ${formErrors.includes("phone") ? "border-red-500" : "border-white/20"} text-white placeholder:text-white/40 focus:border-primary focus:outline-none`}
-                    />
+                    <div>
+                      <input
+                        type="text"
+                        name="firstName"
+                        required
+                        placeholder="First Name"
+                        value={quoteData.name}
+                        onChange={(e) => setQuoteData({ ...quoteData, name: e.target.value })}
+                        className={`w-full h-12 px-4 rounded-lg bg-white/5 border ${formErrors.includes("name") ? "border-red-500" : "border-white/20"} text-white placeholder:text-white/40 focus:border-primary focus:outline-none`}
+                      />
+                      {formErrors.includes("name") && <p className="text-red-500 text-xs mt-1">Please enter your name</p>}
+                    </div>
+                    <div>
+                      <input
+                        type="tel"
+                        name="phone"
+                        required
+                        placeholder="Your Phone Number"
+                        value={quoteData.phone}
+                        onChange={(e) => setQuoteData({ ...quoteData, phone: e.target.value })}
+                        className={`w-full h-12 px-4 rounded-lg bg-white/5 border ${formErrors.includes("phone") ? "border-red-500" : "border-white/20"} text-white placeholder:text-white/40 focus:border-primary focus:outline-none`}
+                      />
+                      {formErrors.includes("phone") && <p className="text-red-500 text-xs mt-1">Please enter your phone number</p>}
+                    </div>
                   </div>
 
                   <input
@@ -374,6 +380,7 @@ Email: ${quoteData.email}`;
                     onChange={(e) => setQuoteData({ ...quoteData, email: e.target.value })}
                     className={`w-full h-12 px-4 rounded-lg bg-white/5 border ${formErrors.includes("email") ? "border-red-500" : "border-white/20"} text-white placeholder:text-white/40 focus:border-primary focus:outline-none`}
                   />
+                  {formErrors.includes("email") && <p className="text-red-500 text-xs mt-1">Please enter your email</p>}
 
                   <Button 
                     onClick={handleSmsQuote}
