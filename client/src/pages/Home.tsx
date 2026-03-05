@@ -273,12 +273,12 @@ export default function Home() {
               Expert Fencing Solutions
             </div>
             <h1 className="text-5xl md:text-7xl font-heading font-bold tracking-tight leading-tight uppercase">
-              Fence Installation <br />
-              <span className="text-white">in Melbourne.</span>
+              Fencing Near Me <br />
+              <span className="text-white text-4xl md:text-6xl italic">Werribee & Melbourne</span>
             </h1>
             <p className="text-xl md:text-2xl text-slate-200 max-w-xl font-light leading-relaxed">
               Vanguard Fencing Werribee. <br />
-              Specialising in Colorbond Fences, Aluminium Slat Fences, Timber Fences & Glass Pool Fencing. 
+              Specialising in <span className="text-primary font-bold uppercase tracking-tight">colorbond fencing melbourne</span>, glass pool, and timber solutions.
             </p>
             <div className="flex flex-wrap gap-4 pt-4">
               <a 
