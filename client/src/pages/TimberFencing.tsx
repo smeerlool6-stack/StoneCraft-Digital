@@ -172,7 +172,7 @@ Email: ${quoteData.email}`;
         <section className="py-24 bg-white">
           <div className="container mx-auto px-4">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center max-w-6xl mx-auto">
-              <img src="https://profencingwerribee.com.au/wp-content/uploads/2025/10/timber-fence-9-1024x682-1.jpg" className="rounded-3xl shadow-2xl" alt="Timber Paling Fence" />
+              <img src="https://profencingwerribee.com.au/wp-content/uploads/2025/10/timber-fence-9-1024x682-1.jpg" className="rounded-3xl shadow-2xl" alt="Timber fencing installation Melbourne" />
               <div className="space-y-8">
                 <h2 className="text-4xl font-heading font-bold text-slate-900 uppercase">Local Timber Fencing Experts</h2>
                 <p className="text-lg text-slate-600 leading-relaxed">

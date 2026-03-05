@@ -157,6 +157,12 @@ Email: ${quoteData.email}`;
       text: "Top shelf workmanship. No mucking around, just straight to work and a brilliant finish. Best fencing mob in the west for sure. Stoked with the result, thanks again Bob!" 
     },
     { 
+      name: "Sarah M.", 
+      location: "Werribee, VIC",
+      date: "12 Feb 2026",
+      text: "⭐ ⭐ ⭐ ⭐ ⭐ - Great fencing service in Melbourne. Highly recommended. Ibrahim was professional and the quality of the Colorbond fence is top-notch." 
+    },
+    { 
       name: "John S.", 
       location: "Taylors Hill, VIC",
       date: "20 Nov 2025",
@@ -256,27 +262,30 @@ Email: ${quoteData.email}`;
               Expert Fencing Solutions
             </div>
             <h1 className="text-5xl md:text-7xl font-heading font-bold tracking-tight leading-tight uppercase">
-              Fencing Werribee <br />
-              <span className="text-white">& Western Suburbs</span>
+              Fence Installation <br />
+              <span className="text-white">in Melbourne.</span>
             </h1>
             <p className="text-xl md:text-2xl text-slate-200 max-w-xl font-light leading-relaxed">
+              Vanguard Fencing Werribee. <br />
               Specialising in Colorbond Fences, Aluminium Slat Fences, Timber Fences & Glass Pool Fencing. 
-              Over 10 years of local expertise in Melbourne's West.
             </p>
             <div className="flex flex-wrap gap-4 pt-4">
-              <a href="tel:0477194480">
-                <Button size="lg" className="h-14 px-8 text-lg font-bold uppercase tracking-wider bg-white hover:bg-slate-100 text-slate-950">
-                  <Phone className="mr-2 h-5 w-5" /> 0477 194 480
-                </Button>
-              </a>
-              <Button 
-                variant="outline" 
-                size="lg"
-                onClick={() => scrollToSection("reviews")}
-                className="h-14 px-8 text-lg font-bold uppercase tracking-wider text-white border-2 border-white/50 hover:bg-white/10"
+              <a 
+                href="#quote-generator" 
+                className="px-8 py-4 bg-primary text-white font-bold rounded-lg hover:bg-primary/90 transition-all transform hover:scale-105 shadow-xl flex items-center gap-2"
+                data-testid="button-get-quote"
               >
-                WHAT THE MATES SAY
-              </Button>
+                Get a Free Quote
+                <ArrowRight className="w-5 h-5" />
+              </a>
+              <a 
+                href="tel:0477194480" 
+                className="px-8 py-4 bg-white/10 backdrop-blur-md text-white font-bold rounded-lg hover:bg-white/20 border border-white/30 transition-all flex items-center gap-2"
+                data-testid="link-call-now"
+              >
+                <Phone className="w-5 h-5" />
+                0477 194 480
+              </a>
             </div>
           </div>
 

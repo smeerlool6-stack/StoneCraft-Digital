@@ -68,7 +68,7 @@ Email: ${quoteData.email}`;
       <div className="pt-20">
         <section className="relative py-24 bg-slate-900 text-white overflow-hidden">
           <div className="absolute inset-0 z-0 opacity-40">
-            <img src="https://profencingwerribee.com.au/wp-content/uploads/2025/10/aluminium-fencing-6.jpg" className="w-full h-full object-cover" alt="Aluminium Background" />
+            <img src="https://profencingwerribee.com.au/wp-content/uploads/2025/10/aluminium-fencing-6.jpg" className="w-full h-full object-cover" alt="Aluminium slat fencing Melbourne" />
             <div className="absolute inset-0 bg-slate-950/60" />
           </div>
           <div className="container mx-auto px-4 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">

@@ -204,7 +204,11 @@ Email: ${quoteData.email}`;
                     </a>
                   </div>
                 </div>
-                <img src="https://profencingwerribee.com.au/wp-content/uploads/2025/11/werribee-colorbond-fence-1d.jpg" className="rounded-3xl shadow-2xl" alt="Werribee Colorbond Fence" />
+          <img 
+            src="https://profencingwerribee.com.au/wp-content/uploads/2023/12/fencing-werribee-colorbond.jpg" 
+            alt="Colorbond fence installation Melbourne"
+            className="rounded-2xl shadow-2xl w-full h-[500px] object-cover"
+          />
               </div>
             </div>
           </div>

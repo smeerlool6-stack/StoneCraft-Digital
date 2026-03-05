@@ -191,7 +191,7 @@ Email: ${quoteData.email}`;
                 </div>
               </div>
               <div className="relative">
-                <img src="https://profencingwerribee.com.au/wp-content/uploads/2025/10/glass-pool-fencing-4-1024x682-1.jpg" className="rounded-3xl shadow-2xl" alt="Frameless Glass" />
+                <img src="https://profencingwerribee.com.au/wp-content/uploads/2025/10/glass-pool-fencing-4-1024x682-1.jpg" className="rounded-3xl shadow-2xl" alt="Glass pool fencing installation Melbourne" />
                 <div className="absolute -bottom-6 -right-6 bg-white p-6 rounded-2xl shadow-xl border border-slate-100 flex items-center gap-4">
                   <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-600">
                     <CheckCircle2 />
