@@ -291,14 +291,14 @@ export default function Home() {
               Specialising in <span className="text-primary font-bold uppercase tracking-tight">colorbond fencing melbourne</span>, glass pool, and timber solutions.
             </p>
             <div className="flex flex-wrap gap-4 pt-4">
-              <a 
-                href="#quote-generator" 
+              <button 
+                onClick={() => scrollToSection("quote-generator")}
                 className="px-8 py-4 bg-primary text-white font-bold rounded-lg hover:bg-primary/90 transition-all transform hover:scale-105 shadow-xl flex items-center gap-2"
                 data-testid="button-get-quote"
               >
                 Get a Free Quote
                 <ArrowRight className="w-5 h-5" />
-              </a>
+              </button>
               <a 
                 href="tel:0477194480" 
                 className="px-8 py-4 bg-white/10 backdrop-blur-md text-white font-bold rounded-lg hover:bg-white/20 border border-white/30 transition-all flex items-center gap-2"
@@ -307,6 +307,37 @@ export default function Home() {
                 <Phone className="w-5 h-5" />
                 0477 194 480
               </a>
+            </div>
+            
+            {/* Trust Elements */}
+            <div className="flex flex-wrap gap-8 pt-8 border-t border-white/10">
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30">
+                  <Shield className="w-6 h-6 text-primary" />
+                </div>
+                <div>
+                  <p className="text-white font-bold text-xl leading-none">10+ Years</p>
+                  <p className="text-slate-400 text-sm uppercase tracking-wider">Experience</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30">
+                  <Star className="w-6 h-6 text-primary fill-primary" />
+                </div>
+                <div>
+                  <p className="text-white font-bold text-xl leading-none">100%</p>
+                  <p className="text-slate-400 text-sm uppercase tracking-wider">Satisfaction</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30">
+                  <CheckCircle2 className="w-6 h-6 text-primary" />
+                </div>
+                <div>
+                  <p className="text-white font-bold text-xl leading-none">Free</p>
+                  <p className="text-slate-400 text-sm uppercase tracking-wider">On-site Quotes</p>
+                </div>
+              </div>
             </div>
           </div>
 
