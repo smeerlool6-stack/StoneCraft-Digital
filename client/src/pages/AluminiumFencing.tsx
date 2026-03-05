@@ -7,14 +7,47 @@ export default function AluminiumFencing() {
   const [quoteData, setQuoteData] = useState({
     name: "",
     email: "",
+    phone: "",
+    suburb: "",
+    details: "",
     service: "Aluminium Slat Fencing",
-    length: "10-20m",
-    gate: "No"
+    timing: ""
   });
+  const [formErrors, setFormErrors] = useState<string[]>([]);
+  const [isSubmitted, setIsSubmitted] = useState(false);
 
   const handleSmsQuote = () => {
-    const message = `Hello Vanguard Fencing, I need a quote for: ${quoteData.service}, Length: ${quoteData.length}, Gate: ${quoteData.gate}. Name: ${quoteData.name}, Email: ${quoteData.email}`;
+    const errors = [];
+    if (!quoteData.suburb) errors.push("suburb");
+    if (!quoteData.timing) errors.push("timing");
+    if (!quoteData.details) errors.push("details");
+    if (!quoteData.name) errors.push("name");
+    if (!quoteData.phone) errors.push("phone");
+    if (!quoteData.email) errors.push("email");
+
+    if (errors.length > 0) {
+      setFormErrors(errors);
+      alert("Please fill in all required fields.");
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(quoteData.email)) {
+      setFormErrors(["email"]);
+      alert("Please enter a valid email address.");
+      return;
+    }
+
+    const message = `Hello Vanguard Fencing, I need a quote for: ${quoteData.service}
+Suburb: ${quoteData.suburb}
+Timing: ${quoteData.timing}
+Details: ${quoteData.details}
+Name: ${quoteData.name}
+Phone: ${quoteData.phone}
+Email: ${quoteData.email}`;
+    
     window.location.href = `sms:0477194480?body=${encodeURIComponent(message)}`;
+    setIsSubmitted(true);
   };
 
   return (
@@ -51,35 +84,87 @@ export default function AluminiumFencing() {
             </div>
             
             <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-8 shadow-2xl">
-              <h2 className="text-3xl font-heading font-bold mb-2 uppercase tracking-tighter text-white">Get An Instant Quote Today</h2>
-              <p className="text-slate-300 mb-6">Call us on 0477 194 480 or fill out the form.</p>
-              <div className="space-y-4">
-                <input type="text" placeholder="Suburb (eg. Werribee)" className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white focus:outline-none" />
-                
-                <select 
-                  defaultValue=""
-                  className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white/60 focus:outline-none appearance-none"
-                >
-                  <option value="" disabled>When do you want the job done?</option>
-                  <option value="flexible">I'm flexible</option>
-                  <option value="4weeks">Within 4 weeks</option>
-                  <option value="asap">ASAP</option>
-                </select>
-
-                <textarea 
-                  placeholder="Details of what you need done. Eg. Hi, Require quote for timber / colorbond / aluminium / glass pool fence for home / business" 
-                  className="w-full h-24 px-4 py-2 rounded-lg bg-white/5 border border-white/20 text-white placeholder:text-white/40 focus:outline-none resize-none"
-                />
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <input type="text" placeholder="First Name" value={quoteData.name} onChange={(e) => setQuoteData({...quoteData, name: e.target.value})} className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white placeholder:text-white/40 focus:outline-none" />
-                  <input type="text" placeholder="Your Phone Number" className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white placeholder:text-white/40 focus:outline-none" />
+              {isSubmitted ? (
+                <div className="text-center py-8">
+                  <div className="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <CheckCircle2 className="w-8 h-8 text-primary" />
+                  </div>
+                  <h3 className="text-2xl font-heading font-bold text-white mb-2">THANK YOU!</h3>
+                  <p className="text-slate-300">Your request has been generated. We'll be in touch soon.</p>
+                  <Button onClick={() => setIsSubmitted(false)} variant="outline" className="mt-6 text-white border-white/20 hover:bg-white/10">Send Another</Button>
                 </div>
-                
-                <input type="email" placeholder="Email (name@gmail.com)" className="w-full h-12 px-4 rounded-lg bg-white/5 border border-white/20 text-white placeholder:text-white/40 focus:outline-none" />
-                
-                <Button onClick={handleSmsQuote} className="w-full h-14 bg-primary hover:bg-primary/90 text-white font-bold uppercase tracking-widest text-lg">Get Quote</Button>
-              </div>
+              ) : (
+                <>
+                  <h2 className="text-3xl font-heading font-bold mb-2 uppercase tracking-tighter text-white">Get An Instant Quote Today</h2>
+                  <p className="text-slate-300 mb-6">Call us on 0477 194 480 or fill out the form.</p>
+                  <div className="space-y-4">
+                    <input 
+                      type="text" 
+                      name="suburb"
+                      required
+                      placeholder="Suburb (eg. Werribee)" 
+                      value={quoteData.suburb}
+                      onChange={(e) => setQuoteData({...quoteData, suburb: e.target.value})}
+                      className={`w-full h-12 px-4 rounded-lg bg-white/5 border ${formErrors.includes("suburb") ? "border-red-500" : "border-white/20"} text-white focus:outline-none`} 
+                    />
+                    
+                    <select 
+                      name="timing"
+                      required
+                      value={quoteData.timing}
+                      onChange={(e) => setQuoteData({...quoteData, timing: e.target.value})}
+                      className={`w-full h-12 px-4 rounded-lg bg-white/5 border ${formErrors.includes("timing") ? "border-red-500" : "border-white/20"} text-white/60 focus:outline-none appearance-none`}
+                    >
+                      <option value="" disabled>When do you want the job done?</option>
+                      <option value="flexible">I'm flexible</option>
+                      <option value="4weeks">Within 4 weeks</option>
+                      <option value="asap">ASAP</option>
+                    </select>
+
+                    <textarea 
+                      name="details"
+                      required
+                      placeholder="Details of what you need done. Eg. Hi, Require quote for timber / colorbond / aluminium / glass pool fence for home / business" 
+                      value={quoteData.details}
+                      onChange={(e) => setQuoteData({...quoteData, details: e.target.value})}
+                      className={`w-full h-24 px-4 py-2 rounded-lg bg-white/5 border ${formErrors.includes("details") ? "border-red-500" : "border-white/20"} text-white placeholder:text-white/40 focus:outline-none resize-none`}
+                    />
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <input 
+                        type="text" 
+                        name="firstName"
+                        required
+                        placeholder="First Name" 
+                        value={quoteData.name} 
+                        onChange={(e) => setQuoteData({...quoteData, name: e.target.value})} 
+                        className={`w-full h-12 px-4 rounded-lg bg-white/5 border ${formErrors.includes("name") ? "border-red-500" : "border-white/20"} text-white placeholder:text-white/40 focus:outline-none`} 
+                      />
+                      <input 
+                        type="tel" 
+                        name="phone"
+                        required
+                        placeholder="Your Phone Number" 
+                        value={quoteData.phone}
+                        onChange={(e) => setQuoteData({...quoteData, phone: e.target.value})}
+                        className={`w-full h-12 px-4 rounded-lg bg-white/5 border ${formErrors.includes("phone") ? "border-red-500" : "border-white/20"} text-white placeholder:text-white/40 focus:outline-none`} 
+                      />
+                    </div>
+                    
+                    <input 
+                      type="email" 
+                      name="email"
+                      required
+                      placeholder="Email (name@gmail.com)" 
+                      value={quoteData.email}
+                      onChange={(e) => setQuoteData({...quoteData, email: e.target.value})}
+                      className={`w-full h-12 px-4 rounded-lg bg-white/5 border ${formErrors.includes("email") ? "border-red-500" : "border-white/20"} text-white placeholder:text-white/40 focus:outline-none`} 
+                    />
+                    
+                    <Button onClick={handleSmsQuote} className="w-full h-14 bg-primary hover:bg-primary/90 text-white font-bold uppercase tracking-widest text-lg">Get Quote</Button>
+                  </div>
+                </>
+              )}
             </div>
           </div>
         </section>
