@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Phone, Shield, Hammer, HardHat, CheckCircle2, ChevronDown, Star } from "lucide-react";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
+import emailjs from "@emailjs/browser";
 import logo from "@assets/WhatsApp_Image_2026-01-06_at_9.42.29_PM_1767696165394.jpeg";
 
 export default function ColorbondFencing() {
@@ -15,8 +16,14 @@ export default function ColorbondFencing() {
   });
   const [formErrors, setFormErrors] = useState<string[]>([]);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
 
-  const handleSmsQuote = () => {
+  useEffect(() => {
+    emailjs.init("Q85FtweagApcAOwt5");
+  }, []);
+
+  const handleSmsQuote = (e: React.FormEvent) => {
+    e.preventDefault();
     const errors = [];
     if (!quoteData.suburb) errors.push("suburb");
     if (!quoteData.timing) errors.push("timing");
@@ -37,16 +44,23 @@ export default function ColorbondFencing() {
     }
 
     setFormErrors([]);
-    const message = `Hello Vanguard Fencing, I need a quote for:
-Suburb: ${quoteData.suburb}
-Timing: ${quoteData.timing}
-Details: ${quoteData.details}
-Name: ${quoteData.name}
-Phone: ${quoteData.phone}
-Email: ${quoteData.email}`;
     
-    window.location.href = `sms:0477194480?body=${encodeURIComponent(message)}`;
-    setIsSubmitted(true);
+    if (formRef.current) {
+      emailjs.sendForm(
+        "service_kf7zabu",
+        "template_lb4nmli",
+        formRef.current,
+        "Q85FtweagApcAOwt5"
+      ).then(
+        () => {
+          setIsSubmitted(true);
+        },
+        (error) => {
+          console.error("EmailJS Error:", error);
+          alert("Failed to send the quote request. Please try calling us instead.");
+        }
+      );
+    }
   };
 
   return (
@@ -106,7 +120,7 @@ Email: ${quoteData.email}`;
                 <>
                   <h2 className="text-3xl font-heading font-bold mb-2 uppercase tracking-tighter text-white">Get An Instant Quote Today</h2>
                   <p className="text-slate-300 mb-6">Call us on 0477 194 480 or fill out the form.</p>
-                  <div className="space-y-4">
+                <form id="contact-form" ref={formRef} onSubmit={handleSmsQuote} className="space-y-4">
                     <input 
                       type="text" 
                       name="suburb"
@@ -146,7 +160,7 @@ Email: ${quoteData.email}`;
                       <div>
                         <input 
                           type="text" 
-                          name="firstName"
+                          name="name"
                           required
                           placeholder="First Name" 
                           value={quoteData.name} 
@@ -180,8 +194,8 @@ Email: ${quoteData.email}`;
                     />
                     {formErrors.includes("email") && <p className="text-red-500 text-xs mt-1">Please enter your email</p>}
                     
-                    <Button onClick={handleSmsQuote} className="w-full h-14 bg-primary hover:bg-primary/90 text-white font-bold uppercase tracking-widest text-lg">Get Quote</Button>
-                  </div>
+                    <Button type="submit" className="w-full h-14 bg-primary hover:bg-primary/90 text-white font-bold uppercase tracking-widest text-lg">Get Quote</Button>
+                  </form>
                 </>
               )}
             </div>

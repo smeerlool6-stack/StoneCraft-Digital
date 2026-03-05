@@ -1,6 +1,7 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
+import emailjs from "@emailjs/browser";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   Carousel,
@@ -57,13 +58,18 @@ export default function Home() {
     phone: "",
     suburb: "",
     details: "",
-    service: "Colorbond Fencing",
+    service: "General Fencing Inquiry",
     timing: "",
     length: "10-20m",
     gate: "No"
   });
   const [formErrors, setFormErrors] = useState<string[]>([]);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  useEffect(() => {
+    emailjs.init("Q85FtweagApcAOwt5");
+  }, []);
 
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
@@ -72,7 +78,8 @@ export default function Home() {
     }
   };
 
-  const handleSmsQuote = () => {
+  const handleSmsQuote = (e: React.FormEvent) => {
+    e.preventDefault();
     const errors = [];
     if (!quoteData.suburb) errors.push("suburb");
     if (!quoteData.timing) errors.push("timing");
@@ -104,16 +111,23 @@ export default function Home() {
     if (typeof (window as any).gtag_report_conversion === 'function') {
       (window as any).gtag_report_conversion();
     }
-    const message = `Hello Vanguard Fencing, I need a quote for:
-Suburb: ${quoteData.suburb}
-Timing: ${quoteData.timing}
-Details: ${quoteData.details}
-Name: ${quoteData.name}
-Phone: ${quoteData.phone}
-Email: ${quoteData.email}`;
-    
-    window.location.href = `sms:0477194480?body=${encodeURIComponent(message)}`;
-    setIsSubmitted(true);
+
+    if (formRef.current) {
+      emailjs.sendForm(
+        "service_kf7zabu",
+        "template_lb4nmli",
+        formRef.current,
+        "Q85FtweagApcAOwt5"
+      ).then(
+        () => {
+          setIsSubmitted(true);
+        },
+        (error) => {
+          console.error("EmailJS Error:", error);
+          alert("Failed to send the quote request. Please try calling us instead.");
+        }
+      );
+    }
   };
 
   const reviews = [
@@ -308,7 +322,7 @@ Email: ${quoteData.email}`;
                 <h2 className="text-3xl font-heading font-bold text-white mb-2 uppercase tracking-tighter">Get An Instant Quote Today</h2>
                 <p className="text-slate-300 mb-8">Call us on 0477 194 480 or fill out the form.</p>
                 
-                <div className="space-y-4">
+                <form id="contact-form" ref={formRef} onSubmit={handleSmsQuote} className="space-y-4">
                   <input
                     type="text"
                     name="suburb"
@@ -348,7 +362,7 @@ Email: ${quoteData.email}`;
                     <div>
                       <input
                         type="text"
-                        name="firstName"
+                        name="name"
                         required
                         placeholder="First Name"
                         value={quoteData.name}
@@ -383,12 +397,12 @@ Email: ${quoteData.email}`;
                   {formErrors.includes("email") && <p className="text-red-500 text-xs mt-1">Please enter your email</p>}
 
                   <Button 
-                    onClick={handleSmsQuote}
+                    type="submit"
                     className="w-full h-14 bg-primary hover:bg-primary/90 text-white font-bold uppercase tracking-widest text-lg"
                   >
                     Get Quote
                   </Button>
-                </div>
+                </form>
               </>
             )}
           </div>

@@ -1,0 +1,99 @@
+تمام 👍 سأكتب لك **النص كامل** بحيث تنسخه وترسله إلى **Replit AI / Ghostwriter** مباشرة، وهو يقوم بكل شيء.
+سأكتب الكلام كأنني **أخاطب Replit نفسه**.
+
+لكن أولاً يوجد **شيء واحد فقط يجب أن تتأكد منه أنت** قبل إرسال النص.
+
+---
+
+# أولاً (شيء واحد تأكد منه أنت)
+
+تأكد أن عندك هذه المعلومات من EmailJS:
+
+**Public Key**
+
+```
+Q85FtweagApcAOwt5
+```
+
+**Service ID**
+
+```
+service_kf7zabu
+```
+
+**Template ID**
+
+```
+template_lb4nmli
+```
+
+إذا كانت موجودة، **لا تحتاج أن تفعل أي شيء آخر**.
+
+---
+
+# الآن انسخ هذا النص وأرسله إلى Replit
+
+I want you to connect my website contact form to EmailJS so that when a visitor submits the form, the message is sent directly to my email.
+
+Here are my EmailJS details:
+
+Public Key: Q85FtweagApcAOwt5
+Service ID: service_kf7zabu
+Template ID: template_lb4nmli
+
+Please do the following:
+
+1. Install and load the EmailJS library in the website.
+2. Initialize EmailJS using my Public Key.
+3. Connect the contact form with the id "contact-form" to EmailJS.
+4. When the user clicks submit, the form should send the data using EmailJS sendForm.
+5. Prevent the page from refreshing when submitting.
+6. Show a success message if the email was sent successfully.
+7. Show an error message if sending fails.
+
+The form fields should match these template variables:
+
+name
+email
+phone
+suburb
+details
+timing
+
+Also ensure the form submission sends the message to my email configured in EmailJS.
+
+Do not open the user's email client. The message must be sent automatically in the background.
+
+Make sure everything works with the current HTML form already in the project.
+
+---
+
+# ماذا سيحدث بعد إرسال هذا لـ Replit
+
+سيقوم تلقائياً بـ:
+
+✅ ربط الفورم بالإيميل
+✅ إرسال الرسالة مباشرة عند الضغط على **Submit**
+✅ عدم فتح Gmail
+✅ إرسال نسخة **CC** كما وضعتها في EmailJS
+✅ إظهار رسالة نجاح
+
+---
+
+# نصيحة مهمة (ستجلب عملاء أكثر)
+
+بعد أن يعمل الفورم، اطلب من Replit أيضاً:
+
+> add Google SEO optimization and improve the contact form conversion
+
+هذا يساعد موقعك يظهر أكثر في **Google Melbourne** ويجلب عملاء أكثر 🚀.
+
+---
+
+إذا أردت، أستطيع أيضاً أن أعطيك:
+
+* **أفضل فورم لجلب العملاء لشركات fencing**
+* **طريقة تجعل الطلبات تصل WhatsApp فوراً**
+* **تحسين SEO لموقعك ليظهر أول Google**
+
+وهذا سيزيد العملاء بشكل واضح.
