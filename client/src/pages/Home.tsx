@@ -209,7 +209,14 @@ export default function Home() {
       >
         <div className="container mx-auto px-4 h-full flex items-center justify-between">
           <div className="flex items-center gap-2 cursor-pointer bg-white p-1 rounded shadow-sm" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
-            <img src={logo} alt="Vanguard Fencing" className="h-12 w-auto" />
+            <img 
+              src={logo} 
+              alt="Vanguard Fencing" 
+              className="h-12 w-auto" 
+              loading="lazy"
+              width="200"
+              height="48"
+            />
           </div>
 
           <div className="hidden md:flex items-center gap-8">
@@ -258,12 +265,15 @@ export default function Home() {
       {/* 1. HERO SECTION */}
       <section className="relative min-h-[90vh] w-full overflow-hidden flex items-center pt-20">
         {/* Background Image with Overlay */}
-        <div 
-          className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat transition-all duration-1000"
-          style={{ backgroundImage: `url(${heroV2})` }}
-        >
-          <div className="absolute inset-0 bg-slate-950/60" />
-        </div>
+            <img 
+              src={heroV2} 
+              alt="Professional Fencing Installation Melbourne" 
+              className="absolute inset-0 z-0 w-full h-full object-cover"
+              width="1200"
+              height="675"
+              fetchPriority="high"
+            />
+            <div className="absolute inset-0 z-10 bg-slate-950/60" />
 
         {/* Content Container */}
         <div className="relative z-10 container mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center py-12">
@@ -446,7 +456,14 @@ export default function Home() {
             ].map((service, index) => (
               <Link key={index} href={service.link}>
                 <div className="relative group overflow-hidden rounded-3xl h-[300px] md:h-[400px] cursor-pointer shadow-xl">
-                  <img src={service.img} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt={service.title} />
+                  <img 
+                    src={service.img} 
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
+                    alt={service.title} 
+                    loading="lazy"
+                    width="400"
+                    height="300"
+                  />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent flex flex-col justify-end p-8">
                     <div className="flex items-center gap-3 mb-2">
                       <Star className="w-6 h-6 text-primary fill-primary" />
@@ -488,7 +505,14 @@ export default function Home() {
               </div>
             </div>
             <div className="relative">
-              <img src={project2} className="rounded-3xl shadow-2xl border-8 border-white" alt="Project" />
+            <img 
+              src={project2} 
+              className="rounded-3xl shadow-2xl border-8 border-white" 
+              alt="Vanguard Fencing Project" 
+              loading="lazy"
+              width="600"
+              height="400"
+            />
               <div className="absolute -bottom-8 -left-8 bg-primary p-8 rounded-2xl shadow-xl text-white">
                 <p className="text-4xl font-black mb-1">100%</p>
                 <p className="uppercase tracking-widest font-bold text-xs opacity-80">Local Quality</p>

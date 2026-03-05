@@ -69,7 +69,14 @@ export default function ColorbondFencing() {
       <nav className="fixed top-0 left-0 right-0 z-50 h-20 bg-white border-b border-slate-200">
         <div className="container mx-auto px-4 h-full flex items-center justify-between">
           <a href="/" className="flex items-center gap-2">
-            <img src={logo} alt="Vanguard Fencing" className="h-12 w-auto" />
+            <img 
+              src={logo} 
+              alt="Vanguard Fencing" 
+              className="h-12 w-auto" 
+              loading="lazy"
+              width="200"
+              height="48"
+            />
           </a>
           <div className="hidden md:flex items-center gap-8">
             <a href="/" className="font-heading font-bold uppercase tracking-wider text-slate-600 hover:text-primary transition-colors">Home</a>

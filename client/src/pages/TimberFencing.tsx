@@ -68,7 +68,14 @@ export default function TimberFencing() {
       <nav className="fixed top-0 left-0 right-0 z-50 h-20 bg-white border-b border-slate-200">
         <div className="container mx-auto px-4 h-full flex items-center justify-between">
           <a href="/" className="flex items-center gap-2">
-            <img src={logo} alt="Vanguard Fencing" className="h-12 w-auto" />
+            <img 
+              src={logo} 
+              alt="Vanguard Fencing" 
+              className="h-12 w-auto" 
+              loading="lazy"
+              width="200"
+              height="48"
+            />
           </a>
           <a href="tel:0477194480">
             <Button size="sm" className="bg-primary text-white font-bold rounded-full px-6 shadow-lg">
