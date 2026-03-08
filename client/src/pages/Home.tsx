@@ -588,6 +588,40 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 3.5. AREAS WE SERVICE */}
+      <section className="py-24 bg-slate-50 border-y border-slate-200">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16 space-y-4">
+            <h2 className="text-4xl md:text-5xl font-heading font-bold text-slate-900 uppercase tracking-tighter">Areas We Service</h2>
+            <p className="text-muted-foreground text-xl max-w-3xl mx-auto">Vanguard Fencing provides professional fence installation services across Melbourne's Western suburbs.</p>
+          </div>
+
+          <div className="max-w-4xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+              {[
+                { location: "Werribee", description: "Our home base serving Werribee and surrounding suburbs with expert fencing solutions." },
+                { location: "Tarneit", description: "Professional fence installation for residential and commercial properties in Tarneit." },
+                { location: "Point Cook", description: "Quality fencing services including Colorbond, timber, and pool fencing in Point Cook." },
+                { location: "Hoppers Crossing", description: "Fast and reliable fence installation and repairs for Hoppers Crossing properties." },
+                { location: "Truganina", description: "Expert fencing contractors serving Truganina with premium materials and workmanship." },
+                { location: "Melbourne", description: "Comprehensive fencing services across Melbourne's western region with 7+ years experience." }
+              ].map((area, index) => (
+                <div key={index} className="p-6 bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+                  <h3 className="text-xl font-heading font-bold text-slate-900 uppercase tracking-tight mb-2">{area.location}</h3>
+                  <p className="text-slate-600 leading-relaxed text-sm">{area.description}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm">
+              <p className="text-slate-700 leading-relaxed text-center">
+                No matter where you are in Melbourne's western suburbs, <span className="font-bold">Vanguard Fencing</span> is ready to deliver exceptional fencing services. Whether you need <span className="font-semibold">Colorbond fencing, timber fencing, glass pool fencing,</span> or <span className="font-semibold">aluminium slat fencing</span>, our experienced team has the expertise to complete your project on time and within budget. <span className="font-bold">Contact us today for a free on-site quote!</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 4. FAQ SECTION (Content from link) */}
       <section className="py-24 bg-white">
         <div className="container mx-auto px-4 max-w-4xl">
