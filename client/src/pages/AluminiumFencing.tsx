@@ -19,7 +19,15 @@ export default function AluminiumFencing() {
   const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
-    emailjs.init("Q85FtweagApcAOwt5");
+    // Defer EmailJS initialization until user interaction
+    const initEmailJS = () => {
+      emailjs.init("Q85FtweagApcAOwt5");
+    };
+    
+    // Initialize on first interaction
+    document.addEventListener('focusin', initEmailJS, { once: true });
+    
+    return () => document.removeEventListener('focusin', initEmailJS);
   }, []);
 
   const handleSmsQuote = (e: React.FormEvent) => {

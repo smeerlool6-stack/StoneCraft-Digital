@@ -10,13 +10,11 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { Phone, Star, Quote, Shield, Hammer, HardHat, Fence, CheckCircle2, ChevronDown, ArrowRight } from "lucide-react";
+import { Phone, Star, Quote, Shield, Hammer, HardHat, CheckCircle2, ChevronDown, ArrowRight } from "lucide-react";
 
 // Asset Imports
 import logo from "@assets/WhatsApp_Image_2026-01-06_at_9.42.29_PM_1767696165394.jpeg";
-import project1 from "@assets/project_before.png";
 import project2 from "@assets/project_after.png";
-import heroNew from "@assets/Gemini_Generated_Image_hnqhgohnqhgohnqh_1767695998124.png";
 import heroV2 from "@assets/Gemini_Generated_Image_87teez87teez87te_1770288051014.png";
 
 export default function Home() {
@@ -68,7 +66,15 @@ export default function Home() {
   const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
-    emailjs.init("Q85FtweagApcAOwt5");
+    // Defer EmailJS initialization until user interaction
+    const initEmailJS = () => {
+      emailjs.init("Q85FtweagApcAOwt5");
+    };
+    
+    // Initialize on first interaction
+    document.addEventListener('focusin', initEmailJS, { once: true });
+    
+    return () => document.removeEventListener('focusin', initEmailJS);
   }, []);
 
   const scrollToSection = (id: string) => {
