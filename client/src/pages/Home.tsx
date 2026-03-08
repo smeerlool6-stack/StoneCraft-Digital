@@ -14,6 +14,7 @@ import { Phone, Star, Quote, Shield, Hammer, HardHat, CheckCircle2, ChevronDown,
 
 // Asset Imports
 import logo from "@assets/WhatsApp_Image_2026-01-06_at_9.42.29_PM_1767696165394.jpeg";
+import heroProject from "@assets/Gemini_Generated_Image_87teez87teez87te[1]_1772994426836.png";
 
 export default function Home() {
   const [showAllReviews, setShowAllReviews] = useState(false);
@@ -565,12 +566,14 @@ export default function Home() {
               </div>
             </div>
             <div className="relative">
-              <div className="rounded-3xl shadow-2xl border-8 border-white bg-gradient-to-br from-primary/20 to-primary/5 aspect-video flex items-center justify-center">
-                <div className="text-center">
-                  <Shield className="w-24 h-24 text-primary/40 mx-auto mb-4" />
-                  <p className="text-white/60 font-bold uppercase tracking-wider">Quality Fencing</p>
-                </div>
-              </div>
+              <img 
+                src={heroProject} 
+                className="rounded-3xl shadow-2xl border-8 border-white object-cover w-full h-auto" 
+                alt="Vanguard Fencing Before and After Installation" 
+                loading="lazy"
+                width="600"
+                height="400"
+              />
               <div className="absolute -bottom-8 -left-8 bg-primary p-8 rounded-2xl shadow-xl text-white">
                 <p className="text-4xl font-black mb-1">100%</p>
                 <p className="uppercase tracking-widest font-bold text-xs opacity-80">Local Quality</p>
