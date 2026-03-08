@@ -3,14 +3,8 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import emailjs from "@emailjs/browser";
 import { Card, CardContent } from "@/components/ui/card";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
-import { Phone, Star, Quote, Shield, Hammer, HardHat, CheckCircle2, ChevronDown, ArrowRight } from "lucide-react";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import { Phone, Star, Shield, CheckCircle2, ChevronDown, ArrowRight } from "lucide-react";
 
 // Asset Imports
 import logo from "@assets/WhatsApp_Image_2026-01-06_at_9.42.29_PM_1767696165394.jpeg";
@@ -573,6 +567,7 @@ export default function Home() {
                 loading="lazy"
                 width="600"
                 height="400"
+                decoding="async"
               />
               <div className="absolute -bottom-8 -left-8 bg-primary p-8 rounded-2xl shadow-xl text-white">
                 <p className="text-4xl font-black mb-1">100%</p>
