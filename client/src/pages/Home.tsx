@@ -345,7 +345,7 @@ export default function Home() {
                   <Shield className="w-6 h-6 text-primary" />
                 </div>
                 <div>
-                  <p className="text-white font-bold text-xl leading-none">4+ Years</p>
+                  <p className="text-white font-bold text-xl leading-none">7+ Years</p>
                   <p className="text-slate-400 text-sm uppercase tracking-wider">Experience</p>
                 </div>
               </div>
@@ -548,11 +548,11 @@ export default function Home() {
                 <span className="text-primary">Contractors in Werribee</span>
               </h2>
               <p className="text-lg text-slate-600 leading-relaxed">
-                At Vanguard Fencing, we deliver custom fencing solutions built to withstand time, weather, and everyday life. With over 4 years of expertise, we've mastered the art of blending security, privacy, and contemporary design.
+                At Vanguard Fencing, we deliver custom fencing solutions built to withstand time, weather, and everyday life. With over 7 years of expertise, we've mastered the art of blending security, privacy, and contemporary design.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {[
-                  { title: "4+ Years Experience", icon: <HardHat className="w-6 h-6" /> },
+                  { title: "7+ Years Experience", icon: <HardHat className="w-6 h-6" /> },
                   { title: "Fast Installation", icon: <Hammer className="w-6 h-6" /> },
                   { title: "Affordable Pricing", icon: <CheckCircle2 className="w-6 h-6" /> },
                   { title: "Locally Owned", icon: <Shield className="w-6 h-6" /> }
