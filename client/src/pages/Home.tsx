@@ -14,8 +14,6 @@ import { Phone, Star, Quote, Shield, Hammer, HardHat, CheckCircle2, ChevronDown,
 
 // Asset Imports
 import logo from "@assets/WhatsApp_Image_2026-01-06_at_9.42.29_PM_1767696165394.jpeg";
-import project2 from "@assets/project_after.png";
-import heroV2 from "@assets/Gemini_Generated_Image_87teez87teez87te_1770288051014.png";
 
 export default function Home() {
   const [showAllReviews, setShowAllReviews] = useState(false);
@@ -300,15 +298,11 @@ export default function Home() {
       {/* 1. HERO SECTION */}
       <section className="relative min-h-[90vh] w-full overflow-hidden flex items-center pt-20">
         {/* Background Image with Overlay */}
-            <img 
-              src={heroV2} 
-              alt="Professional Fencing Installation Melbourne" 
-              className="absolute inset-0 z-0 w-full h-full object-cover"
-              width="1200"
-              height="675"
-              fetchPriority="high"
-            />
-            <div className="absolute inset-0 z-10 bg-slate-950/60" />
+            <div className="absolute inset-0 z-0 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800" />
+            <div className="absolute inset-0 z-0 opacity-20">
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(120,119,198,0.3)_0%,_rgba(255,119,182,0)_50%)]" />
+            </div>
+            <div className="absolute inset-0 z-10 bg-slate-950/40" />
 
         {/* Content Container */}
         <div className="relative z-10 container mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center py-12">
@@ -571,14 +565,12 @@ export default function Home() {
               </div>
             </div>
             <div className="relative">
-            <img 
-              src={project2} 
-              className="rounded-3xl shadow-2xl border-8 border-white" 
-              alt="Vanguard Fencing Project" 
-              loading="lazy"
-              width="600"
-              height="400"
-            />
+              <div className="rounded-3xl shadow-2xl border-8 border-white bg-gradient-to-br from-primary/20 to-primary/5 aspect-video flex items-center justify-center">
+                <div className="text-center">
+                  <Shield className="w-24 h-24 text-primary/40 mx-auto mb-4" />
+                  <p className="text-white/60 font-bold uppercase tracking-wider">Quality Fencing</p>
+                </div>
+              </div>
               <div className="absolute -bottom-8 -left-8 bg-primary p-8 rounded-2xl shadow-xl text-white">
                 <p className="text-4xl font-black mb-1">100%</p>
                 <p className="uppercase tracking-widest font-bold text-xs opacity-80">Local Quality</p>

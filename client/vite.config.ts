@@ -16,7 +16,9 @@ export default defineConfig({
       compress: {
         drop_console: true,
         drop_debugger: true,
+        passes: 3,
       },
+      mangle: true,
     },
     rollupOptions: {
       output: {
@@ -24,11 +26,14 @@ export default defineConfig({
           'vendor': ['react', 'react-dom', 'wouter'],
           'emailjs': ['@emailjs/browser'],
           'lucide': ['lucide-react'],
+          'carousel': ['@/components/ui/carousel'],
         },
       },
     },
     cssMinify: 'lightningcss',
     reportCompressedSize: false,
+    chunkSizeWarningLimit: 500,
+    target: 'esnext',
   },
   server: {
     headers: {
