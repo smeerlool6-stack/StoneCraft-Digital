@@ -3,7 +3,7 @@ import { Phone, Shield, Hammer, HardHat, CheckCircle2, ChevronDown, Star } from 
 import { useState, useRef, useEffect } from "react";
 import emailjs from "@emailjs/browser";
 import logo from "@assets/WhatsApp_Image_2026-01-06_at_9.42.29_PM_1767696165394.jpeg";
-import colorbondImage from "@assets/Gemini_Generated_Image_hnqhgohnqhgohnqh_1767695998124_optimiz_1773032671353.webp";
+import colorbondImage from "@assets/colorbond-fence-12-300x200-1_(1)_1773033001715.jpg";
 
 export default function ColorbondFencing() {
   const [quoteData, setQuoteData] = useState({

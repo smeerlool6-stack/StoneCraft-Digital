@@ -10,7 +10,10 @@ import { Phone, Star, Shield, Hammer, HardHat, CheckCircle2, ChevronDown, ArrowR
 import logo from "@assets/WhatsApp_Image_2026-01-06_at_9.42.29_PM_1767696165394.jpeg";
 import heroProject from "@assets/fence_before_after_optimized_1773032804136.webp";
 import heroBackground from "@assets/Gemini_Generated_Image_hnqhgohnqhgohnqh_1767695998124_1773031862580.png";
-import serviceImg from "@assets/Gemini_Generated_Image_hnqhgohnqhgohnqh_1767695998124_optimiz_1773032671353.webp";
+import colorbondImg from "@assets/colorbond-fence-12-300x200-1_(1)_1773033001715.jpg";
+import timberImg from "@assets/timber-fence-9-1024x682-1_(1)_1773033001716.jpg";
+import aluminiumImg from "@assets/aluminium-fencing-9-300x200-1_(1)_1773033001716.jpg";
+import glassImg from "@assets/semi-frameless-glass-1024x682-1_(1)_1773033006997.jpg";
 
 export default function Home() {
   const [showAllReviews, setShowAllReviews] = useState(false);
@@ -492,25 +495,25 @@ export default function Home() {
             {[
               { 
                 title: "Colorbond Fencing", 
-                img: serviceImg,
+                img: colorbondImg,
                 desc: "One of the most trusted options for Australian homes. Strong, stylish, and fire-resistant.",
                 link: "/colorbond-fencing"
               },
               { 
                 title: "Pool Fencing", 
-                img: serviceImg,
+                img: glassImg,
                 desc: "Standard and frameless glass pool fencing meeting strict Victorian safety regulations.",
                 link: "/glass-pool-fencing"
               },
               { 
                 title: "Aluminium Slat Fencing", 
-                img: serviceImg,
+                img: aluminiumImg,
                 desc: "Modern look with minimal maintenance. Resistant to rust and corrosion.",
                 link: "/aluminium-fencing"
               },
               { 
                 title: "Timber Fencing", 
-                img: serviceImg,
+                img: timberImg,
                 desc: "Classic charm and privacy using premium hardwood materials built to last.",
                 link: "/timber-fencing"
               }
