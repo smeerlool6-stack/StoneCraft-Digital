@@ -20,36 +20,37 @@ export default defineConfig({
         toplevel: true,
         unused: true,
         dead_code: true,
+        pure_funcs: ['console.log', 'console.info', 'console.warn'],
+        global_defs: {
+          __DEV__: false,
+        },
       },
-      mangle: true,
+      mangle: {
+        toplevel: true,
+        reserved: [],
+      },
     },
     rollupOptions: {
       output: {
-        manualChunks: (id) => {
-          if (id.includes('node_modules/react') || id.includes('node_modules/react-dom')) {
-            return 'vendor-react';
-          }
-          if (id.includes('node_modules/wouter')) {
-            return 'vendor-router';
-          }
-          if (id.includes('node_modules/@emailjs')) {
-            return 'emailjs';
-          }
-          if (id.includes('node_modules/lucide-react')) {
-            return 'icons';
-          }
-          if (id.includes('pages/Colorbond') || id.includes('pages/GlassPool') || 
-              id.includes('pages/Aluminium') || id.includes('pages/Timber')) {
-            return 'service-pages';
-          }
+        manualChunks: {
+          'vendor-react': ['react', 'react-dom'],
+          'vendor-router': ['wouter'],
+          'vendor-ui': ['@radix-ui/react-alert-dialog', '@radix-ui/react-label', '@radix-ui/react-toast', 'class-variance-authority', 'clsx', 'tailwind-merge'],
+          'emailjs-chunk': ['@emailjs/browser'],
+          'service-colorbond': ['./src/pages/ColorbondFencing.tsx'],
+          'service-glass': ['./src/pages/GlassPoolFencing.tsx'],
+          'service-aluminium': ['./src/pages/AluminiumFencing.tsx'],
+          'service-timber': ['./src/pages/TimberFencing.tsx'],
         },
       },
+      external: [],
     },
     cssMinify: 'lightningcss',
     reportCompressedSize: false,
-    chunkSizeWarningLimit: 600,
+    chunkSizeWarningLimit: 1000,
     target: 'esnext',
     sourcemap: false,
+    assetsInlineLimit: 8192,
   },
   server: {
     headers: {
