@@ -9,7 +9,6 @@ import { Phone, Star, Shield, Hammer, HardHat, CheckCircle2, ChevronDown, ArrowR
 // Asset Imports
 import logo from "@assets/WhatsApp_Image_2026-01-06_at_9.42.29_PM_1767696165394.jpeg";
 import heroProject from "@assets/fence_before_after_optimized_1773032804136.webp";
-import heroBackground from "@assets/Gemini_Generated_Image_hnqhgohnqhgohnqh_1767695998124_1773031862580.png";
 import colorbondImg from "@assets/colorbond-fence-12-300x200-1_(1)_1773033001715.jpg";
 import timberImg from "@assets/timber-fence-9-1024x682-1_(1)_1773033001716.jpg";
 import aluminiumImg from "@assets/aluminium-fencing-9-300x200-1_(1)_1773033001716.jpg";
@@ -297,16 +296,12 @@ export default function Home() {
       
       {/* 1. HERO SECTION */}
       <section className="relative min-h-[90vh] w-full overflow-hidden flex items-center pt-20">
-        {/* Background Image with Overlay */}
-            <img 
-              src={heroBackground} 
-              alt="Vanguard Fencing Hero Background" 
-              className="absolute inset-0 z-0 w-full h-full object-cover"
-              loading="eager"
-              fetchPriority="high"
-              decoding="sync"
-            />
-            <div className="absolute inset-0 z-10 bg-gradient-to-r from-slate-950/70 via-slate-950/50 to-slate-950/40" />
+        {/* Background Gradient */}
+            <div className="absolute inset-0 z-0 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800" />
+            <div className="absolute inset-0 z-0 opacity-20">
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(120,119,198,0.3)_0%,_rgba(255,119,182,0)_50%)]" />
+            </div>
+            <div className="absolute inset-0 z-10 bg-slate-950/40" />
 
         {/* Content Container */}
         <div className="relative z-10 container mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center py-12">
