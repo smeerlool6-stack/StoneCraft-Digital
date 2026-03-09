@@ -3,7 +3,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import emailjs from "@emailjs/browser";
 import { Card, CardContent } from "@/components/ui/card";
-import { Phone, Star, Shield, Hammer, HardHat, CheckCircle2, ChevronDown } from "lucide-react";
+import { Phone, Star, Shield, Hammer, HardHat, CheckCircle2, ChevronDown, ArrowRight } from "lucide-react";
 
 // Asset Imports
 import logo from "@assets/WhatsApp_Image_2026-01-06_at_9.42.29_PM_1767696165394.jpeg";
