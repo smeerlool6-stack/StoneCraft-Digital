@@ -10,6 +10,10 @@ import { Phone, Star, Shield, Hammer, HardHat, CheckCircle2, ChevronDown, ArrowR
 import logo from "@assets/WhatsApp_Image_2026-01-06_at_9.42.29_PM_1767696165394.jpeg";
 import heroProject from "@assets/Gemini_Generated_Image_87teez87teez87te[1]_1772994426836.png";
 import heroBackground from "@assets/Gemini_Generated_Image_hnqhgohnqhgohnqh_1767695998124_1773031862580.png";
+import colorbondImg from "@assets/colorbond-fence-12-300x200-1_(1)_1773032233207.jpg";
+import timberImg from "@assets/timber-fence-9-1024x682-1_(1)_1773032233207.jpg";
+import aluminiumImg from "@assets/aluminium-fencing-9-300x200-1_(1)_1773032233208.jpg";
+import glassImg from "@assets/semi-frameless-glass-1024x682-1_(1)_1773032239234.jpg";
 
 export default function Home() {
   const [showAllReviews, setShowAllReviews] = useState(false);
@@ -491,25 +495,25 @@ export default function Home() {
             {[
               { 
                 title: "Colorbond Fencing", 
-                img: "https://profencingwerribee.com.au/wp-content/uploads/2025/11/werribee-colorbond-fence-1a.jpg",
+                img: colorbondImg,
                 desc: "One of the most trusted options for Australian homes. Strong, stylish, and fire-resistant.",
                 link: "/colorbond-fencing"
               },
               { 
                 title: "Pool Fencing", 
-                img: "https://profencingwerribee.com.au/wp-content/uploads/2025/11/werribee-Glass-frameless-Pool-Fence-1a.jpg",
+                img: glassImg,
                 desc: "Standard and frameless glass pool fencing meeting strict Victorian safety regulations.",
                 link: "/glass-pool-fencing"
               },
               { 
                 title: "Aluminium Slat Fencing", 
-                img: "https://profencingwerribee.com.au/wp-content/uploads/2025/11/werribee-aluminium-pool-fencing-1a.jpg",
+                img: aluminiumImg,
                 desc: "Modern look with minimal maintenance. Resistant to rust and corrosion.",
                 link: "/aluminium-fencing"
               },
               { 
                 title: "Timber Fencing", 
-                img: "https://profencingwerribee.com.au/wp-content/uploads/2025/11/werribee-timber-fencing-1b.jpg",
+                img: timberImg,
                 desc: "Classic charm and privacy using premium hardwood materials built to last.",
                 link: "/timber-fencing"
               }

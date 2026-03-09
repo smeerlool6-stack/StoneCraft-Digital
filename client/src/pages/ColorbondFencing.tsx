@@ -3,6 +3,7 @@ import { Phone, Shield, Hammer, HardHat, CheckCircle2, ChevronDown, Star } from 
 import { useState, useRef, useEffect } from "react";
 import emailjs from "@emailjs/browser";
 import logo from "@assets/WhatsApp_Image_2026-01-06_at_9.42.29_PM_1767696165394.jpeg";
+import colorbondImage from "@assets/colorbond-fence-12-300x200-1_(1)_1773032233207.jpg";
 
 export default function ColorbondFencing() {
   const [quoteData, setQuoteData] = useState({
@@ -103,7 +104,7 @@ export default function ColorbondFencing() {
         {/* Hero Section */}
         <section className="relative py-24 bg-slate-900 text-white overflow-hidden">
           <div className="absolute inset-0 z-0 opacity-40">
-            <img src="https://profencingwerribee.com.au/wp-content/uploads/2025/11/werribee-colorbond-fence-1d.jpg" className="w-full h-full object-cover" alt="Colorbond Background" />
+            <img src={colorbondImage} className="w-full h-full object-cover" alt="Colorbond Background" loading="lazy" width="800" height="400" decoding="async" />
             <div className="absolute inset-0 bg-slate-950/60" />
           </div>
           <div className="container mx-auto px-4 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -243,7 +244,7 @@ export default function ColorbondFencing() {
                   </div>
                 </div>
           <img 
-            src="https://profencingwerribee.com.au/wp-content/uploads/2023/12/fencing-werribee-colorbond.jpg" 
+            src={colorbondImage} 
             alt="Colorbond fence installation Melbourne"
             className="rounded-2xl shadow-2xl w-full h-[500px] object-cover"
           />
@@ -279,18 +280,18 @@ export default function ColorbondFencing() {
             <h2 className="text-4xl font-heading font-bold text-center mb-16 uppercase tracking-tighter">Choose Your Colorbond Fencing Colours</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-6xl mx-auto">
               {[
-                { name: "Manor Red", hex: "#7b2c2b", img: "https://profencingwerribee.com.au/wp-content/uploads/2025/10/manor-red.jpg" },
-                { name: "Woodland Grey", hex: "#4b4d4a", img: "https://profencingwerribee.com.au/wp-content/uploads/2025/10/woodland-grey.jpg" },
-                { name: "Monument", hex: "#2d3436", img: "https://profencingwerribee.com.au/wp-content/uploads/2025/10/monument.jpg" },
-                { name: "Paperbark", hex: "#c9b496", img: "https://profencingwerribee.com.au/wp-content/uploads/2025/10/paperbark.jpg" },
-                { name: "Surfmist", hex: "#dcdde1", img: "https://profencingwerribee.com.au/wp-content/uploads/2025/10/surfmist.jpg" },
-                { name: "Domain", hex: "#e5dcc5", img: "https://profencingwerribee.com.au/wp-content/uploads/2025/10/domain.jpg" },
-                { name: "Ironstone", hex: "#454d59", img: "https://profencingwerribee.com.au/wp-content/uploads/2025/10/ironstone.jpg" },
-                { name: "Basalt", hex: "#717477", img: "https://profencingwerribee.com.au/wp-content/uploads/2025/10/basalt.jpg" }
+                { name: "Manor Red", hex: "#7b2c2b", img: colorbondImage },
+                { name: "Woodland Grey", hex: "#4b4d4a", img: colorbondImage },
+                { name: "Monument", hex: "#2d3436", img: colorbondImage },
+                { name: "Paperbark", hex: "#c9b496", img: colorbondImage },
+                { name: "Surfmist", hex: "#dcdde1", img: colorbondImage },
+                { name: "Domain", hex: "#e5dcc5", img: colorbondImage },
+                { name: "Ironstone", hex: "#454d59", img: colorbondImage },
+                { name: "Basalt", hex: "#717477", img: colorbondImage }
               ].map((color, i) => (
                 <div key={i} className="bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100 hover:shadow-xl transition-all group">
                   <div className="w-full aspect-video relative overflow-hidden">
-                    <img src={color.img} className="w-full h-full object-cover transition-transform group-hover:scale-110" alt={color.name} />
+                    <img src={color.img} className="w-full h-full object-cover transition-transform group-hover:scale-110" alt={color.name} loading="lazy" width="400" height="300" decoding="async" />
                   </div>
                   <div className="p-6 text-center">
                     <div className="w-12 h-12 rounded-full mx-auto mb-3 shadow-inner border border-slate-200" style={{ backgroundColor: color.hex }} />
@@ -311,18 +312,9 @@ export default function ColorbondFencing() {
 
             {/* Visual Grid of Colorbond Projects */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16 max-w-6xl mx-auto">
-              {[
-                "https://profencingwerribee.com.au/wp-content/uploads/2025/10/colorbond-fence-7-1024x682-1.jpg",
-                "https://profencingwerribee.com.au/wp-content/uploads/2025/10/woodland-grey-1-1024x682-1.jpg",
-                "https://profencingwerribee.com.au/wp-content/uploads/2025/10/monument-grey-1024x682-1.jpg",
-                "https://profencingwerribee.com.au/wp-content/uploads/2025/10/paperbark-1024x682-1.jpg",
-                "https://profencingwerribee.com.au/wp-content/uploads/2025/10/surfmist-1024x682-1.jpg",
-                "https://profencingwerribee.com.au/wp-content/uploads/2025/10/domain-1024x682-1.jpg",
-                "https://profencingwerribee.com.au/wp-content/uploads/2025/10/ironstone-blue-1024x682-1.jpg",
-                "https://profencingwerribee.com.au/wp-content/uploads/2025/10/colorbond-fence-4-1024x682-1.jpg"
-              ].map((img, i) => (
+              {Array(8).fill(colorbondImage).map((img, i) => (
                 <div key={i} className="aspect-video rounded-2xl overflow-hidden shadow-md">
-                  <img src={img} className="w-full h-full object-cover hover:scale-105 transition-transform" alt={`Colorbond Style ${i}`} />
+                  <img src={img} className="w-full h-full object-cover hover:scale-105 transition-transform" alt={`Colorbond Style ${i}`} loading="lazy" width="400" height="300" decoding="async" />
                 </div>
               ))}
             </div>

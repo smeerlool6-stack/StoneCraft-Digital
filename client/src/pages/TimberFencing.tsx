@@ -3,6 +3,7 @@ import { Phone, Shield, Trees, Heart, Ruler, Hammer, CheckCircle2 } from "lucide
 import { useState, useRef, useEffect } from "react";
 import emailjs from "@emailjs/browser";
 import logo from "@assets/WhatsApp_Image_2026-01-06_at_9.42.29_PM_1767696165394.jpeg";
+import timberImage from "@assets/timber-fence-9-1024x682-1_(1)_1773032233207.jpg";
 
 export default function TimberFencing() {
   const [quoteData, setQuoteData] = useState({
@@ -96,7 +97,7 @@ export default function TimberFencing() {
       <div className="pt-20">
         <section className="relative py-24 bg-slate-900 text-white overflow-hidden">
           <div className="absolute inset-0 z-0 opacity-40">
-            <img src="https://profencingwerribee.com.au/wp-content/uploads/2025/10/timber-fence-9-1024x682-1.jpg" className="w-full h-full object-cover" alt="Timber Background" />
+            <img src={timberImage} className="w-full h-full object-cover" alt="Timber Background" loading="lazy" width="800" height="400" decoding="async" />
             <div className="absolute inset-0 bg-slate-950/60" />
           </div>
           <div className="container mx-auto px-4 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -210,7 +211,7 @@ export default function TimberFencing() {
         <section className="py-24 bg-white">
           <div className="container mx-auto px-4">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center max-w-6xl mx-auto">
-              <img src="https://profencingwerribee.com.au/wp-content/uploads/2025/10/timber-fence-9-1024x682-1.jpg" className="rounded-3xl shadow-2xl" alt="Timber fencing installation Melbourne" />
+              <img src={timberImage} className="rounded-3xl shadow-2xl max-w-full h-auto" alt="Timber fencing installation Melbourne" loading="lazy" width="600" height="400" decoding="async" />
               <div className="space-y-8">
                 <h2 className="text-4xl font-heading font-bold text-slate-900 uppercase">Local Timber Fencing Experts</h2>
                 <p className="text-lg text-slate-600 leading-relaxed">

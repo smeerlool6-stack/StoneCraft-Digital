@@ -3,6 +3,7 @@ import { Phone, Shield, Settings, Zap, Trash2, Hammer } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import emailjs from "@emailjs/browser";
 import logo from "@assets/WhatsApp_Image_2026-01-06_at_9.42.29_PM_1767696165394.jpeg";
+import aluminiumImage from "@assets/aluminium-fencing-9-300x200-1_(1)_1773032233208.jpg";
 
 export default function AluminiumFencing() {
   const [quoteData, setQuoteData] = useState({
@@ -96,7 +97,7 @@ export default function AluminiumFencing() {
       <div className="pt-20">
         <section className="relative py-24 bg-slate-900 text-white overflow-hidden">
           <div className="absolute inset-0 z-0 opacity-40">
-            <img src="https://profencingwerribee.com.au/wp-content/uploads/2025/10/aluminium-fencing-6.jpg" className="w-full h-full object-cover" alt="Aluminium slat fencing Melbourne" />
+            <img src={aluminiumImage} className="w-full h-full object-cover" alt="Aluminium slat fencing Melbourne" loading="lazy" width="800" height="400" decoding="async" />
             <div className="absolute inset-0 bg-slate-950/60" />
           </div>
           <div className="container mx-auto px-4 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">

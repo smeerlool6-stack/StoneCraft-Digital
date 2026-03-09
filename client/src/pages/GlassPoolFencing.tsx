@@ -3,6 +3,7 @@ import { Phone, Shield, Eye, Star, CheckCircle2 } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import emailjs from "@emailjs/browser";
 import logo from "@assets/WhatsApp_Image_2026-01-06_at_9.42.29_PM_1767696165394.jpeg";
+import glassImage from "@assets/semi-frameless-glass-1024x682-1_(1)_1773032239234.jpg";
 
 export default function GlassPoolFencing() {
   const [quoteData, setQuoteData] = useState({
@@ -96,7 +97,7 @@ export default function GlassPoolFencing() {
       <div className="pt-20">
         <section className="relative py-24 bg-slate-900 text-white overflow-hidden">
           <div className="absolute inset-0 z-0 opacity-40">
-            <img src="https://profencingwerribee.com.au/wp-content/uploads/2025/10/glass-pool-fencing-4-1024x682-1.jpg" className="w-full h-full object-cover" alt="Glass Pool Background" />
+            <img src={glassImage} className="w-full h-full object-cover" alt="Glass Pool Background" loading="lazy" width="800" height="400" decoding="async" />
             <div className="absolute inset-0 bg-slate-950/60" />
           </div>
           <div className="container mx-auto px-4 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -229,7 +230,7 @@ export default function GlassPoolFencing() {
                 </div>
               </div>
               <div className="relative">
-                <img src="https://profencingwerribee.com.au/wp-content/uploads/2025/10/glass-pool-fencing-4-1024x682-1.jpg" className="rounded-3xl shadow-2xl" alt="Glass pool fencing installation Melbourne" />
+                <img src={glassImage} className="rounded-3xl shadow-2xl max-w-full h-auto" alt="Glass pool fencing installation Melbourne" loading="lazy" width="600" height="400" decoding="async" />
                 <div className="absolute -bottom-6 -right-6 bg-white p-6 rounded-2xl shadow-xl border border-slate-100 flex items-center gap-4">
                   <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-600">
                     <CheckCircle2 />
