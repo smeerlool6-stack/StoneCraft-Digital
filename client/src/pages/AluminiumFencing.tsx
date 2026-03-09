@@ -3,7 +3,7 @@ import { Phone, Shield, Settings, Zap, Trash2, Hammer } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import emailjs from "@emailjs/browser";
 import logo from "@assets/WhatsApp_Image_2026-01-06_at_9.42.29_PM_1767696165394.jpeg";
-import aluminiumImage from "@assets/aluminium-fencing-9-300x200-1_(1)_1773032233208.jpg";
+import aluminiumImage from "@assets/Gemini_Generated_Image_hnqhgohnqhgohnqh_1767695998124_optimiz_1773032671353.webp";
 
 export default function AluminiumFencing() {
   const [quoteData, setQuoteData] = useState({

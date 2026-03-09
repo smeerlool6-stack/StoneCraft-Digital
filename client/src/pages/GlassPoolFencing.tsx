@@ -3,7 +3,7 @@ import { Phone, Shield, Eye, Star, CheckCircle2 } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import emailjs from "@emailjs/browser";
 import logo from "@assets/WhatsApp_Image_2026-01-06_at_9.42.29_PM_1767696165394.jpeg";
-import glassImage from "@assets/semi-frameless-glass-1024x682-1_(1)_1773032239234.jpg";
+import glassImage from "@assets/Gemini_Generated_Image_hnqhgohnqhgohnqh_1767695998124_optimiz_1773032671353.webp";
 
 export default function GlassPoolFencing() {
   const [quoteData, setQuoteData] = useState({
