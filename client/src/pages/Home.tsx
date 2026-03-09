@@ -8,7 +8,7 @@ import { Phone, Star, Shield, Hammer, HardHat, CheckCircle2, ChevronDown, ArrowR
 
 // Asset Imports
 import logo from "@assets/WhatsApp_Image_2026-01-06_at_9.42.29_PM_1767696165394.jpeg";
-import heroProject from "@assets/Gemini_Generated_Image_87teez87teez87te[1]_1772994426836.png";
+import heroProject from "@assets/fence_before_after_optimized_1773032804136.webp";
 import heroBackground from "@assets/Gemini_Generated_Image_hnqhgohnqhgohnqh_1767695998124_1773031862580.png";
 import serviceImg from "@assets/Gemini_Generated_Image_hnqhgohnqhgohnqh_1767695998124_optimiz_1773032671353.webp";
 
@@ -565,15 +565,16 @@ export default function Home() {
                 ))}
               </div>
             </div>
-            <div className="relative">
+            <div className="relative w-full">
               <img 
                 src={heroProject} 
-                className="rounded-3xl shadow-2xl border-8 border-white object-cover w-full h-auto" 
+                className="rounded-3xl shadow-2xl border-8 border-white object-cover w-full h-auto max-w-full" 
                 alt="Vanguard Fencing Before and After Installation" 
                 loading="lazy"
                 width="600"
                 height="400"
                 decoding="async"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 600px"
               />
               <div className="absolute -bottom-8 -left-8 bg-primary p-8 rounded-2xl shadow-xl text-white">
                 <p className="text-4xl font-black mb-1">100%</p>
