@@ -78,158 +78,108 @@ export default function QuoteForm({ onSubmit }: QuoteFormProps) {
 
   if (isSubmitted) {
     return (
-      <div className="bg-white p-8 rounded-3xl shadow-2xl border-4 border-primary animate-in fade-in zoom-in duration-500">
-        <div className="text-center py-12 space-y-4">
+      <div className="bg-slate-900 border-4 border-slate-700 p-12 rounded-3xl shadow-2xl animate-in fade-in zoom-in duration-500">
+        <div className="text-center py-8 space-y-4">
           <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto">
             <CheckCircle2 className="w-10 h-10 text-green-600" />
           </div>
-          <p className="text-slate-900 font-bold text-2xl">Quote Request Sent!</p>
-          <p className="text-slate-600 text-lg">We'll be in touch within 24 hours.</p>
-          <Button onClick={() => setIsSubmitted(false)} variant="outline" className="font-bold uppercase tracking-wider mt-6">Send Another Quote</Button>
+          <p className="text-white font-bold text-2xl">Quote Request Sent!</p>
+          <p className="text-slate-300 text-lg">We'll be in touch within 24 hours.</p>
+          <Button onClick={() => setIsSubmitted(false)} variant="outline" className="font-bold uppercase tracking-wider text-slate-900 mt-6">Send Another Quote</Button>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="bg-white p-8 rounded-3xl shadow-2xl border-4 border-primary">
-      <h3 className="text-3xl font-heading font-bold mb-1 uppercase text-slate-900 tracking-tight">Get Instant Quote</h3>
-      <p className="text-slate-500 text-sm mb-6 uppercase tracking-wider font-semibold">Today</p>
+    <div className="bg-slate-900 border-4 border-slate-700 p-8 rounded-3xl shadow-2xl">
+      <h3 className="text-3xl md:text-4xl font-heading font-black mb-3 uppercase text-white tracking-tight">Get An Instant Quote Today</h3>
+      <p className="text-slate-300 text-lg mb-8 font-semibold">Call us on 0477 194 480 or fill out the form.</p>
 
       <form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
-        <div className="grid grid-cols-2 gap-3">
-          <div className="space-y-1 col-span-2">
-            <label className="text-xs font-bold uppercase tracking-wider text-slate-500 ml-1">Your Name</label>
+        {/* Suburb */}
+        <div className="space-y-2">
+          <input 
+            type="text" 
+            name="suburb" 
+            required 
+            placeholder="Suburb (eg. Werribee)" 
+            value={quoteData.suburb} 
+            onChange={(e) => setQuoteData({ ...quoteData, suburb: e.target.value })} 
+            className={`w-full h-14 px-5 rounded-lg border-2 text-white placeholder-slate-500 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 focus:outline-none transition-all bg-slate-800 font-semibold text-base ${formErrors.includes("suburb") ? "border-red-500" : "border-slate-700"}`}
+          />
+        </div>
+
+        {/* Timing */}
+        <div className="space-y-2">
+          <select 
+            name="timing" 
+            value={quoteData.timing} 
+            onChange={(e) => setQuoteData({ ...quoteData, timing: e.target.value })} 
+            className={`w-full h-14 px-5 rounded-lg border-2 text-white focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 focus:outline-none bg-slate-800 cursor-pointer appearance-none font-semibold text-base ${formErrors.includes("timing") ? "border-red-500" : "border-slate-700"}`}
+          >
+            <option value="" className="text-slate-900">When do you want the job done?</option>
+            <option value="ASAP" className="text-slate-900">ASAP</option>
+            <option value="1-2 weeks" className="text-slate-900">1-2 weeks</option>
+            <option value="1-2 months" className="text-slate-900">1-2 months</option>
+            <option value="Planning stage" className="text-slate-900">Planning stage</option>
+          </select>
+        </div>
+
+        {/* Details */}
+        <div className="space-y-2">
+          <textarea 
+            name="details" 
+            required 
+            placeholder="Details of what you need done. Eg. Hi, Require quote for timber / colorbond / aluminium / glass pool fence for home / business" 
+            value={quoteData.details} 
+            onChange={(e) => setQuoteData({ ...quoteData, details: e.target.value })} 
+            className={`w-full h-28 px-5 py-4 rounded-lg border-2 text-white placeholder-slate-500 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 focus:outline-none resize-none transition-all bg-slate-800 font-semibold text-base ${formErrors.includes("details") ? "border-red-500" : "border-slate-700"}`}
+          />
+        </div>
+
+        {/* Name and Phone */}
+        <div className="grid grid-cols-2 gap-4">
+          <div className="space-y-2">
             <input 
               type="text" 
               name="name" 
               required 
-              placeholder="Name" 
+              placeholder="First Name" 
               value={quoteData.name} 
               onChange={(e) => setQuoteData({ ...quoteData, name: e.target.value })} 
-              className={`w-full h-11 px-4 rounded-lg border-2 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-all bg-white font-semibold ${formErrors.includes("name") ? "border-red-500" : "border-slate-200"}`}
-            />
-          </div>
-          
-          <div className="space-y-1">
-            <label className="text-xs font-bold uppercase tracking-wider text-slate-500 ml-1">Email</label>
-            <input 
-              type="email" 
-              name="email" 
-              required 
-              placeholder="Email" 
-              value={quoteData.email} 
-              onChange={(e) => setQuoteData({ ...quoteData, email: e.target.value })} 
-              className={`w-full h-11 px-4 rounded-lg border-2 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-all bg-white font-semibold ${formErrors.includes("email") ? "border-red-500" : "border-slate-200"}`}
+              className={`w-full h-14 px-5 rounded-lg border-2 text-white placeholder-slate-500 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 focus:outline-none transition-all bg-slate-800 font-semibold text-base ${formErrors.includes("name") ? "border-red-500" : "border-slate-700"}`}
             />
           </div>
 
-          <div className="space-y-1">
-            <label className="text-xs font-bold uppercase tracking-wider text-slate-500 ml-1">Phone</label>
+          <div className="space-y-2">
             <input 
               type="tel" 
               name="phone" 
               required 
-              placeholder="Phone" 
+              placeholder="Your Phone Number" 
               value={quoteData.phone} 
               onChange={(e) => setQuoteData({ ...quoteData, phone: e.target.value })} 
-              className={`w-full h-11 px-4 rounded-lg border-2 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-all bg-white font-semibold ${formErrors.includes("phone") ? "border-red-500" : "border-slate-200"}`}
+              className={`w-full h-14 px-5 rounded-lg border-2 text-white placeholder-slate-500 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 focus:outline-none transition-all bg-slate-800 font-semibold text-base ${formErrors.includes("phone") ? "border-red-500" : "border-slate-700"}`}
             />
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
-          <div className="space-y-1">
-            <label className="text-xs font-bold uppercase tracking-wider text-slate-500 ml-1">Suburb</label>
-            <input 
-              type="text" 
-              name="suburb" 
-              required 
-              placeholder="Suburb" 
-              value={quoteData.suburb} 
-              onChange={(e) => setQuoteData({ ...quoteData, suburb: e.target.value })} 
-              className={`w-full h-11 px-4 rounded-lg border-2 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-all bg-white font-semibold ${formErrors.includes("suburb") ? "border-red-500" : "border-slate-200"}`}
-            />
-          </div>
-
-          <div className="space-y-1">
-            <label className="text-xs font-bold uppercase tracking-wider text-slate-500 ml-1">Service Type</label>
-            <select 
-              name="service" 
-              value={quoteData.service} 
-              onChange={(e) => setQuoteData({ ...quoteData, service: e.target.value })} 
-              className="w-full h-11 px-4 rounded-lg border-2 border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none bg-white cursor-pointer appearance-none font-semibold"
-            >
-              <option value="General Fencing Inquiry">General Inquiry</option>
-              <option value="Colorbond Fencing">Colorbond</option>
-              <option value="Timber Fencing">Timber</option>
-              <option value="Glass Pool Fencing">Glass Pool</option>
-              <option value="Aluminium Fencing">Aluminium</option>
-            </select>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 gap-3">
-          <div className="space-y-1">
-            <label className="text-xs font-bold uppercase tracking-wider text-slate-500 ml-1">Fence Length</label>
-            <select 
-              name="length" 
-              value={quoteData.length} 
-              onChange={(e) => setQuoteData({ ...quoteData, length: e.target.value })} 
-              className="w-full h-11 px-4 rounded-lg border-2 border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none bg-white cursor-pointer appearance-none font-semibold"
-            >
-              <option value="Under 10m">Under 10m</option>
-              <option value="10-20m">10-20m</option>
-              <option value="20-30m">20-30m</option>
-              <option value="30m+">30m+</option>
-            </select>
-          </div>
-
-          <div className="space-y-1">
-            <label className="text-xs font-bold uppercase tracking-wider text-slate-500 ml-1">Timeline</label>
-            <select 
-              name="timing" 
-              value={quoteData.timing} 
-              onChange={(e) => setQuoteData({ ...quoteData, timing: e.target.value })} 
-              className={`w-full h-11 px-4 rounded-lg border-2 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none bg-white cursor-pointer appearance-none font-semibold ${formErrors.includes("timing") ? "border-red-500" : "border-slate-200"}`}
-            >
-              <option value="">Select timeline</option>
-              <option value="ASAP">ASAP</option>
-              <option value="1-2 weeks">1-2 weeks</option>
-              <option value="1-2 months">1-2 months</option>
-              <option value="Planning stage">Planning stage</option>
-            </select>
-          </div>
-        </div>
-
-        <div className="space-y-1">
-          <label className="text-xs font-bold uppercase tracking-wider text-slate-500 ml-1">Project Details</label>
-          <textarea 
-            name="details" 
+        {/* Email */}
+        <div className="space-y-2">
+          <input 
+            type="email" 
+            name="email" 
             required 
-            placeholder="Tell us about your project..." 
-            value={quoteData.details} 
-            onChange={(e) => setQuoteData({ ...quoteData, details: e.target.value })} 
-            className={`w-full h-24 px-4 py-3 rounded-lg border-2 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none resize-none transition-all bg-white font-semibold ${formErrors.includes("details") ? "border-red-500" : "border-slate-200"}`}
+            placeholder="Email (name@gmail.com)" 
+            value={quoteData.email} 
+            onChange={(e) => setQuoteData({ ...quoteData, email: e.target.value })} 
+            className={`w-full h-14 px-5 rounded-lg border-2 text-white placeholder-slate-500 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 focus:outline-none transition-all bg-slate-800 font-semibold text-base ${formErrors.includes("email") ? "border-red-500" : "border-slate-700"}`}
           />
         </div>
 
-        <div className="space-y-1">
-          <label className="text-xs font-bold uppercase tracking-wider text-slate-500 ml-1">Gate?</label>
-          <select 
-            name="gate" 
-            value={quoteData.gate} 
-            onChange={(e) => setQuoteData({ ...quoteData, gate: e.target.value })} 
-            className="w-full h-11 px-4 rounded-lg border-2 border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none bg-white cursor-pointer appearance-none font-semibold"
-          >
-            <option value="No">No Gate</option>
-            <option value="Single Gate">Single Gate</option>
-            <option value="Double Gate">Double Gate</option>
-          </select>
-        </div>
-
-        <Button type="submit" className="w-full h-14 bg-slate-950 text-white hover:bg-primary font-bold uppercase tracking-widest transition-all shadow-lg text-lg">Get Quote</Button>
-        <p className="text-[10px] text-center text-slate-400 uppercase tracking-widest italic">Free consultation with no obligations</p>
+        {/* Submit Button */}
+        <Button type="submit" className="w-full h-16 bg-blue-900 hover:bg-blue-800 text-white font-black uppercase tracking-widest transition-all shadow-lg text-lg border-2 border-blue-700 rounded-lg mt-6">Get Quote</Button>
       </form>
     </div>
   );
