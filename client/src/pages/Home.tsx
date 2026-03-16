@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import emailjs from "@emailjs/browser";
 import { Card, CardContent } from "@/components/ui/card";
 import { Phone, Star, Shield, Hammer, HardHat, CheckCircle2, ChevronDown, ArrowRight } from "lucide-react";
+import QuoteForm from "@/components/QuoteForm";
 
 // Asset Imports
 import logo from "@assets/WhatsApp_Image_2026-01-06_at_9.42.29_PM_1767696165394.jpeg";
@@ -174,7 +175,7 @@ export default function Home() {
         </div>
         <div className="absolute inset-0 z-10 bg-slate-950/40" />
 
-        <div className="relative z-10 container mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center py-12">
+        <div className="relative z-10 container mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-start py-12">
           <div className="text-left text-white space-y-6">
             <div className="inline-block px-4 py-1 bg-primary/20 backdrop-blur-md border border-primary/30 rounded-full text-primary-foreground text-sm font-bold tracking-widest uppercase mb-4">Expert Fencing Solutions</div>
             <h1 className="text-5xl md:text-7xl font-heading font-bold tracking-tight leading-tight uppercase">Fencing Near Me <br /><span className="text-white text-4xl md:text-6xl italic">Werribee & Melbourne</span></h1>
@@ -185,9 +186,8 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="relative w-full">
-            <img src={heroProject} className="rounded-3xl shadow-2xl border-8 border-white object-cover w-full h-auto max-w-full" alt="Vanguard Fencing Before and After Installation" loading="eager" fetchPriority="high" width="600" height="400" decoding="sync" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 600px" />
-            <div className="absolute -bottom-8 -left-8 bg-primary p-8 rounded-2xl shadow-xl text-white"><p className="text-4xl font-black mb-1">100%</p><p className="uppercase tracking-widest font-bold text-xs opacity-80">Local Quality</p></div>
+          <div className="w-full">
+            <QuoteForm />
           </div>
         </div>
       </section>
