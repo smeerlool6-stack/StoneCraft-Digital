@@ -245,6 +245,7 @@ export default function Home() {
               alt="Vanguard Fencing" 
               className="h-12 w-auto" 
               loading="lazy"
+              decoding="async"
               width="200"
               height="48"
             />
@@ -519,6 +520,7 @@ export default function Home() {
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
                     alt={service.title} 
                     loading="lazy"
+                    decoding="async"
                     width="400"
                     height="300"
                   />
@@ -567,10 +569,11 @@ export default function Home() {
                 src={heroProject} 
                 className="rounded-3xl shadow-2xl border-8 border-white object-cover w-full h-auto max-w-full" 
                 alt="Vanguard Fencing Before and After Installation" 
-                loading="lazy"
+                loading="eager"
+                fetchPriority="high"
                 width="600"
                 height="400"
-                decoding="async"
+                decoding="sync"
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 600px"
               />
               <div className="absolute -bottom-8 -left-8 bg-primary p-8 rounded-2xl shadow-xl text-white">

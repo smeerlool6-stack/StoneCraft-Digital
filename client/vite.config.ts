@@ -32,6 +32,9 @@ export default defineConfig({
     },
     rollupOptions: {
       output: {
+        entryFileNames: 'assets/[name]-[hash].js',
+        chunkFileNames: 'assets/[name]-[hash].js',
+        assetFileNames: 'assets/[name]-[hash][extname]',
         manualChunks: {
           'vendor-react': ['react', 'react-dom'],
           'vendor-router': ['wouter'],
@@ -43,7 +46,6 @@ export default defineConfig({
           'service-timber': ['./src/pages/TimberFencing.tsx'],
         },
       },
-      external: [],
     },
     cssMinify: 'lightningcss',
     reportCompressedSize: false,
@@ -55,7 +57,14 @@ export default defineConfig({
   server: {
     headers: {
       'Cache-Control': 'public, max-age=3600',
-      'Accept-Encoding': 'gzip, deflate, br',
+      'Accept-Encoding': 'gzip, deflate, brotli',
+      'X-Content-Type-Options': 'nosniff',
+    },
+  },
+  preview: {
+    headers: {
+      'Cache-Control': 'public, max-age=31536000, immutable',
+      'Accept-Encoding': 'gzip, deflate, brotli',
     },
   },
 })
