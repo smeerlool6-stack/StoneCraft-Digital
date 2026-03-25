@@ -192,6 +192,19 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="py-16 bg-white border-b border-slate-200">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+            {[{ title: "7+ Years Experience", icon: <HardHat className="w-8 h-8" /> }, { title: "Fast Installation", icon: <Hammer className="w-8 h-8" /> }, { title: "Affordable Pricing", icon: <CheckCircle2 className="w-8 h-8" /> }, { title: "Locally Owned", icon: <Shield className="w-8 h-8" /> }].map((item, i) => (
+              <div key={i} className="flex flex-col items-center text-center p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-primary hover:shadow-md transition-all">
+                <div className="text-primary mb-4">{item.icon}</div>
+                <span className="font-bold text-slate-900 text-lg uppercase tracking-tight">{item.title}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section id="services" className="py-24 bg-white">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16 space-y-4">
@@ -224,14 +237,6 @@ export default function Home() {
             <div className="space-y-8">
               <h2 className="text-4xl md:text-5xl font-heading font-bold text-slate-900 tracking-tighter uppercase leading-tight">Your Trusted Fencing <br /><span className="text-primary">Contractors in Werribee</span></h2>
               <p className="text-lg text-slate-600 leading-relaxed">At Vanguard Fencing, we deliver custom fencing solutions built to withstand time, weather, and everyday life. With over 7 years of expertise, we've mastered the art of blending security, privacy, and contemporary design.</p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {[{ title: "7+ Years Experience", icon: <HardHat className="w-6 h-6" /> }, { title: "Fast Installation", icon: <Hammer className="w-6 h-6" /> }, { title: "Affordable Pricing", icon: <CheckCircle2 className="w-6 h-6" /> }, { title: "Locally Owned", icon: <Shield className="w-6 h-6" /> }].map((item, i) => (
-                  <div key={i} className="flex items-center gap-4 p-4 bg-white rounded-xl shadow-sm border border-slate-100">
-                    <div className="text-primary">{item.icon}</div>
-                    <span className="font-bold text-slate-800">{item.title}</span>
-                  </div>
-                ))}
-              </div>
             </div>
             <div className="relative w-full">
               <img src={heroProject} className="rounded-3xl shadow-2xl border-8 border-slate-200 object-cover w-full h-auto max-w-full" alt="Professional Fencing Installation" loading="lazy" decoding="async" width="500" height="400" />
