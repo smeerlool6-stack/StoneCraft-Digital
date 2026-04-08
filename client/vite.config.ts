@@ -57,14 +57,13 @@ export default defineConfig({
   server: {
     headers: {
       'Cache-Control': 'public, max-age=3600',
-      'Accept-Encoding': 'gzip, deflate, brotli',
       'X-Content-Type-Options': 'nosniff',
     },
   },
   preview: {
     headers: {
       'Cache-Control': 'public, max-age=31536000, immutable',
-      'Accept-Encoding': 'gzip, deflate, brotli',
+      'X-Content-Type-Options': 'nosniff',
     },
   },
 })

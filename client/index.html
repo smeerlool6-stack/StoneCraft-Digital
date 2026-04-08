@@ -4,6 +4,7 @@
     <title>Fencing Werribee & Melbourne | Colorbond & Timber Fencing | Vanguard Fencing</title>
     <meta name="description" content="Professional fencing services in Werribee and Melbourne. We specialize in Colorbond fencing, timber fencing, pool fencing and aluminium fencing. Contact Vanguard Fencing today for a free quote." />
     <meta name="keywords" content="fencing near me, fencing werribee, colorbond fencing melbourne, fence installation werribee, local fencing contractors melbourne, vanguard fencing" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="canonical" href="https://vanguardfencing.com.au/" />
 
     <!-- Google Ads Conversion Tracking -->
@@ -27,15 +28,19 @@
     <meta name="twitter:image" content="https://profencingwerribee.com.au/wp-content/uploads/2023/12/fencing-werribee-colorbond.jpg" />
 
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Roboto:wght@400;500;700&display=swap">
-    <link rel="preload" as="image" href="/assets/fence_before_after_optimized_1773033193710-C2TmsDHX.webp">
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
-    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Roboto:wght@400;500;700&display=swap" />
+    <link rel="preload" as="image" href="/assets/fence_before_after_optimized_1773033193710-C2TmsDHX.webp" />
+    <link rel="preload" as="style" href="/src/index.css" />
+    <link rel="stylesheet" href="/src/index.css" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="/src/index.css" /></noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" /></noscript>
+
     <style>
-      /* Minimal critical CSS: Allow Tailwind to handle layout */
+      html, body, #root { min-height: 100%; }
+      body { margin: 0; background: #fff; }
       .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border-width: 0; }
     </style>
     <script type="application/ld+json">
@@ -62,52 +67,24 @@
         "longitude": 144.6605
       },
       "areaServed": [
-        {
-          "@type": "City",
-          "name": "Werribee"
-        },
-        {
-          "@type": "City",
-          "name": "Hoppers Crossing"
-        },
-        {
-          "@type": "City",
-          "name": "Point Cook"
-        },
-        {
-          "@type": "City",
-          "name": "Tarneit"
-        },
-        {
-          "@type": "City",
-          "name": "Wyndham Vale"
-        },
-        {
-          "@type": "City",
-          "name": "Melbourne West"
-        }
+        { "@type": "City", "name": "Werribee" },
+        { "@type": "City", "name": "Hoppers Crossing" },
+        { "@type": "City", "name": "Point Cook" },
+        { "@type": "City", "name": "Tarneit" },
+        { "@type": "City", "name": "Wyndham Vale" },
+        { "@type": "City", "name": "Melbourne West" }
       ],
       "openingHoursSpecification": {
         "@type": "OpeningHoursSpecification",
-        "dayOfWeek": [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday"
-        ],
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
         "opens": "07:00",
         "closes": "18:00"
       },
-      "sameAs": [
-        "https://vanguardfencing.com.au/"
-      ]
+      "sameAs": ["https://vanguardfencing.com.au/"]
     }
     </script>
   </head>
   <body>
-    <!-- GTM noscript disabled for performance -->
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
