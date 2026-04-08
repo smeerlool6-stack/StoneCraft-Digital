@@ -104,7 +104,9 @@ export default function Home() {
 
     if (formRef.current) {
       emailjs.sendForm("service_kf7zabu", "template_lb4nmli", formRef.current, "Q85FtweagApcAOwt5").then(
-        () => { setIsSubmitted(true); },
+        () => {
+          setIsSubmitted(true);
+        },
         (error) => {
           console.error("EmailJS Error:", error);
           alert("Failed to send the quote request. Please try calling us instead.");
@@ -143,7 +145,8 @@ export default function Home() {
     { name: "Sarah M.", location: "Werribee, VIC", date: "12 Feb 2026", text: "⭐ ⭐ ⭐ ⭐ ⭐ - Great fencing service in Melbourne. Highly recommended. Ibrahim was professional and the quality of the Colorbond fence is top-notch.", rating: 5 },
     { name: "John S.", location: "Taylors Hill, VIC", date: "20 Nov 2025", text: "Very happy with our new Colorbond fence. Bob and the team were reliable, turned up when they said they would, and completed the job quickly. Workmanship is clean, tidy and exactly what we wanted. Highly recommend.", rating: 5 },
     { name: "Archie", location: "Werribee, VIC", date: "1 Sep 2025", text: "I recently hired Ibrahim (Vanguard Fencing) to build a timber fence at my property in Werribee, and I couldn't be happier with the result. He delivered outstanding workmanship, was prompt with communication, and showed up exactly when promised—no delays, no fuss. His quote was very reasonable, and he maintained a friendly, professional attitude throughout the entire job.", rating: 5 },
-    { name: "Robert D.", location: "Albanvale, VIC", date: "4 Oct 2025", text: "Connected with VANGUARD FENCING and would recommend them. Great service and reliable workmanship.", rating: 5 }
+    { name: "Robert D.", location: "Albanvale, VIC", date: "4 Oct 2025", text: "Connected with VANGUARD FENCING and would recommend them. Great service and reliable workmanship.", rating: 5 },
+    { name: "Scott Finlayson", location: "", date: "", text: "Excellent workmanship, competitive pricing and very efficient. Would highly recommend for any future work or recommendation for anyone to use.", rating: 5 }
   ];
 
   const displayedReviews = showAllReviews ? reviews : reviews.slice(0, 3);
@@ -213,185 +216,4 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-            {[{ title: "Colorbond Fencing", img: colorbondImg, desc: "One of the most trusted options for Australian homes. Strong, stylish, and fire-resistant.", link: "/colorbond-fencing" }, { title: "Pool Fencing", img: glassImg, desc: "Standard and frameless glass pool fencing meeting strict Victorian safety regulations.", link: "/glass-pool-fencing" }, { title: "Aluminium Slat Fencing", img: aluminiumImg, desc: "Modern look with minimal maintenance. Resistant to rust and corrosion.", link: "/aluminium-fencing" }, { title: "Timber Fencing", img: timberImg, desc: "Classic charm and privacy using premium hardwood materials built to last.", link: "/timber-fencing" }].map((service, index) => (
-              <Link key={index} href={service.link}>
-                <div className="relative group overflow-hidden rounded-3xl h-[300px] md:h-[400px] cursor-pointer shadow-xl">
-                  <img src={service.img} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt={service.title} loading="lazy" decoding="async" width="400" height="300" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent flex flex-col justify-end p-8">
-                    <div className="flex items-center gap-3 mb-2">
-                      <Star className="w-6 h-6 text-primary fill-primary" />
-                      <h3 className="text-2xl md:text-3xl font-heading font-bold text-white uppercase tracking-wider">{service.title}</h3>
-                    </div>
-                    <p className="text-white/80 line-clamp-2">{service.desc}</p>
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-24 bg-slate-50 border-y border-slate-200">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div className="space-y-8">
-              <h2 className="text-4xl md:text-5xl font-heading font-bold text-slate-900 tracking-tighter uppercase leading-tight">Your Trusted Fencing <br /><span className="text-primary">Contractors in Werribee</span></h2>
-              <p className="text-lg text-slate-600 leading-relaxed">At Vanguard Fencing, we deliver custom fencing solutions built to withstand time, weather, and everyday life. With over 7 years of expertise, we've mastered the art of blending security, privacy, and contemporary design.</p>
-            </div>
-            <div className="relative w-full">
-              <img src={heroProject} className="rounded-3xl shadow-2xl border-8 border-slate-200 object-cover w-full h-auto max-w-full" alt="Professional Fencing Installation" loading="lazy" decoding="async" width="500" height="400" />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-24 bg-slate-50 border-y border-slate-200">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16 space-y-4">
-            <h2 className="text-4xl md:text-5xl font-heading font-bold text-slate-900 uppercase tracking-tighter">Areas We Service</h2>
-            <p className="text-muted-foreground text-xl max-w-3xl mx-auto">Vanguard Fencing provides professional fence installation services across Melbourne's Western suburbs.</p>
-          </div>
-
-          <div className="max-w-4xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-              {[{ location: "Werribee", description: "Our home base serving Werribee and surrounding suburbs with expert fencing solutions." }, { location: "Tarneit", description: "Professional fence installation for residential and commercial properties in Tarneit." }, { location: "Point Cook", description: "Quality fencing services including Colorbond, timber, and pool fencing in Point Cook." }, { location: "Hoppers Crossing", description: "Fast and reliable fence installation and repairs for Hoppers Crossing properties." }, { location: "Truganina", description: "Expert fencing contractors serving Truganina with premium materials and workmanship." }, { location: "Melbourne", description: "Comprehensive fencing services across Melbourne's western region with 7+ years experience." }].map((area, index) => (
-                <div key={index} className="p-6 bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
-                  <h3 className="text-xl font-heading font-bold text-slate-900 uppercase tracking-tight mb-2">{area.location}</h3>
-                  <p className="text-slate-600 leading-relaxed text-sm">{area.description}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm">
-              <p className="text-slate-700 leading-relaxed text-center">No matter where you are in Melbourne's western suburbs, <span className="font-bold">Vanguard Fencing</span> is ready to deliver exceptional fencing services. Whether you need <span className="font-semibold">Colorbond fencing, timber fencing, glass pool fencing,</span> or <span className="font-semibold">aluminium slat fencing</span>, our experienced team has the expertise to complete your project on time and within budget. <span className="font-bold">Contact us today for a free on-site quote!</span></p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-24 bg-white">
-        <div className="container mx-auto px-4 max-w-4xl">
-          <h2 className="text-4xl font-heading font-bold text-center mb-16 uppercase tracking-tighter">Frequently Asked Questions</h2>
-          <div className="space-y-6">
-            {[{ q: "How long does it take to install a fence?", a: "Most fence installations take 2–5 days, but this depends on fence type, ground conditions, and weather. We'll provide a customised timeline when we quote you." }, { q: "Do I need council approval for a new fence?", a: "In many cases, no. But you may need approval if your fence is over 2m high, is on a corner block, or falls within a heritage area." }, { q: "What is the average cost of a new fence?", a: "Typical fencing costs range from $100 to $180/m, depending on the material, height and design. Vanguard Fencing offers fixed-price quotes so there are no hidden fees." }].map((faq, i) => (
-              <div key={i} className="p-8 rounded-2xl border border-slate-100 hover:border-primary/20 transition-colors bg-slate-50/50">
-                <h4 className="text-xl font-bold mb-4 text-slate-900">{faq.q}</h4>
-                <p className="text-slate-600 leading-relaxed">{faq.a}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="reviews" className="py-20 md:py-32 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-heading font-bold mb-4 text-slate-900 uppercase tracking-tighter text-center">Customer Reviews</h2>
-            <div className="flex justify-center gap-1 text-[#FFD700] mb-2">
-              {[1, 2, 3, 4, 5].map((_, i) => (
-                <Star key={i} className="fill-current w-6 h-6" />
-              ))}
-            </div>
-            <p className="text-muted-foreground text-xl">See what our customers say about our fencing services.</p>
-          </div>
-
-          <div className="max-w-2xl mx-auto mb-20 bg-slate-50 p-8 rounded-3xl border border-slate-200 shadow-sm">
-            <h3 className="text-2xl font-heading font-bold mb-6 uppercase text-slate-900 tracking-tight">Leave a Review</h3>
-            {reviewSubmitted ? (
-              <div className="text-center py-8 animate-in fade-in zoom-in duration-500">
-                <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <CheckCircle2 className="w-8 h-8 text-green-600" />
-                </div>
-                <p className="text-slate-900 font-bold text-xl mb-2">Review Received!</p>
-                <p className="text-slate-600 mb-6">Thank you for your feedback. We will review and post it to the website soon.</p>
-                <Button onClick={() => setReviewSubmitted(false)} variant="outline" className="font-bold uppercase tracking-wider">Write Another</Button>
-              </div>
-            ) : (
-              <form ref={reviewFormRef} onSubmit={handleReviewSubmit} className="space-y-4">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="space-y-1">
-                    <label className="text-xs font-bold uppercase tracking-wider text-slate-500 ml-1">Your Name</label>
-                    <input type="text" name="name" required placeholder="Enter your name" value={reviewForm.name} onChange={(e) => setReviewForm({ ...reviewForm, name: e.target.value })} className="w-full h-12 px-4 rounded-xl border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-all bg-white" />
-                  </div>
-                  <div className="space-y-1">
-                    <label className="text-xs font-bold uppercase tracking-wider text-slate-500 ml-1">Rating</label>
-                    <select name="rating" value={reviewForm.rating} onChange={(e) => setReviewForm({ ...reviewForm, rating: e.target.value })} className="w-full h-12 px-4 rounded-xl border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none bg-white cursor-pointer appearance-none">
-                      <option value="5">5 Stars (Excellent)</option>
-                      <option value="4">4 Stars (Great)</option>
-                      <option value="3">3 Stars (Good)</option>
-                      <option value="2">2 Stars (Fair)</option>
-                      <option value="1">1 Star (Poor)</option>
-                    </select>
-                  </div>
-                </div>
-                <div className="space-y-1">
-                  <label className="text-xs font-bold uppercase tracking-wider text-slate-500 ml-1">Your Message</label>
-                  <textarea name="details" required placeholder="Share your experience with us..." value={reviewForm.message} onChange={(e) => setReviewForm({ ...reviewForm, message: e.target.value })} className="w-full h-32 px-4 py-3 rounded-xl border border-slate-200 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none resize-none transition-all bg-white" />
-                </div>
-                <Button type="submit" className="w-full h-14 bg-slate-950 text-white hover:bg-primary font-bold uppercase tracking-widest transition-all shadow-lg">Submit Review</Button>
-                <p className="text-[10px] text-center text-slate-400 uppercase tracking-widest mt-4 italic">Reviews are moderated before appearing on the site</p>
-              </form>
-            )}
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto transition-all duration-500">
-            {displayedReviews.map((review, index) => (
-              <Card key={index} className="bg-white border border-slate-100 shadow-sm hover:shadow-md transition-all animate-in fade-in slide-in-from-bottom-4 duration-500 relative overflow-hidden mt-6 min-h-[320px]">
-                <CardContent className="pt-8 pb-8 px-8">
-                  <div className="flex items-center gap-4 mb-6">
-                    <div className="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center text-slate-400 font-bold text-lg">{review.name.charAt(0)}</div>
-                    <div>
-                      <h4 className="font-heading font-bold text-lg leading-none uppercase tracking-tight">{review.name}</h4>
-                      <p className="text-xs text-muted-foreground mt-1 uppercase tracking-wider">{review.location} • {review.date}</p>
-                    </div>
-                  </div>
-                  <div className="flex gap-1 text-[#FFD700] mb-4">
-                    {[1, 2, 3, 4, 5].map((_, i) => (
-                      <Star key={i} className="fill-current w-4 h-4" />
-                    ))}
-                  </div>
-                  <p className="text-base text-slate-600 mb-6 leading-relaxed line-clamp-6 italic font-light">"{review.text}"</p>
-                  <div className="flex items-center gap-2 text-[10px] font-bold text-green-600 uppercase tracking-widest border-t border-slate-50 pt-4">
-                    <CheckCircle2 className="w-3 h-3" /> Verified Project
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-
-          <div className="mt-16 text-center">
-            <Button variant="outline" size="lg" onClick={() => setShowAllReviews(!showAllReviews)} className="group font-bold uppercase tracking-wider h-14 px-10 border-slate-200 hover:bg-slate-50 transition-all">
-              {showAllReviews ? "Show Less" : "See More Reviews"}
-              <ChevronDown className={`ml-2 h-5 w-5 transition-transform duration-300 ${showAllReviews ? "rotate-180" : ""}`} />
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      <footer className="bg-slate-950 text-white py-16">
-        <div className="container mx-auto px-4 text-center">
-          <div className="max-w-md mx-auto mb-12">
-            <a href="tel:0477194480">
-              <Button size="lg" className="w-full h-20 text-2xl font-black uppercase tracking-widest bg-white hover:bg-primary hover:text-white text-slate-950 transition-all shadow-2xl group mb-4">
-                <Phone className="mr-3 h-8 w-8 group-hover:scale-110 transition-transform" /> 0477 194 480
-              </Button>
-            </a>
-            <p className="text-slate-400 font-bold uppercase tracking-widest text-sm">Werribee's Leading Fencing Team</p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center border-t border-white/10 pt-12 text-slate-400">
-            <p className="flex items-center justify-center gap-2">
-              <Phone className="w-5 h-5" /> 0477 194 480
-            </p>
-            <p>VanguardFencing.com.au</p>
-            <p>Serving the Local Area</p>
-          </div>
-          
-          <div className="mt-8 text-slate-600 text-sm">
-            &copy; 2024 Vanguard Fencing. All rights reserved.
-          </div>
-        </div>
-      </footer>
-    </div>
-  );
-}
+            {[{ title: "Colorbond Fencing", img: colorbondImg, desc: "One of the most trusted options for Australian homes. Strong, stylish, and fire-resistant.
