@@ -1,7 +1,6 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import emailjs from "@emailjs/browser";
 import { Phone, Star, Shield, Hammer, HardHat, CheckCircle2, ChevronDown, ArrowRight } from "lucide-react";
 import QuoteForm from "@/components/QuoteForm";
 
@@ -17,22 +16,30 @@ const FooterSection = lazy(() => import("@/components/FooterSection"));
 
 export default function Home() {
   const [isNavVisible, setIsNavVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
   const [isNavTransparent, setIsNavTransparent] = useState(true);
 
   useEffect(() => {
-    const handleScroll = () => {
+    let lastScrollY = window.scrollY;
+    let ticking = false;
+
+    const updateNavState = () => {
       const currentScrollY = window.scrollY;
-      if (currentScrollY < 50) setIsNavTransparent(true);
-      else setIsNavTransparent(false);
-      if (currentScrollY > lastScrollY && currentScrollY > 100) setIsNavVisible(false);
-      else setIsNavVisible(true);
-      setLastScrollY(currentScrollY);
+      setIsNavTransparent(currentScrollY < 50);
+      setIsNavVisible(!(currentScrollY > lastScrollY && currentScrollY > 100));
+      lastScrollY = currentScrollY;
+      ticking = false;
+    };
+
+    const handleScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateNavState);
+      }
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastScrollY]);
+  }, []);
 
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
