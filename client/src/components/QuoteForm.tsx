@@ -1,7 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2 } from "lucide-react";
-import emailjs from "@emailjs/browser";
 
 interface QuoteFormProps {
   onSubmit?: () => void;
@@ -23,15 +22,24 @@ export default function QuoteForm({ onSubmit }: QuoteFormProps) {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
 
+  const getEmailJS = async () => {
+    const module = await import("@emailjs/browser");
+    module.default.init("Q85FtweagApcAOwt5");
+    return module.default;
+  };
+
+  const initializeEmailJSOnInteraction = async () => {
+    await getEmailJS();
+  };
+
   useEffect(() => {
-    const initEmailJS = () => {
-      emailjs.init("Q85FtweagApcAOwt5");
-    };
-    document.addEventListener('focusin', initEmailJS, { once: true });
-    return () => document.removeEventListener('focusin', initEmailJS);
+    const form = formRef.current;
+    if (!form) return;
+    form.addEventListener("focusin", initializeEmailJSOnInteraction, { once: true });
+    return () => form.removeEventListener("focusin", initializeEmailJSOnInteraction);
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const errors = [];
     if (!quoteData.suburb) errors.push("suburb");
@@ -63,16 +71,15 @@ export default function QuoteForm({ onSubmit }: QuoteFormProps) {
     }
 
     if (formRef.current) {
-      emailjs.sendForm("service_kf7zabu", "template_lb4nmli", formRef.current, "Q85FtweagApcAOwt5").then(
-        () => { 
-          setIsSubmitted(true);
-          onSubmit?.();
-        },
-        (error) => {
-          console.error("EmailJS Error:", error);
-          alert("Failed to send the quote request. Please try calling us instead.");
-        }
-      );
+      try {
+        const emailjs = await getEmailJS();
+        await emailjs.sendForm("service_kf7zabu", "template_lb4nmli", formRef.current, "Q85FtweagApcAOwt5");
+        setIsSubmitted(true);
+        onSubmit?.();
+      } catch (error) {
+        console.error("EmailJS Error:", error);
+        alert("Failed to send the quote request. Please try calling us instead.");
+      }
     }
   };
 
@@ -97,7 +104,6 @@ export default function QuoteForm({ onSubmit }: QuoteFormProps) {
       <p className="text-slate-300 text-lg mb-8 font-semibold">Call us on 0477 194 480 or fill out the form.</p>
 
       <form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
-        {/* Suburb */}
         <div className="space-y-2">
           <input 
             type="text" 
@@ -110,7 +116,6 @@ export default function QuoteForm({ onSubmit }: QuoteFormProps) {
           />
         </div>
 
-        {/* Timing */}
         <div className="space-y-2">
           <select 
             name="timing" 
@@ -126,7 +131,6 @@ export default function QuoteForm({ onSubmit }: QuoteFormProps) {
           </select>
         </div>
 
-        {/* Details */}
         <div className="space-y-2">
           <textarea 
             name="details" 
@@ -138,7 +142,6 @@ export default function QuoteForm({ onSubmit }: QuoteFormProps) {
           />
         </div>
 
-        {/* Name and Phone */}
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-2">
             <input 
@@ -165,7 +168,6 @@ export default function QuoteForm({ onSubmit }: QuoteFormProps) {
           </div>
         </div>
 
-        {/* Email */}
         <div className="space-y-2">
           <input 
             type="email" 
@@ -178,7 +180,6 @@ export default function QuoteForm({ onSubmit }: QuoteFormProps) {
           />
         </div>
 
-        {/* Submit Button */}
         <Button type="submit" className="w-full h-16 bg-blue-900 hover:bg-blue-800 text-white font-black uppercase tracking-widest transition-all shadow-lg text-lg border-2 border-blue-700 rounded-lg mt-6">Get Quote</Button>
       </form>
     </div>
