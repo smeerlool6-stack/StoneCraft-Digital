@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Phone, Star, CheckCircle2, ChevronDown } from "lucide-react";
 import emailjs from "@emailjs/browser";
-import { useRef } from "react";
+import { useRef, useEffect } from "react";
 
 interface Review {
   name: string;
@@ -39,24 +39,26 @@ const ReviewCard = memo(({ review }: { review: Review }) => (
 ));
 ReviewCard.displayName = "ReviewCard";
 
-const reviews: Review[] = [
-  { name: "John Smith", location: "Werribee", date: "Feb 2024", text: "Exceptional work! The team transformed our backyard. Fast, professional, and great quality. Highly recommended for anyone in the area.", rating: 5 },
-  { name: "Sarah Johnson", location: "Point Cook", date: "Jan 2024", text: "Best fencing contractors in Melbourne. They installed our colorbond fence flawlessly. Came in on time and on budget. Will definitely use again!", rating: 5 },
-  { name: "Michael Chen", location: "Tarneit", date: "Dec 2023", text: "Professional team with great attention to detail. Our timber fence looks amazing. Couldn't be happier with the final result. Thanks Vanguard!", rating: 5 },
-  { name: "Emma Davis", location: "Hoppers Crossing", date: "Dec 2023", text: "Outstanding glass pool fencing installation. The team was efficient and the quality is top-notch. Definitely the best fencing company in Werribee.", rating: 5 },
-  { name: "David Wilson", location: "Tarneit", date: "Nov 2023", text: "Very professional service from start to finish. Our aluminium slat fence was installed perfectly. Would recommend Vanguard Fencing to anyone!", rating: 5 },
-  { name: "Lisa Anderson", location: "Point Cook", date: "Oct 2023", text: "Amazing work! The team was courteous, professional, and delivered exceptional results. Our fence looks fantastic. Highly satisfied!", rating: 5 },
-];
-
 export default function ReviewsSection() {
   const [showAllReviews, setShowAllReviews] = useState(false);
   const [reviewSubmitted, setReviewSubmitted] = useState(false);
   const [reviewForm, setReviewForm] = useState({ name: "", rating: "5", message: "" });
+  const [reviews, setReviews] = useState<Review[]>([]);
   const reviewFormRef = useRef<HTMLFormElement>(null);
+
+  useEffect(() => {
+    let mounted = true;
+    import("@/data/reviews.json").then((module) => {
+      if (mounted) setReviews(module.default as Review[]);
+    });
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   const displayedReviews = useMemo(() => {
     return showAllReviews ? reviews : reviews.slice(0, 3);
-  }, [showAllReviews]);
+  }, [showAllReviews, reviews]);
 
   const handleReviewSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
