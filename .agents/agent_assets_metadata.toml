@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "x71akmvREe4zyMGAFOsp-"
+uri = "file://client/src/assets/images/logo-optimized.png"
+type = "image"
+title = "optimized fencing company logo on transparent background, crisp but small file"
