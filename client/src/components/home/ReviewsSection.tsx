@@ -1,3 +1,1 @@
-import ReviewsSection from "@/components/ReviewsSection";
-
-export default ReviewsSection;
+export { default } from "@/components/ReviewsSection";

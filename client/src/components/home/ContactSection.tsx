@@ -1,3 +1,3 @@
-import ContactSection from "@/components/FooterSection";
+import { lazy } from "react";
 
-export default ContactSection;
+export default lazy(() => import("@/components/FooterSection"));
