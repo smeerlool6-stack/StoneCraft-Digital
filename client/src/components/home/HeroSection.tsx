@@ -12,7 +12,7 @@ export default function HeroSection() {
       <div className="relative z-10 container mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-start py-12">
         <div className="text-left text-white space-y-6">
           <div className="flex items-center gap-2 cursor-pointer bg-white p-1 rounded shadow-sm w-fit">
-            <img src={logo} alt="Vanguard Fencing" className="h-12 w-auto" loading="lazy" decoding="async" width="200" height="48" />
+            <img src={logo} alt="Vanguard Fencing" className="h-12 w-auto" loading="eager" decoding="async" width="200" height="48" />
           </div>
           <div className="inline-block px-4 py-1 bg-primary/20 backdrop-blur-md border border-primary/30 rounded-full text-primary-foreground text-sm font-bold tracking-widest uppercase mb-4">Expert Fencing Solutions</div>
           <h1 className="text-5xl md:text-7xl font-heading font-bold tracking-tight leading-tight uppercase">Fencing Near Me <br /><span className="text-white text-4xl md:text-6xl italic">Werribee & Melbourne</span></h1>
