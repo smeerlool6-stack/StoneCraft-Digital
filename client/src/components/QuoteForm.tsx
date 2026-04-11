@@ -21,20 +21,27 @@ export default function QuoteForm({ onSubmit }: QuoteFormProps) {
   const [formErrors, setFormErrors] = useState<string[]>([]);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
+  const emailJsRef = useRef<typeof import("@emailjs/browser").default | null>(null);
+  const emailJsInitRef = useRef(false);
 
   const getEmailJS = async () => {
-    const module = await import("@emailjs/browser");
-    module.default.init("Q85FtweagApcAOwt5");
-    return module.default;
-  };
-
-  const initializeEmailJSOnInteraction = async () => {
-    await getEmailJS();
+    if (!emailJsRef.current) {
+      const module = await import("@emailjs/browser");
+      emailJsRef.current = module.default;
+    }
+    if (!emailJsInitRef.current) {
+      emailJsRef.current.init("Q85FtweagApcAOwt5");
+      emailJsInitRef.current = true;
+    }
+    return emailJsRef.current;
   };
 
   useEffect(() => {
     const form = formRef.current;
     if (!form) return;
+    const initializeEmailJSOnInteraction = () => {
+      void getEmailJS();
+    };
     form.addEventListener("focusin", initializeEmailJSOnInteraction, { once: true });
     return () => form.removeEventListener("focusin", initializeEmailJSOnInteraction);
   }, []);
