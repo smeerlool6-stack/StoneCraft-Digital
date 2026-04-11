@@ -7,14 +7,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="canonical" href="https://vanguardfencing.com.au/" />
 
-    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17859693235"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'AW-17859693235');
-    </script>
-
     <meta property="og:title" content="Vanguard Fencing Werribee | Premium Fence Installation" />
     <meta property="og:description" content="Expert fencing solutions in Werribee & Melbourne. Specialising in Colorbond, Glass Pool, Aluminium & Timber Fences. 10+ years experience. Free Quotes." />
     <meta property="og:type" content="website" />
@@ -63,6 +55,27 @@
       .feature-icon{color:#0f172a;margin-bottom:1rem}
       .feature-title{font-weight:700;color:#0f172a;font-size:1.125rem;text-transform:uppercase;letter-spacing:-.01em}
     </style>
+    <script>
+      (function () {
+        var loaded = false;
+        function loadGtm() {
+          if (loaded) return;
+          loaded = true;
+          var script = document.createElement('script');
+          script.async = true;
+          script.src = 'https://www.googletagmanager.com/gtag/js?id=AW-17859693235';
+          document.head.appendChild(script);
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function(){window.dataLayer.push(arguments);};
+          window.gtag('js', new Date());
+          window.gtag('config', 'AW-17859693235');
+        }
+        window.addEventListener('pointerdown', loadGtm, { once: true, passive: true });
+        window.addEventListener('keydown', loadGtm, { once: true });
+        window.addEventListener('scroll', loadGtm, { once: true, passive: true });
+        window.addEventListener('touchstart', loadGtm, { once: true, passive: true });
+      })();
+    </script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
