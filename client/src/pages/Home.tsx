@@ -7,6 +7,18 @@ const ServicesSection = lazy(() => import("@/components/home/ServicesSection"));
 const ReviewsSection = lazy(() => import("@/components/home/ReviewsSection"));
 const ContactSection = lazy(() => import("@/components/home/ContactSection"));
 
+function DelayedSection({ fallback, children, delay = 0 }: { fallback: React.ReactNode; children: React.ReactNode; delay?: number }) {
+  const [ready, setReady] = useState(delay === 0);
+
+  useEffect(() => {
+    if (delay === 0) return;
+    const timer = window.setTimeout(() => setReady(true), delay);
+    return () => window.clearTimeout(timer);
+  }, [delay]);
+
+  return ready ? <>{children}</> : <>{fallback}</>;
+}
+
 export default function Home() {
   const [isNavVisible, setIsNavVisible] = useState(true);
   const [isNavTransparent, setIsNavTransparent] = useState(true);
@@ -47,15 +59,21 @@ export default function Home() {
       <Suspense fallback={<div className="relative min-h-[90vh] pt-20 bg-slate-950" />}>
         <HeroSection />
       </Suspense>
-      <Suspense fallback={<div className="py-16 bg-white" />}>
-        <ServicesSection />
-      </Suspense>
-      <Suspense fallback={<div className="py-20 md:py-32 bg-white" />}>
-        <ReviewsSection />
-      </Suspense>
-      <Suspense fallback={<div className="bg-slate-950 text-white py-16" />}>
-        <ContactSection />
-      </Suspense>
+      <DelayedSection delay={120} fallback={<div className="py-16 bg-white" />}>
+        <Suspense fallback={<div className="py-16 bg-white" />}>
+          <ServicesSection />
+        </Suspense>
+      </DelayedSection>
+      <DelayedSection delay={240} fallback={<div className="py-20 md:py-32 bg-white" />}>
+        <Suspense fallback={<div className="py-20 md:py-32 bg-white" />}>
+          <ReviewsSection />
+        </Suspense>
+      </DelayedSection>
+      <DelayedSection delay={360} fallback={<div className="bg-slate-950 text-white py-16" />}>
+        <Suspense fallback={<div className="bg-slate-950 text-white py-16" />}>
+          <ContactSection />
+        </Suspense>
+      </DelayedSection>
     </div>
   );
 }
