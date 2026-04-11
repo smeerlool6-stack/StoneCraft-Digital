@@ -1,1 +1,3 @@
-export { default } from "@/components/FooterSection";
+import ContactSection from "@/components/FooterSection";
+
+export default ContactSection;
