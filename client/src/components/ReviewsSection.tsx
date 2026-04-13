@@ -1,9 +1,10 @@
-import { useState, useMemo, memo } from "react";
+import { useState, useMemo, memo, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Phone, Star, CheckCircle2, ChevronDown } from "lucide-react";
+import { Phone, Star, CheckCircle2, ChevronDown, ExternalLink } from "lucide-react";
 import emailjs from "@emailjs/browser";
-import { useRef, useEffect } from "react";
+import hiPagesLogo from "@assets/hi-pages-logo-png_seeklogo-424227_1776056774817.webp";
+import googleLogo from "@assets/google-logo-transparent-background-free-png_(1)_1776056774819.webp";
 
 interface Review {
   name: string;
@@ -38,6 +39,8 @@ const ReviewCard = memo(({ review }: { review: Review }) => (
   </Card>
 ));
 ReviewCard.displayName = "ReviewCard";
+
+const googleReviewLink = "https://maps.app.goo.gl/ijdL6pvgqkefLmjF7";
 
 export default function ReviewsSection() {
   const [showAllReviews, setShowAllReviews] = useState(false);
@@ -161,6 +164,21 @@ export default function ReviewsSection() {
           {displayedReviews.map((review, index) => (
             <ReviewCard key={index} review={review} />
           ))}
+        </div>
+
+        <div className="mt-10 flex flex-col items-center gap-4 text-center">
+          <a href={googleReviewLink} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-3 rounded-2xl bg-[#1a73e8] px-8 py-4 text-white font-bold text-lg shadow-2xl shadow-blue-500/20 transition-all hover:bg-[#1669d6] hover:-translate-y-0.5">
+            <img src={googleLogo} alt="Google" className="h-6 w-6 object-contain" />
+            Leave Us a Review on Google ⭐
+            <ExternalLink className="h-5 w-5" />
+          </a>
+          <a href={googleReviewLink} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-slate-900 transition-colors underline underline-offset-4">
+            View more reviews on Google
+          </a>
+          <a href={googleReviewLink} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-bold uppercase tracking-widest text-slate-700 hover:border-primary hover:text-primary transition-colors">
+            <img src={hiPagesLogo} alt="Hi Pages" className="h-4 w-4 object-contain" />
+            Trusted review platform
+          </a>
         </div>
 
         <div className="mt-16 text-center">
