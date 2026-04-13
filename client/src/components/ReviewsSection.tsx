@@ -93,8 +93,7 @@ export default function ReviewsSection() {
     <section id="reviews" className="py-20 md:py-32 bg-white relative">
       <a href={googleReviewLink} target="_blank" rel="noreferrer" aria-label="Google Reviews" className="fixed bottom-5 left-5 z-50 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-3 text-slate-900 shadow-xl shadow-slate-900/15 backdrop-blur-md transition-all hover:scale-[1.03] hover:brightness-105 active:scale-[0.98] md:bottom-6 md:left-6 md:px-5 md:py-3.5">
         <GoogleLogoIcon />
-        <span className="text-[#FFD700] text-sm leading-none">⭐</span>
-        <span className="text-sm font-bold tracking-tight whitespace-nowrap">5.0 Google Reviews</span>
+        <span className="text-sm font-bold tracking-tight whitespace-nowrap">⭐ 5.0 Google Reviews</span>
       </a>
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
