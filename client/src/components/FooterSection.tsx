@@ -16,7 +16,9 @@ export default function FooterSection() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center border-t border-white/10 pt-12 text-slate-400">
           <p className="flex items-center justify-center gap-2"><Phone className="w-5 h-5" /> 0477 194 480</p>
           <p>VanguardFencing.com.au</p>
-          <p>Serving the Local Area</p>
+          <a href="https://abr.business.gov.au/ABN/View?id=84598193178" target="_blank" rel="noreferrer" className="flex items-center justify-center font-bold text-slate-300 hover:text-white transition-colors underline underline-offset-4">
+            ABN 84598193178
+          </a>
         </div>
         <div className="mt-8 text-slate-600 text-sm">&copy; 2024 Vanguard Fencing. All rights reserved.</div>
       </div>
