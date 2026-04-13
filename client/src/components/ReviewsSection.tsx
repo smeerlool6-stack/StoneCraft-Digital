@@ -40,6 +40,17 @@ ReviewCard.displayName = "ReviewCard";
 
 const googleReviewLink = "https://maps.app.goo.gl/ijdL6pvgqkefLmjF7";
 
+function GoogleLogoIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4 shrink-0 md:h-[18px] md:w-[18px]" fill="none">
+      <path d="M21.805 10.023H12v3.98h5.596c-.243 1.279-.977 2.363-2.08 3.08v2.565h3.368c1.969-1.813 3.105-4.48 3.105-7.625 0-.73-.066-1.433-.184-2z" fill="#4285F4" />
+      <path d="M12 22c2.808 0 5.16-.93 6.88-2.52l-3.368-2.565c-.93.63-2.12 1.004-3.512 1.004-2.695 0-4.98-1.82-5.8-4.265H2.723v2.67A10 10 0 0 0 12 22z" fill="#34A853" />
+      <path d="M6.2 13.654A6 6 0 0 1 5.88 12c0-.574.1-1.13.278-1.654V7.676H2.723A10 10 0 0 0 2 12c0 1.61.385 3.133 1.06 4.476l3.14-2.822z" fill="#FBBC05" />
+      <path d="M12 5.02c1.528 0 2.9.53 3.98 1.57l2.98-2.98C17.155 1.948 14.808 1 12 1A9.996 9.996 0 0 0 2.723 7.676l3.477 2.67C7.015 6.84 9.305 5.02 12 5.02z" fill="#EA4335" />
+    </svg>
+  );
+}
+
 export default function ReviewsSection() {
   const [showAllReviews, setShowAllReviews] = useState(false);
   const [reviewSubmitted, setReviewSubmitted] = useState(false);
@@ -81,6 +92,7 @@ export default function ReviewsSection() {
   return (
     <section id="reviews" className="py-20 md:py-32 bg-white relative">
       <a href={googleReviewLink} target="_blank" rel="noreferrer" aria-label="Google Reviews" className="fixed bottom-5 left-5 z-50 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-3 text-slate-900 shadow-xl shadow-slate-900/15 backdrop-blur-md transition-all hover:scale-[1.03] hover:brightness-105 active:scale-[0.98] md:bottom-6 md:left-6 md:px-5 md:py-3.5">
+        <GoogleLogoIcon />
         <span className="text-[#FFD700] text-sm leading-none">⭐</span>
         <span className="text-sm font-bold tracking-tight whitespace-nowrap">5.0 Google Reviews</span>
       </a>
